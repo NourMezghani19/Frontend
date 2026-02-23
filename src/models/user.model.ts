@@ -5,17 +5,21 @@ export interface LoginDto {
 
 // Ce que .NET 9 retourne après login :
 export interface AuthResponse {
-  token:      string;
-  role:       string;
-  userId:     number;
-  nomComplet: string;
-  email:      string;
+  token: string;
+  role: string;
+  userId: number;
+  nom: string;
+  prenom: string;
+  email: string;
+  expiration: string;
+  message: string;
 }
 
 // Stocké dans localStorage (sans token) :
 export interface CurrentUser {
   userId:     number;
   role:       string;
-  nomComplet: string;
+  nom: string;
+  prenom: string;
   email:      string;
 }
