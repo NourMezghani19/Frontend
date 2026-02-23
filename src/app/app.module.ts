@@ -39,6 +39,9 @@ import { AppComponent } from './app.component';
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
+import { ProfilComponent } from './membre/profil/profil.component';
+import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
+import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 
 // Farah
 /*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
@@ -61,7 +64,7 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     LoginComponent,
     UnauthorizedComponent,
     // Mohamed
-    LoginComponent, UnauthorizedComponent,
+    LoginComponent, UnauthorizedComponent, ProfilComponent, EditProfilComponent, ChangePasswordComponent,
     // Farah
    /* SaDashboardComponent, AdminsListComponent, CreateAdminComponent,
     // Nour

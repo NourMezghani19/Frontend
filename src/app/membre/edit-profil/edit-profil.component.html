@@ -1,0 +1,49 @@
+<p>edit-profil works!</p>
+<div class="page">
+  <h2>Modifier mon Profil</h2>
+  <div class="loading" *ngIf="loading">Chargement...</div>
+  <div class="alert-error" *ngIf="error">{{ error }}</div>
+
+  <div class="form-card" *ngIf="!loading">
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom *</label>
+          <input formControlName="nom" [class.is-error]="inv('nom')">
+          <span class="error-msg" *ngIf="inv('nom')">Requis</span>
+        </div>
+        <div class="form-group">
+          <label>Prénom *</label>
+          <input formControlName="prenom" [class.is-error]="inv('prenom')">
+          <span class="error-msg" *ngIf="inv('prenom')">Requis</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Téléphone (8 chiffres)</label>
+        <input formControlName="telephone" placeholder="12345678" [class.is-error]="inv('telephone')">
+        <span class="error-msg" *ngIf="inv('telephone')">8 chiffres requis</span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Taille (cm) *</label>
+          <input type="number" formControlName="taille" [class.is-error]="inv('taille')">
+          <span class="error-msg" *ngIf="inv('taille')">50–250 cm</span>
+        </div>
+        <div class="form-group">
+          <label>Poids (kg) *</label>
+          <input type="number" formControlName="poids" [class.is-error]="inv('poids')">
+          <span class="error-msg" *ngIf="inv('poids')">20–300 kg</span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" [disabled]="saving">
+          {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
+        </button>
+        <a routerLink="/membre/profil" class="btn-secondary">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
