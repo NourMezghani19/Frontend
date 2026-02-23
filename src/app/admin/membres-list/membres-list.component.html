@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Liste des Membres</h2>
+    <a routerLink="/admin/membres/create" class="btn-primary">+ Nouveau Membre</a>
+  </div>
+
+  <div class="search-bar">
+    <input [(ngModel)]="search" placeholder="Rechercher (nom, prénom, email...)">
+    <button (click)="onSearch()" class="btn-secondary">Rechercher</button>
+    <button (click)="search=''; load()" class="btn-secondary">Réinitialiser</button>
+  </div>
+
+  <div class="loading" *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="!loading">
+    <thead><tr>
+      <th>ID Salle</th><th>Nom</th><th>Prénom</th><th>Email</th>
+      <th>Taille</th><th>Poids</th><th>IMC</th><th>Inscrit le</th>
+    </tr></thead>
+    <tbody>
+      <tr *ngFor="let m of membres">
+        <td><code>{{ m.idSalleSport }}</code></td>
+        <td>{{ m.nom }}</td>
+        <td>{{ m.prenom }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.taille }} cm</td>
+        <td>{{ m.poids }} kg</td>
+        <td><span [class]="'imc-badge ' + imcClass(m.taille, m.poids)">{{ imcVal(m.taille, m.poids) }}</span></td>
+        <td>{{ m.dateInscription | date:'dd/MM/yyyy' }}</td>
+      </tr>
+      <tr *ngIf="membres.length === 0">
+        <td colspan="8" class="empty">Aucun membre trouvé</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a routerLink="/admin/dashboard" class="btn-secondary">← Retour</a>
+</div>

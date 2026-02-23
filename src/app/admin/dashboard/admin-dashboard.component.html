@@ -1,0 +1,23 @@
+<div class="dashboard">
+  <nav class="navbar">
+    <span class="brand">🏋️ PFA GYM — Admin</span>
+    <div class="nav-links">
+      <a routerLink="/admin/membres">Membres</a>
+      <button (click)="logout()" class="btn-logout">Déconnexion</button>
+    </div>
+  </nav>
+  <div class="content">
+    <div class="loading" *ngIf="loading">Chargement...</div>
+    <div class="stats-grid" *ngIf="!loading">
+      <div class="stat-card">
+        <div class="stat-icon">💪</div>
+        <div class="stat-value">{{ totalMembres }}</div>
+        <div class="stat-label">Membres inscrits</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a routerLink="/admin/membres/create" class="btn-primary">+ Créer un Membre</a>
+      <a routerLink="/admin/membres"        class="btn-secondary">Voir tous les membres</a>
+    </div>
+  </div>
+</div>
