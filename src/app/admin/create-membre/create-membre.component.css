@@ -1,5 +1,26 @@
-.step-block { border:1px solid #e0e0e0; border-radius:10px; padding:20px; margin-bottom:20px;
-  h3 { font-size:.95rem; font-weight:700; margin-bottom:4px; }
-  .step-hint { color:#888; font-size:.82rem; margin-bottom:14px; }
-  &.step-locked { opacity:.5; pointer-events:none; }
+.step-block {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+/* Titre */
+.step-block h3 {
+  font-size: .95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Texte hint */
+.step-block .step-hint {
+  color: #888;
+  font-size: .82rem;
+  margin-bottom: 14px;
+}
+
+/* Etat verrouillé */
+.step-block.step-locked {
+  opacity: .5;
+  pointer-events: none;
 }

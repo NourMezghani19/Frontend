@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AdminService } from '../services/admin.service';
-import { MembreResponse } from '../models/membre.model';
+import { AdminService } from '@services/admin.service';
+import { MembreResponse } from '@models/membre.model';
 
 @Component({ selector: 'app-membres-list',
   templateUrl: './membres-list.component.html',
