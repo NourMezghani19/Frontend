@@ -6,7 +6,7 @@ import { MembresListResponse, CreateMembreDto, VerifIdResult } from '../models/m
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
-  private readonly URL = `${environment.apiUrl}/Admin`;
+  private readonly URL = `${environment.apiUrl}/Administrateur`;
 
   constructor(private http: HttpClient) {}
 

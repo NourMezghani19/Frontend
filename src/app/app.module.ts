@@ -39,20 +39,18 @@ import { AppComponent } from './app.component';
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
-import { AdminDashboardComponent } from './app/admin/dashboard/admin-dashboard/admin-dashboard.component';
-import { MembresListComponent } from './admin/membres-list/membres-list/membres-list.component';
-import { CreateMembreComponent } from './admin/create-membre/create-membre/create-membre.component';
+
 
 // Farah
 /*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
 import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
-import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
+import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';*/
 
 // Nour
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
-
+/*
 // Emna
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';

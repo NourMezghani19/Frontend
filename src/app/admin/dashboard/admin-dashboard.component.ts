@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { AdminService } from '../../services/admin.service';
-import { AuthService } from '../../services/auth.service';
+import { AdminService } from '@services/admin.service';
+import { AuthService } from '@services/auth.service';
 
 @Component({ selector: 'app-admin-dashboard',
   templateUrl: './admin-dashboard.component.html',
