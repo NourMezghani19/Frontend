@@ -1,33 +1,3 @@
-/*import { NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing.module';
-import { AppComponent } from './app.component';
-import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
-import { AuthInterceptor } from '../interceptors/auth.interceptor';
-
-
-@NgModule({
-  declarations: [
-    AppComponent
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    HttpClientModule,
-    ReactiveFormsModule
-  ],
-  providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: AuthInterceptor,
-      multi: true
-    }
-  ],
-  bootstrap: [AppComponent]
-})
-export class AppModule { }*/
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -42,6 +12,9 @@ import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.compon
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
+import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
+import { MembresListComponent } from './admin/membres-list/membres-list.component';
+import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
 
 // Farah
 /*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
@@ -64,7 +37,12 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     LoginComponent,
     UnauthorizedComponent,
     // Mohamed
-    LoginComponent, UnauthorizedComponent, ProfilComponent, EditProfilComponent, ChangePasswordComponent,
+    ProfilComponent, 
+    EditProfilComponent, 
+    ChangePasswordComponent,
+    AdminDashboardComponent, 
+    MembresListComponent, 
+    CreateMembreComponent,
     // Farah
    /* SaDashboardComponent, AdminsListComponent, CreateAdminComponent,
     // Nour

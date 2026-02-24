@@ -6,11 +6,11 @@ import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
 //import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
 //import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
-/*import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
+//import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
-import { ProfilComponent } from './membre/profil/profil.component';
+/*import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';*/
 
@@ -19,7 +19,7 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
-  // -------- SUPERADMIN (Farah) --------
+  /*// -------- SUPERADMIN (Farah) --------
   {
     path: 'superadmin',
     canActivate: [AuthGuard, RoleGuard],
@@ -30,7 +30,7 @@ const routes: Routes = [
       //{ path: 'admins',        component: AdminsListComponent },
       //{ path: 'admins/create', component: CreateAdminComponent }
     ]
-  },
+  },*/
 
   // -------- ADMIN (Nour) --------
   {
@@ -39,12 +39,12 @@ const routes: Routes = [
     data: { roles: ['Administrateur'] },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      //{ path: 'dashboard',       component: AdminDashboardComponent },
-      //{ path: 'membres',         component: MembresListComponent },
-      //{ path: 'membres/create',  component: CreateMembreComponent }
+      { path: 'dashboard',       component: AdminDashboardComponent },
+      { path: 'membres',         component: MembresListComponent },
+      { path: 'membres/create',  component: CreateMembreComponent }
     ]
   },
-
+/*
   // -------- MEMBRE (Emna) --------
   {
     path: 'membre',
@@ -56,11 +56,11 @@ const routes: Routes = [
       //{ path: 'edit',           component: EditProfilComponent },
       //{ path: 'change-password', component: ChangePasswordComponent }
     ]
-  }
+  }*/
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule {}
+export class AppRoutingModule {} 
