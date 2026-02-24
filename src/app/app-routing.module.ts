@@ -10,9 +10,9 @@ import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.compon
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
-/*import { ProfilComponent } from './membre/profil/profil.component';
+import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
-import { ChangePasswordComponent } from './membre/change-password/change-password.component';*/
+import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -44,7 +44,7 @@ const routes: Routes = [
       { path: 'membres/create',  component: CreateMembreComponent }
     ]
   },
-/*
+
   // -------- MEMBRE (Emna) --------
   {
     path: 'membre',
@@ -52,11 +52,11 @@ const routes: Routes = [
     data: { roles: ['Membre'] },
     children: [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
-      //{ path: 'profil',         component: ProfilComponent },
-      //{ path: 'edit',           component: EditProfilComponent },
-      //{ path: 'change-password', component: ChangePasswordComponent }
+      { path: 'profil',         component: ProfilComponent },
+      { path: 'edit',           component: EditProfilComponent },
+      { path: 'change-password', component: ChangePasswordComponent }
     ]
-  }*/
+  }
 ];
 
 @NgModule({
