@@ -3,7 +3,7 @@
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
-    "paths": {
+     "paths": {
       "@services/*": ["src/services/*"],
       "@models/*": ["src/models/*"]
     },

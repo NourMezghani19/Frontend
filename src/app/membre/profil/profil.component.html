@@ -1,0 +1,60 @@
+<div class="profil-page">
+  <nav class="navbar">
+    <span class="brand">🏋️ PFA GYM</span>
+    <div class="nav-links">
+      <a routerLink="/membre/change-password">Changer mot de passe</a>
+      <button (click)="logout()" class="btn-logout">Déconnexion</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <div class="loading" *ngIf="loading">Chargement...</div>
+    <div class="alert-success" *ngIf="message">{{ message }}</div>
+    <div class="alert-error"   *ngIf="error">{{ error }}</div>
+
+    <div class="profil-card" *ngIf="profil">
+
+      <!-- Photo avec overlay hover -->
+      <div class="photo-section">
+        <label for="photo-input" class="photo-wrap">
+          <img [src]="photoUrl()" [alt]="profil.nom">
+          <div class="overlay">{{ uploading ? 'Upload...' : '📷 Changer' }}</div>
+        </label>
+        <input id="photo-input" type="file" accept="image/*"
+               (change)="onPhoto($event)" style="display:none">
+        <h2>{{ profil.prenom }} {{ profil.nom }}</h2>
+        <p>{{ profil.email }}</p>
+      </div>
+
+      <!-- Infos -->
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Téléphone</span>
+          <span class="info-val">{{ profil.telephone ?? '—' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Taille</span>
+          <span class="info-val">{{ profil.taille }} cm</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Poids</span>
+          <span class="info-val">{{ profil.poids }} kg</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">IMC</span>
+          <span [class]="'imc-badge ' + imcClass()">
+            {{ profil.iMC | number:'1.1-1' }} — {{ profil.categorieIMC }}
+          </span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Inscrit le</span>
+          <span class="info-val">{{ profil.dateInscription | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+
+      <div class="profil-actions">
+        <a routerLink="/membre/edit" class="btn-primary">✏️ Modifier mon profil</a>
+      </div>
+    </div>
+  </div>
+</div>
