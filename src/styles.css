@@ -66,3 +66,95 @@ body {
 ::-webkit-scrollbar-track { background: var(--dark); }
 ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
+
+
+/* ══════════════════════════════════════════
+   COLLER DANS src/styles.css  (global)
+   Contrôle la hauteur réelle des champs
+   Material — NE PAS mettre dans le component
+══════════════════════════════════════════ */
+
+/* ── Hauteur 42px : lisible mais compact ── */
+.mdc-text-field--filled {
+  min-height: 45px !important;
+  height: 42px !important;
+  background-color: #d4d4d4 !important;
+  border-radius: 0 !important;
+  border: 1px solid #bbb !important;
+  border-left: 4px solid #e53935 !important;
+  box-sizing: border-box !important;
+}
+
+.mdc-text-field--filled .mat-mdc-form-field-flex {
+  padding-top: 0 !important;
+  height: 42px !important;
+  align-items: center !important;
+}
+
+.mdc-text-field--filled .mat-mdc-form-field-infix {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  min-height: 42px !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* ── Input text ── */
+.mdc-text-field--filled .mdc-text-field__input {
+  height: 42px !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  font-size: .90rem !important;
+  color: #333 !important;
+  box-sizing: border-box !important;
+  caret-color: #e53935 !important;
+}
+
+/* ── Select ── */
+.mdc-text-field--filled .mat-mdc-select {
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+  font-size: .90rem !important;
+  color: #333 !important;
+}
+
+/* ── Focus ── */
+.mdc-text-field--filled.mdc-text-field--focused {
+  background-color: #c8c8c8 !important;
+  border: 1px solid #e53935 !important;
+  border-left: 4px solid #c62828 !important;
+}
+
+/* ── Supprimer underline et label flottant ── */
+.mdc-text-field--filled .mdc-line-ripple { display: none !important; }
+.mdc-text-field--filled .mdc-floating-label { display: none !important; }
+.mdc-text-field--filled::before { display: none !important; }
+.mdc-text-field--filled::after  { display: none !important; }
+
+/* ── Supprimer espace bas (hint/error) ── */
+.mat-mdc-form-field-subscript-wrapper { display: none !important; }
+app-create-admin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* ── Panel dropdown même largeur que le champ ── */
+.mat-mdc-select-panel {
+  min-width: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+.mat-mdc-option {
+  min-height: 36px !important;
+  height: 36px !important;
+  font-size: .75rem !important;    /* ← réduit */
+  padding: 0 12px !important;
+  line-height: 36px !important;
+}
+
+.mat-mdc-option .mdc-list-item__primary-text {
+  font-size: .75rem !important;    /* ← réduit */
+}

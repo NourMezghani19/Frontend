@@ -1,17 +1,17 @@
-<div style="padding:32px 40px">
+<!--<div style="padding:32px 40px">
   <h2 style="font-size:1.4rem;font-weight:800;margin-bottom:24px">➕ Créer un compte</h2>
 
   <div style="background:#fff;border-radius:12px;padding:28px;
               max-width:700px;box-shadow:0 2px 10px rgba(0,0,0,.06)">
 
-    <!-- Succès -->
+  
     <div *ngIf="succesMsg"
          style="background:#eafaf1;color:#1e8449;border:1px solid #a9dfbf;
                 padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:500">
       ✅ {{ succesMsg }}
     </div>
 
-    <!-- Erreur -->
+   
     <div *ngIf="erreurMsg"
          style="background:#fdedec;color:#c0392b;border:1px solid #f5b7b1;
                 padding:12px 16px;border-radius:8px;margin-bottom:16px;font-size:.88rem;font-weight:500">
@@ -20,7 +20,7 @@
 
     <form [formGroup]="form" (ngSubmit)="submit()">
 
-      <!-- Nom / Prénom -->
+     
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
         <div style="margin-bottom:16px">
           <label style="display:block;font-size:.83rem;font-weight:700;margin-bottom:5px">Nom</label>
@@ -39,7 +39,7 @@
         </div>
       </div>
 
-      <!-- Email / Téléphone -->
+     
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
         <div style="margin-bottom:16px">
           <label style="display:block;font-size:.83rem;font-weight:700;margin-bottom:5px">Email</label>
@@ -58,7 +58,7 @@
         </div>
       </div>
 
-      <!-- Rôle -->
+   
       <div style="margin-bottom:16px">
         <label style="display:block;font-size:.83rem;font-weight:700;margin-bottom:5px">Rôle</label>
         <select formControlName="role"
@@ -69,7 +69,7 @@
         </select>
       </div>
 
-      <!-- Mot de passe -->
+   
       <div style="margin-bottom:20px">
         <label style="display:block;font-size:.83rem;font-weight:700;margin-bottom:5px">Mot de passe</label>
         <input formControlName="motDePasse" type="password" placeholder="••••••••"
@@ -78,7 +78,7 @@
         <span *ngIf="inv('motDePasse')" style="color:#e74c3c;font-size:.75rem">Minimum 6 caractères</span>
       </div>
 
-      <!-- Boutons -->
+    
       <div style="display:flex;gap:12px">
         <button type="submit" [disabled]="loading"
                 style="padding:10px 24px;background:#3498db;color:#fff;border:none;
@@ -95,4 +95,86 @@
 
     </form>
   </div>
+</div>-->
+<div class="page-wrapper">
+
+  <div class="left-panel">
+    <img src="assets/bodybuilder.jpg" alt="gym">
+    <div class="left-overlay">
+      <h1>Espace Super<br>Administrateur</h1>
+      <div class="red-line"></div>
+      <p>Création et gestion des comptes</p>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="form-card">
+
+      <h2>Créer un compte</h2>
+      <p class="subtitle">espace super admin</p>
+
+      <div *ngIf="succesMsg" class="msg-success">✅ {{ succesMsg }}</div>
+      <div *ngIf="erreurMsg" class="msg-error">❌ {{ erreurMsg }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <div class="row-2">
+          <div class="field-block">
+            <span class="field-label">Nom</span>
+            <mat-form-field appearance="fill">
+              <input matInput formControlName="nom" placeholder="nom">
+              <mat-error *ngIf="inv('nom')">Obligatoire</mat-error>
+            </mat-form-field>
+          </div>
+          <div class="field-block">
+            <span class="field-label">Prénom</span>
+            <mat-form-field appearance="fill">
+              <input matInput formControlName="prenom" placeholder="prenom">
+              <mat-error *ngIf="inv('prenom')">Obligatoire</mat-error>
+            </mat-form-field>
+          </div>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label">Email</span>
+          <mat-form-field appearance="fill">
+            <input matInput formControlName="email" type="email" placeholder="email@gmail.com">
+            <mat-error *ngIf="inv('email')">Email invalide</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label">Téléphone</span>
+          <mat-form-field appearance="fill">
+            <input matInput formControlName="telephone" placeholder="00 000 000">
+            <mat-error *ngIf="inv('telephone')">Obligatoire</mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label">Rôle</span>
+          <mat-form-field appearance="fill">
+            <mat-select formControlName="role">
+              <mat-option value="Administrateur">Administrateur</mat-option>
+              <mat-option value="SuperAdministrateur">Super Administrateur</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+
+        <div class="field-block">
+          <span class="field-label">Mot de passe</span>
+          <mat-form-field appearance="fill">
+            <input matInput formControlName="motDePasse" type="password" placeholder="••••••••">
+            <mat-error *ngIf="inv('motDePasse')">Minimum 6 caractères</mat-error>
+          </mat-form-field>
+        </div>
+
+        <button type="submit" class="btn-create" [disabled]="loading">
+          {{ loading ? 'Création...' : 'Créer' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+
 </div>

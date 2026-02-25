@@ -9,7 +9,13 @@ import { SuperAdminService } from '../../../services/superadmin.service';
   styleUrls: ['./create-admin.component.css']
 })
 export class CreateAdminComponent {
+ ngOnInit(): void {
+    document.body.style.overflow = 'hidden';
+  }
 
+  ngOnDestroy(): void {
+    document.body.style.overflow = '';  // ← restaure pour les autres pages
+  }
   loading   = false;
   succesMsg = '';
   erreurMsg = '';

@@ -37,6 +37,11 @@ import { AppComponent } from './app.component';
 //Material
 import{MatIconModule} from '@angular/material/icon';
 import {MatTableModule} from '@angular/material/table';
+import{MatInputModule} from '@angular/material/input';
+import { MatFormFieldModule }  from '@angular/material/form-field';
+import { MatSelectModule }     from '@angular/material/select';
+import { MatButtonModule }     from '@angular/material/button';
+
 // Mohamed
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
@@ -82,7 +87,11 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     FormsModule,
     BrowserAnimationsModule,
     MatIconModule,
-    MatTableModule
+    MatTableModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatButtonModule
    
   ],
   providers: [
