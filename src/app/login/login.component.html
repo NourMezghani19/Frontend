@@ -1,4 +1,4 @@
-<div class="login-page">
+<!--<div class="login-page">
   <div class="login-card">
     <div class="logo">🏋️</div>
     <h1>PFA GYM</h1>
@@ -27,5 +27,63 @@
         {{ loading ? 'Connexion...' : 'Se connecter' }}
       </button>
     </form>
+  </div>
+</div>-->
+<div class="login-page">
+  <!-- COLONNE GAUCHE -->
+  <div class="login-left">
+    <div class="left-content">
+      <!-- Logo dans carré noir (exact comme ta nouvelle image) -->
+      <div class="logo-box">
+        <img src="assets/logo.jpeg" alt="CPF Gym" class="logo-img">
+      </div>
+
+      <!-- Texte gauche (tout en majuscules + ligne rouge) -->
+      <div class="slogan">
+        <h2>VOTRE ESPACE FITNESS, SIMPLEMENT.</h2>
+        <div class="red-line"></div>
+        <p>Connectez-vous pour accéder à vos cours, programme sportif et suivi nutritionnel.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLONNE DROITE -->
+  <div class="login-right">
+    <div class="login-card">
+      <h1>CONNEXION</h1>
+      <p class="access-text">ACCÈS ESPACE MEMBRE</p>
+
+      <div class="alert-error" *ngIf="error">
+        <span class="material-icons">error_outline</span>
+        {{ error }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label>ADRESSE EMAIL</label>
+          <input type="email" formControlName="email"
+                 placeholder="exemple@gmail.com"
+                 [class.is-error]="inv('email')">
+          <span class="error-msg" *ngIf="inv('email')">Email invalide</span>
+        </div>
+
+        <div class="form-group">
+          <label>MOT DE PASSE</label>
+          <div class="password-wrapper">
+            <input type="password" formControlName="motDePasse"
+                   placeholder="••••••••"
+                   [class.is-error]="inv('motDePasse')">
+          </div>
+          <span class="error-msg" *ngIf="inv('motDePasse')">Minimum 6 caractères</span>
+        </div>
+
+        <button type="submit" class="btn-primary btn-block" [disabled]="loading">
+          SE CONNECTER
+        </button>
+      </form>
+
+      <div class="divider"><span>ou</span></div>
+      <p class="register-hint">Pas encore membre ? <a href="#">Découvrez notre salle !</a></p>
+    </div>
   </div>
 </div>

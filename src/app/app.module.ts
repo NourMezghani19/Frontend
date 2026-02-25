@@ -34,19 +34,24 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-
+//Material
+import{MatIconModule} from '@angular/material/icon';
+import {MatTableModule} from '@angular/material/table';
 // Mohamed
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
 
 // Farah
-/*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
+import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
 import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
 import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
+import { SuperListComponent } from './superadmin/super-list/super-list.component';
+import { SuperNavbarComponent } from './superadmin/super-navbar/super-navbar.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // Nour
-import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
+/*import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
 
@@ -61,11 +66,11 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     LoginComponent,
     UnauthorizedComponent,
     // Mohamed
-    LoginComponent, UnauthorizedComponent,
+    LoginComponent, UnauthorizedComponent, SaDashboardComponent, AdminsListComponent, CreateAdminComponent,
     // Farah
-   /* SaDashboardComponent, AdminsListComponent, CreateAdminComponent,
+    SaDashboardComponent, AdminsListComponent, CreateAdminComponent, SuperListComponent, SuperNavbarComponent,
     // Nour
-    AdminDashboardComponent, MembresListComponent, CreateMembreComponent,
+    /*AdminDashboardComponent, MembresListComponent, CreateMembreComponent,
     // Emna
     ProfilComponent, EditProfilComponent, ChangePasswordComponent*/
   ],
@@ -74,7 +79,11 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     AppRoutingModule,
     HttpClientModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    BrowserAnimationsModule,
+    MatIconModule,
+    MatTableModule
+   
   ],
   providers: [
     {

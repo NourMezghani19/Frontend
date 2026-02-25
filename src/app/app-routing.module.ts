@@ -4,10 +4,11 @@ import { AuthGuard } from '../guards/auth.guard';
 import { RoleGuard } from '../guards/role.guard';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
-//import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
-//import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
-/*import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
-import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
+import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
+import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
+import { SuperListComponent } from './superadmin/super-list/super-list.component';
+import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
+/*import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
 import { ProfilComponent } from './membre/profil/profil.component';
@@ -22,17 +23,19 @@ const routes: Routes = [
   // -------- SUPERADMIN (Farah) --------
   {
     path: 'superadmin',
+    //path: 'SuperAdministrateur',
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['SuperAdministrateur'] },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      //{ path: 'dashboard',     component: SaDashboardComponent },
-      //{ path: 'admins',        component: AdminsListComponent },
-      //{ path: 'admins/create', component: CreateAdminComponent }
+      { path: 'dashboard',     component: SaDashboardComponent },
+      { path: 'admins',        component: AdminsListComponent },
+      { path: 'super-list',   component: SuperListComponent },
+      { path: 'admins/create', component: CreateAdminComponent }
     ]
   },
 
-  // -------- ADMIN (Nour) --------
+  /*// -------- ADMIN (Nour) --------
   {
     path: 'admin',
     canActivate: [AuthGuard, RoleGuard],
@@ -56,7 +59,7 @@ const routes: Routes = [
       //{ path: 'edit',           component: EditProfilComponent },
       //{ path: 'change-password', component: ChangePasswordComponent }
     ]
-  }
+  }*/
 ];
 
 @NgModule({

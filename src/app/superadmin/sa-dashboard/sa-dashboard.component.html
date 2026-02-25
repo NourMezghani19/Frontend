@@ -1,0 +1,65 @@
+
+<div class="dashboard">
+  <div class="content">
+
+    <div class="page-header">
+      <div>
+        <h2>Bonjour, <span class="highlight">{{ nomComplet }}</span> </h2>
+        <p class="subtitle">Tableau de bord SuperAdministrateur</p>
+      </div>
+ 
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="loading" *ngIf="loading">
+      <mat-icon class="spin">sync</mat-icon>
+      <span>Chargement des données...</span>
+    </div>
+
+    <div class="stats-grid" *ngIf="!loading">
+
+      <div class="stat-card" routerLink="/superadmin/admins">
+        <div class="stat-top">
+          <div class="stat-icon">
+            <mat-icon>manage_accounts</mat-icon>
+          </div>
+          <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+        </div>
+        <div class="stat-value">{{ totalAdmins }}</div>
+        <div class="stat-label">Administrateurs</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill" [style.width.%]="60"></div>
+        </div>
+      </div>
+
+      <div class="stat-card" routerLink="/superadmin/super-list">
+        <div class="stat-top">
+          <div class="stat-icon stat-icon--super">
+            <mat-icon>admin_panel_settings</mat-icon>
+          </div>
+          <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+        </div>
+        <div class="stat-value">{{ totalSuperAdmins }}</div>
+        <div class="stat-label">Super Administrateurs</div>
+        <div class="stat-bar">
+          <div class="stat-bar-fill stat-bar-fill--super" [style.width.%]="40"></div>
+        </div>
+      </div>
+
+  
+
+    </div>
+
+ 
+
+    <div class="actions" *ngIf="!loading">
+      <a routerLink="/superadmin/admins/create" class="btn-primary">
+        <mat-icon>person_add</mat-icon>
+        <span>Créer un compte</span>
+      </a>
+  
+    </div>
+
+  </div>
+</div>
