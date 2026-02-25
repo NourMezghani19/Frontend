@@ -1,60 +1,142 @@
-<div class="profil-page">
-  <nav class="navbar">
-    <span class="brand">🏋️ PFA GYM</span>
-    <div class="nav-links">
-      <a routerLink="/membre/change-password">Changer mot de passe</a>
-      <button (click)="logout()" class="btn-logout">Déconnexion</button>
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- HEADER -->
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">Mon Profil</h1>
+      </div>
+      <button (click)="logout()" class="btn-back">Déconnexion</button>
     </div>
-  </nav>
 
-  <div class="content">
-    <div class="loading" *ngIf="loading">Chargement...</div>
-    <div class="alert-success" *ngIf="message">{{ message }}</div>
-    <div class="alert-error"   *ngIf="error">{{ error }}</div>
+    <!-- ALERTS -->
+    <div class="g-alert alert-ok" *ngIf="message">
+      <div class="g-dot"></div>{{ message }}
+    </div>
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
+    </div>
 
-    <div class="profil-card" *ngIf="profil">
-
-      <!-- Photo avec overlay hover -->
-      <div class="photo-section">
-        <label for="photo-input" class="photo-wrap">
-          <img [src]="photoUrl()" [alt]="profil.nom">
-          <div class="overlay">{{ uploading ? 'Upload...' : '📷 Changer' }}</div>
-        </label>
-        <input id="photo-input" type="file" accept="image/*"
-               (change)="onPhoto($event)" style="display:none">
-        <h2>{{ profil.prenom }} {{ profil.nom }}</h2>
-        <p>{{ profil.email }}</p>
-      </div>
-
-      <!-- Infos -->
-      <div class="info-grid">
-        <div class="info-item">
-          <span class="info-label">Téléphone</span>
-          <span class="info-val">{{ profil.telephone ?? '—' }}</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Taille</span>
-          <span class="info-val">{{ profil.taille }} cm</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Poids</span>
-          <span class="info-val">{{ profil.poids }} kg</span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">IMC</span>
-          <span [class]="'imc-badge ' + imcClass()">
-            {{ profil.iMC | number:'1.1-1' }} — {{ profil.categorieIMC }}
-          </span>
-        </div>
-        <div class="info-item">
-          <span class="info-label">Inscrit le</span>
-          <span class="info-val">{{ profil.dateInscription | date:'dd/MM/yyyy' }}</span>
-        </div>
-      </div>
-
-      <div class="profil-actions">
-        <a routerLink="/membre/edit" class="btn-primary">✏️ Modifier mon profil</a>
+    <!-- LOADING -->
+    <div class="glass-card" *ngIf="loading">
+      <div class="gc-top-stripe"></div>
+      <div class="gc-inner" style="text-align:center; padding:60px">
+        <span class="spinner"></span>
+        <p style="margin-top:16px; color:#a1a1aa">Chargement...</p>
       </div>
     </div>
+
+    <!-- PROFIL CONTENT -->
+    <div class="profil-grid" *ngIf="!loading && profil">
+
+      <!-- ── COLONNE GAUCHE ── -->
+      <div class="profil-col-left">
+
+        <!-- Avatar Card -->
+        <div class="glass-card">
+          <div class="gc-top-stripe"></div>
+          <div class="gc-inner avatar-card">
+
+            <label for="photo-input" class="avatar-wrap">
+
+              <!-- ✅ photoUrl() du composant (avec cache-busting) + onImgError fallback -->
+              <img *ngIf="profil.photoProfile"
+                   [src]="photoUrl()"
+                   [alt]="profil.nom"
+                   (error)="onImgError($event)" />
+
+              <span *ngIf="!profil.photoProfile" class="avatar-initials">
+                {{ profil.prenom[0] }}{{ profil.nom[0] }}
+              </span>
+
+              <div class="avatar-hover">{{ uploading ? '...' : '📷' }}</div>
+            </label>
+
+            <input id="photo-input" type="file" accept="image/*"
+                   (change)="onPhoto($event)" style="display:none">
+
+            <h2 class="avatar-name">{{ profil.prenom }} {{ profil.nom }}</h2>
+            <p class="avatar-email">{{ profil.email }}</p>
+            <div class="avatar-badge">Membre</div>
+          </div>
+        </div>
+
+        <!-- Stats Card -->
+        <div class="glass-card">
+          <div class="gc-top-stripe"></div>
+          <div class="gc-inner">
+            <p class="section-label">Statistiques</p>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-val">{{ profil.taille }}</span>
+                <span class="stat-unit">cm</span>
+                <span class="stat-lbl">Taille</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span class="stat-val">{{ profil.poids }}</span>
+                <span class="stat-unit">kg</span>
+                <span class="stat-lbl">Poids</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item">
+                <span [class]="'stat-val imc-' + imcClass()">
+                  {{ profil.iMC | number:'1.1-1' }}
+                </span>
+                <span class="stat-lbl" style="margin-top:2px">IMC</span>
+                <span [class]="'imc-cat imc-' + imcClass()">{{ profil.categorieIMC }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── COLONNE DROITE ── -->
+      <div class="profil-col-right">
+
+        <!-- Info Card -->
+        <div class="glass-card">
+          <div class="gc-top-stripe"></div>
+          <div class="gc-inner">
+            <div class="step-header">
+              <div><p class="step-title">Informations personnelles</p></div>
+            </div>
+            <div class="info-list">
+              <div class="info-row">
+                <span class="info-lbl">Téléphone</span>
+                <span class="info-val">{{ profil.telephone ?? '—' }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-lbl">Inscrit le</span>
+                <span class="info-val">{{ profil.dateInscription | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions Card -->
+        <div class="glass-card">
+          <div class="gc-top-stripe red-stripe"></div>
+          <div class="gc-inner">
+            <div class="step-header">
+              <div><p class="step-title">Gestion du compte</p></div>
+            </div>
+            <div class="f-actions" style="flex-direction:column; gap:14px; margin-top:0">
+              <a routerLink="/membre/edit" class="btn-verify"
+                 style="text-align:center; text-decoration:none; display:block">
+                &nbsp;&nbsp;Modifier mes informations
+              </a>
+              <a routerLink="/membre/change-password" class="btn-ghost2"
+                 style="text-align:center; text-decoration:none; display:block">
+                &nbsp;&nbsp;Modifier le mot de passe
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>
