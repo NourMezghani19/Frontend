@@ -1,0 +1,171 @@
+/* ── WRAPPER ── */
+.wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 40px;
+}
+
+/* ── CARD ── */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 50px 60px;
+  width: 65%;
+  height: calc(100vh - 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 6px 16px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.6s ease forwards;
+}
+
+/* ── TITLE ── */
+.title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #e31e24;
+  text-align: center;
+  margin: 0 0 36px;
+}
+
+/* ── SUCCESS ── */
+.success {
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2e7d32;
+  padding: 20px;
+  background: #f1f8f1;
+  border-radius: 10px;
+}
+
+/* ── FORM ── */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* ── FIELD ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field__wrap {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border: none;
+  border-left: 3px solid #e31e24;
+  border-radius: 0 6px 6px 0;
+  min-height: 56px;
+  width: 100%;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.field__wrap:focus-within {
+  background: #efefef;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.field__wrap--textarea {
+  min-height: auto;
+  align-items: flex-start;
+}
+
+.field__input {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  color: #333;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.field__input::placeholder {
+  color: #aaa;
+}
+
+.field__textarea {
+  resize: none;
+  padding-top: 14px;
+  line-height: 1.6;
+  min-height: 120px;
+}
+
+.field__error {
+  font-size: 0.72rem;
+  color: #e31e24;
+  font-weight: 600;
+  padding-left: 2px;
+}
+
+.field--error .field__wrap {
+  border-left-color: #c00;
+  background: #fff5f5;
+}
+
+/* ── BUTTON ── */
+.btn {
+  margin-top: 20px;
+  width: 60%;
+  align-self: center;
+  min-height: 56px;
+  background: #e31e24;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  background: #c41019;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(227, 30, 36, 0.45);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── SPINNER ── */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,88 @@
+<p>contact-form works!</p>
+<div class="wrapper">
+  <div class="card">
+
+    <h1 class="title">Contact</h1>
+
+    <!-- Message de succès -->
+    <div class="success" *ngIf="isSent">
+      ✅ Message envoyé avec succès !
+    </div>
+
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate *ngIf="!isSent">
+
+      <!-- Nom -->
+      <div class="field" [class.field--error]="nom?.invalid && nom?.touched">
+        <div class="field__wrap">
+          <input
+            type="text"
+            formControlName="nom"
+            class="field__input"
+            placeholder="Ton nom et prénom"
+          />
+        </div>
+        <span class="field__error" *ngIf="nom?.touched && nom?.errors?.['required']">
+          Le nom est requis.
+        </span>
+      </div>
+
+      <!-- Email -->
+      <div class="field" [class.field--error]="email?.invalid && email?.touched">
+        <div class="field__wrap">
+          <input
+            type="email"
+            formControlName="email"
+            class="field__input"
+            placeholder="Adresse e-mail"
+          />
+        </div>
+        <span class="field__error" *ngIf="email?.touched && email?.errors?.['required']">
+          L'email est requis.
+        </span>
+        <span class="field__error" *ngIf="email?.touched && email?.errors?.['email']">
+          Format invalide.
+        </span>
+      </div>
+
+      <!-- Sujet -->
+      <div class="field" [class.field--error]="sujet?.invalid && sujet?.touched">
+        <div class="field__wrap">
+          <input
+            type="text"
+            formControlName="sujet"
+            class="field__input"
+            placeholder="Sujet"
+          />
+        </div>
+        <span class="field__error" *ngIf="sujet?.touched && sujet?.errors?.['required']">
+          Le sujet est requis.
+        </span>
+      </div>
+
+      <!-- Message -->
+      <div class="field" [class.field--error]="message?.invalid && message?.touched">
+        <div class="field__wrap field__wrap--textarea">
+          <textarea
+            formControlName="message"
+            class="field__input field__textarea"
+            placeholder="Message"
+            rows="4"
+          ></textarea>
+        </div>
+        <span class="field__error" *ngIf="message?.touched && message?.errors?.['required']">
+          Le message est requis.
+        </span>
+        <span class="field__error" *ngIf="message?.touched && message?.errors?.['minlength']">
+          10 caractères minimum.
+        </span>
+      </div>
+
+      <!-- Bouton -->
+      <button type="submit" class="btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">ENVOYER</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+
+    </form>
+  </div>
+</div>

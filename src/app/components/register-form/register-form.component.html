@@ -1,0 +1,97 @@
+<div class="panel">
+  <div class="card">
+
+    <h1 class="title">Créer un compte</h1>
+    <p class="subtitle">espace super admin</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" novalidate>
+
+      <!-- NOM -->
+      <div class="field" [class.field--error]="nom?.invalid && nom?.touched">
+        <label class="field__label">NOM</label>
+        <div class="field__wrap">
+          <input
+            type="text"
+            formControlName="nom"
+            class="field__input"
+            placeholder="nom"
+          />
+        </div>
+        <span class="field__error" *ngIf="nom?.touched && nom?.errors?.['required']">
+          Le nom est requis.
+        </span>
+      </div>
+
+      <!-- PRENOM -->
+      <div class="field" [class.field--error]="prenom?.invalid && prenom?.touched">
+        <label class="field__label">PRENOM</label>
+        <div class="field__wrap">
+          <input
+            type="text"
+            formControlName="prenom"
+            class="field__input"
+            placeholder="prenom"
+          />
+        </div>
+        <span class="field__error" *ngIf="prenom?.touched && prenom?.errors?.['required']">
+          Le prénom est requis.
+        </span>
+      </div>
+
+      <!-- EMAIL -->
+      <div class="field" [class.field--error]="email?.invalid && email?.touched">
+        <label class="field__label">EMAIL</label>
+        <div class="field__wrap">
+          <input
+            type="email"
+            formControlName="email"
+            class="field__input"
+            placeholder="email@gmail.com"
+          />
+        </div>
+        <span class="field__error" *ngIf="email?.touched && email?.errors?.['required']">
+          L'email est requis.
+        </span>
+        <span class="field__error" *ngIf="email?.touched && email?.errors?.['email']">
+          Format invalide.
+        </span>
+      </div>
+
+      <!-- TELEPHONE -->
+      <div class="field" [class.field--error]="telephone?.invalid && telephone?.touched">
+        <label class="field__label">TELEPHONE</label>
+        <div class="field__wrap">
+          <input
+            type="tel"
+            formControlName="telephone"
+            class="field__input"
+            placeholder="00 000 000"
+          />
+        </div>
+        <span class="field__error" *ngIf="telephone?.touched && telephone?.errors?.['required']">
+          Le téléphone est requis.
+        </span>
+        <span class="field__error" *ngIf="telephone?.touched && telephone?.errors?.['pattern']">
+          Format invalide.
+        </span>
+      </div>
+
+      <!-- ROLE -->
+      <div class="field" [class.field--error]="role?.invalid && role?.touched">
+        <label class="field__label">ROLE</label>
+        <div class="field__wrap field__wrap--select">
+          <select formControlName="role" class="field__input field__select">
+            <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- BOUTON -->
+      <button type="submit" class="btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Créer</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+      </button>
+
+    </form>
+  </div>
+</div>
