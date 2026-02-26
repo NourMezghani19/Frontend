@@ -15,6 +15,7 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
+import { NavbarComponent } from './navbar/navbar.component';
 
 // Farah
 /*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
@@ -42,7 +43,7 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     ChangePasswordComponent,
     AdminDashboardComponent, 
     MembresListComponent, 
-    CreateMembreComponent,
+    CreateMembreComponent, NavbarComponent,
     // Farah
    /* SaDashboardComponent, AdminsListComponent, CreateAdminComponent,
     // Nour

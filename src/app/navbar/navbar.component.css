@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* ════════════════════════════════════════
+   NAVBAR — base
+════════════════════════════════════════ */
+.gn-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  background: #0c0c0c;
+  border-bottom: 1px solid #1e1e1e;
+  padding: 0 32px 0 0;
+  font-family: 'Outfit', sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 24px rgba(0,0,0,.6);
+}
+
+/* ── LEFT : barre + logo ── */
+.gn-left {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+/* Trait vertical coloré (exactement comme la capture) */
+.gn-stripe {
+  width: 4px;
+  flex-shrink: 0;
+  margin-right: 22px;
+}
+.gn-stripe--red  { background: #cc0000; }
+.gn-stripe--gold { background: #f59e0b; }
+
+/* Logo + sous-titre */
+.gn-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-right: 40px;
+  gap: 2px;
+}
+
+.gn-logo svg {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.gn-brand-sub {
+  font-size: .58rem;
+  font-weight: 700;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: #666;
+  line-height: 1;
+}
+.gn-brand-sub--gold { color: #f59e0b; }
+
+/* ── CENTER : liens ── */
+.gn-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+}
+
+.gn-link {
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: .9rem;
+  font-weight: 500;
+  color: #aaa;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .16s, color .16s;
+  letter-spacing: .1px;
+}
+
+.gn-link:hover {
+  background: rgba(255,255,255,.06);
+  color: #fff;
+}
+
+/* Lien actif — fond rouge foncé (comme "Tableau de bord" dans la capture) */
+.gn-link.gn-active {
+  background: #2a0505;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Bouton action (+ Nouveau membre, etc.) */
+.gn-link--action {
+  margin-left: 8px;
+  font-weight: 600;
+  color: #fff !important;
+}
+
+.gn-link--red {
+  background: #cc0000;
+}
+.gn-link--red:hover,
+.gn-link--red.gn-active {
+  background: #a80000 !important;
+  color: #fff !important;
+}
+
+.gn-link--gold {
+  background: #f59e0b;
+  color: #000 !important;
+}
+.gn-link--gold:hover,
+.gn-link--gold.gn-active {
+  background: #d97706 !important;
+  color: #000 !important;
+}
+
+/* ── RIGHT : avatar + déconnexion ── */
+.gn-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Avatar rond avec initiales */
+.gn-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.gn-avatar--red  { background: #cc0000; color: #fff; }
+.gn-avatar--gold { background: #f59e0b; color: #000; }
+
+/* Bouton Déconnexion */
+.gn-logout {
+  background: transparent;
+  border: 1px solid #2e2e2e;
+  color: #ccc;
+  font-family: 'Outfit', sans-serif;
+  font-size: .88rem;
+  font-weight: 500;
+  padding: 9px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: .2px;
+  transition: border-color .2s, color .2s, background .2s;
+}
+
+.gn-logout:hover {
+  border-color: #cc0000;
+  color: #fff;
+  background: rgba(204,0,0,.1);
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 960px) {
+  .gn-link        { padding: 8px 12px; font-size: .82rem; }
+  .gn-brand-sub   { display: none; }
+  .gn-nav         { padding-right: 20px; }
+}
+
+@media (max-width: 640px) {
+  .gn-links       { gap: 0; }
+  .gn-link        { padding: 7px 9px; font-size: .76rem; }
+  .gn-link--action{ margin-left: 4px; }
+  .gn-logout      { padding: 7px 14px; font-size: .8rem; }
+  .gn-brand       { padding-right: 16px; }
+}
