@@ -1,0 +1,162 @@
+/* ================================
+   GLOBAL FIX (IMPORTANT)
+================================ */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ================================
+   TOPBAR PREMIUM
+================================ */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 40px;
+  background: #000000;
+  border-bottom: 1px solid #1f1f25;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* LEFT */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+/* LOGO */
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-bar {
+  width: 4px;
+  height: 26px;
+  background: #dc2626;
+  border-radius: 2px;
+}
+
+.logo-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #f4f4f5;
+  letter-spacing: 1px;
+}
+
+.logo-sub {
+  display: block;
+  font-size: .65rem;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 2px;
+}
+
+/* NAVIGATION */
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-link {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: #9ca3af;
+  font-size: .85rem;
+  text-decoration: none;
+  transition: all .2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(255,255,255,.05);
+  color: #ffffff;
+}
+
+.nav-active {
+  background: rgba(220,38,38,.15);
+  color: #ffffff;
+}
+
+.nav-link-new {
+  background: rgba(220,38,38,.15);
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.nav-link-new:hover {
+  background: rgba(220,38,38,.3);
+  color: #fca5a5;
+}
+
+/* RIGHT */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: .85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-name {
+  font-size: .85rem;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+/* LOGOUT BUTTON */
+.logout-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #27272f;
+  background: transparent;
+  color: #9ca3af;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(220,38,38,.15);
+  border-color: rgba(220,38,38,.4);
+  color: #fca5a5;
+}
+/* IMAGE LOGO NAVBAR */
+.logo-img {
+  height: 32px;        /* taille réduite propre */
+  width: auto;         /* garde les proportions */
+  object-fit: contain; /* évite la déformation */
+  display: block;
+}

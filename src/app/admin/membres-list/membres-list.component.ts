@@ -2,39 +2,59 @@ import { Component, OnInit } from '@angular/core';
 import { AdminService } from '@services/admin.service';
 import { MembreResponse } from '@models/membre.model';
 
-@Component({ selector: 'app-membres-list',
+@Component({
+  selector:    'app-membres-list',
   templateUrl: './membres-list.component.html',
-  styleUrls: ['./membres-list.component.css'] })
+  styleUrls:   ['./membres-list.component.css']
+})
 export class MembresListComponent implements OnInit {
-  membres: MembreResponse[] = [];
-  search  = '';
-  loading = true;
-  message = '';
-  error   = '';
+  membres:    MembreResponse[] = [];
+  totalCount  = 0;
+  search      = '';
+  loading     = true;
+  error       = '';
 
   constructor(private svc: AdminService) {}
+  genreLabel(g: string): string {
+    if (!g) return '—';
+    const v = g.trim().toLowerCase();
+    if (['homme', 'h', 'm', 'male'].includes(v))  return 'Homme';
+    if (['femme', 'f', 'female'].includes(v)) return 'Femme';
+    return g; // retourne tel quel si inconnu
+  }
   ngOnInit(): void { this.load(); }
 
-  load(search?: string): void {
+  load(s?: string): void {
     this.loading = true;
-    this.svc.getMembres(search).subscribe({
-      next: r  => { this.membres = r.membres; this.loading = false; },
-      error: () => { this.loading = false; }
+    this.error = '';
+    this.svc.getMembres(s).subscribe({
+      next: r => {
+        this.membres = r.membres;
+        this.totalCount = r.count;
+        this.loading = false;
+      },
+      error: e => {
+        this.error = e.error?.message ?? 'Erreur';
+        this.loading = false;
+      }
     });
   }
 
-  // La recherche est côté serveur via le query param
   onSearch(): void { this.load(this.search || undefined); }
+  resetSearch(): void { this.search = ''; this.load(); }
 
-  imcClass(taille: number, poids: number): string {
-    const imc = poids / Math.pow(taille / 100, 2);
-    if (imc < 18.5) return 'imc-low';
-    if (imc < 25)   return 'imc-ok';
-    if (imc < 30)   return 'imc-warn';
-    return 'imc-danger';
+  // IMC
+  imc(t: number, p: number): number { return +(p / Math.pow(t / 100, 2)).toFixed(1); }
+  imcLabel(v: number): string {
+    if (v < 18.5) return 'Insuffisant';
+    if (v < 25)   return 'Normal';
+    if (v < 30)   return 'Surpoids';
+    return 'Obésité';
   }
-
-  imcVal(taille: number, poids: number): string {
-    return (poids / Math.pow(taille / 100, 2)).toFixed(1);
+  imcClass(v: number): string {
+    if (v < 18.5) return 'imc-blue';
+    if (v < 25)   return 'imc-green';
+    if (v < 30)   return 'imc-orange';
+    return 'imc-red';
   }
 }

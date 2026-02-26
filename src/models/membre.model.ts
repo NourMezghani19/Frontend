@@ -19,6 +19,8 @@ export interface MembreResponse {
   idSalleSport: string;
   nom: string;
   prenom: string;
+  genre: string; // <-- Ajout ici
+
   email: string;
   telephone: string | null;
   taille: number;
@@ -39,6 +41,8 @@ export interface CreateMembreDto {
   idSalleSport: string;
   nom: string;
   prenom: string;
+  genre: 'homme' | 'femme' ;
+
   email: string;
   telephone: string;
   taille: number;

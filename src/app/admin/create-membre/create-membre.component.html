@@ -1,83 +1,163 @@
-<div class="page">
-  <h2>Créer un Membre</h2>
-  <div class="alert-success" *ngIf="message">{{ message }}</div>
-  <div class="alert-error"   *ngIf="error">{{ error }}</div>
+<!-- NAVBAR -->
+<app-navbar></app-navbar>
 
-  <div class="form-card">
+<!-- GYM BACKGROUND PAGE -->
+<div class="gym-page gym-create">
+  <div class="gym-content">
 
-    <!-- ÉTAPE 1 : Vérification ID Salle Sport -->
-    <div class="step-block">
-      <h3>📋 Étape 1 — Vérifier l'ID Salle Sport</h3>
-      <p class="step-hint">Format requis : SPORT-XXXX-XXX</p>
-      <form [formGroup]="idForm">
-        <div class="id-row">
-          <input formControlName="idSalleSport" placeholder="SPORT-0001-001"
-                 [class.is-error]="inv('idSalleSport', idForm)">
-          <button type="button" class="btn-verify" (click)="verifier()" [disabled]="verifying">
-            {{ verifying ? 'Vérification...' : 'Vérifier' }}
-          </button>
-        </div>
-        <span class="error-msg" *ngIf="inv('idSalleSport', idForm)">Format : SPORT-0001-001</span>
-      </form>
-      <div class="id-result" *ngIf="idMsg"
-           [class.id-ok]="idValid" [class.id-ko]="idIsError">
-        {{ idMsg }}
-      </div>
+    <!-- PAGE HEADER -->
+    <div class="page-hrow">
+      <h1 class="page-title">Nouveau Membre</h1>
+      <a routerLink="/admin/membres" class="btn-back">Retour à la liste</a>
     </div>
 
-    <!-- ÉTAPE 2 : Formulaire (bloqué si ID pas validé) -->
-    <div class="step-block" [class.step-locked]="!idValid">
-      <h3>👤 Étape 2 — Informations du Membre</h3>
-      <form [formGroup]="form" (ngSubmit)="submit()">
+    <!-- ALERTS -->
+    <div class="g-alert alert-ok" *ngIf="message">
+      <div class="g-dot"></div>{{ message }}
+    </div>
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
+    </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>Nom *</label>
-            <input formControlName="nom" [class.is-error]="inv('nom')">
-            <span class="error-msg" *ngIf="inv('nom')">Requis</span>
-          </div>
-          <div class="form-group">
-            <label>Prénom *</label>
-            <input formControlName="prenom" [class.is-error]="inv('prenom')">
-            <span class="error-msg" *ngIf="inv('prenom')">Requis</span>
+    <!-- MAIN GRID -->
+    <div class="create-grid">
+
+      <!-- COLONNE GAUCHE — FORMULAIRES -->
+      <div class="create-col-left">
+
+        <!-- ÉTAPE 1 : ID SALLE -->
+        <div class="glass-card" [class.gc-done]="idValid">
+          <div class="gc-top-stripe" [class.done-stripe]="idValid"></div>
+          <div class="gc-inner">
+
+            <div class="step-header">
+              <div class="step-badge" [class.step-badge-done]="idValid">
+                {{ idValid ? '✓' : '01' }}
+              </div>
+              <p class="step-title">Vérification ID Salle</p>
+            </div>
+
+            <form [formGroup]="idForm">
+              <div class="verify-row">
+                <div class="f-group verify-field">
+                  <input
+                    formControlName="idSalleSport"
+                    class="f-input"
+                    [class.f-input-err]="inv('idSalleSport', idForm)"
+                    [class.f-input-valid]="idValid"
+                    placeholder="SPORT-0001-001"
+                    (input)="idValid=false; idVerified=false; idMsg=''"
+                  />
+                  <p class="f-error" *ngIf="inv('idSalleSport', idForm)">
+                    Format invalide — ex: SPORT-0001-001
+                  </p>
+                </div>
+
+                <button type="button" class="btn-verify" (click)="verifier()" [disabled]="verifying">
+                  <span *ngIf="!verifying">Vérifier</span>
+                  <span *ngIf="verifying" class="spinner"></span>
+                </button>
+              </div>
+            </form>
+
+            <div class="id-feedback fb-ok" *ngIf="idVerified && idValid">✓ {{ idMsg }}</div>
+            <div class="id-feedback fb-ko" *ngIf="idVerified && idIsError">✕ {{ idMsg }}</div>
+
           </div>
         </div>
 
-        <div class="form-group">
-          <label>Email *</label>
-          <input type="email" formControlName="email" [class.is-error]="inv('email')">
-          <span class="error-msg" *ngIf="inv('email')">Email invalide</span>
+        <!-- ÉTAPE 2 : INFORMATIONS MEMBRE -->
+        <div class="glass-card" [class.gc-locked]="!idValid">
+          <div class="gc-top-stripe"></div>
+          <div class="gc-inner">
+
+            <div class="step-header">
+              <div class="step-badge">02</div>
+              <div>
+                <p class="step-title">Informations du Membre</p>
+                <p class="step-hint step-hint-ok" *ngIf="idValid">
+                  ID validé — remplissez le formulaire
+                </p>
+              </div>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="submit()">
+
+              <!-- NOM / PRÉNOM -->
+              <div class="f-row">
+                <div class="f-group">
+                  <label class="f-label">Nom <span class="f-req">*</span></label>
+                  <input formControlName="nom" class="f-input" [class.f-input-err]="inv('nom')" placeholder="Ben Ali">
+                  <p class="f-error" *ngIf="inv('nom')">Champ requis</p>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Prénom <span class="f-req">*</span></label>
+                  <input formControlName="prenom" class="f-input" [class.f-input-err]="inv('prenom')" placeholder="Ahmed">
+                  <p class="f-error" *ngIf="inv('prenom')">Champ requis</p>
+                </div>
+              </div>
+
+              <div class="f-group">
+                <label class="f-label">Genre <span class="f-req">*</span></label>
+
+                <select formControlName="genre"
+                        class="f-input"
+                        [class.f-input-err]="inv('genre')">
+
+                  <!-- Option vide par défaut = empêche Angular de prendre "Femme" -->
+                  <option value="" disabled selected>-- Sélectionner --</option>
+
+                  <!-- Les valeurs DOIVENT correspondre exactement à ce que le backend attend -->
+                  <option value="Homme">Homme</option>
+                  <option value="Femme">Femme</option>
+
+                </select>
+
+                <p class="f-error" *ngIf="inv('genre')">Champ requis</p>
+              </div>
+
+              <!-- EMAIL -->
+              <div class="f-group">
+                <label class="f-label">Email <span class="f-req">*</span></label>
+                <input type="email" formControlName="email" class="f-input" [class.f-input-err]="inv('email')" placeholder="ahmed@email.com">
+                <p class="f-error" *ngIf="inv('email')">Adresse email invalide</p>
+              </div>
+
+              <!-- TÉLÉPHONE -->
+              <div class="f-group">
+                <label class="f-label">Téléphone <span class="f-opt">(optionnel)</span></label>
+                <input formControlName="telephone" class="f-input" [class.f-input-err]="inv('telephone')" placeholder="12345678">
+                <p class="f-error" *ngIf="inv('telephone')">8 chiffres requis</p>
+              </div>
+
+              <!-- TAILLE / POIDS -->
+              <div class="f-row">
+                <div class="f-group">
+                  <label class="f-label">Taille <span class="f-unit">cm</span> <span class="f-req">*</span></label>
+                  <input type="number" formControlName="taille" class="f-input" [class.f-input-err]="inv('taille')" placeholder="170">
+                  <p class="f-error" *ngIf="inv('taille')">Entre 50 et 250 cm</p>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Poids <span class="f-unit">kg</span> <span class="f-req">*</span></label>
+                  <input type="number" formControlName="poids" class="f-input" [class.f-input-err]="inv('poids')" placeholder="70">
+                  <p class="f-error" *ngIf="inv('poids')">Entre 20 et 300 kg</p>
+                </div>
+              </div>
+
+              <!-- ACTIONS -->
+              <div class="f-actions">
+                <button type="submit" class="btn-verify" [disabled]="verifying">
+                  <span *ngIf="!verifying">Créer le membre</span>
+                  <span *ngIf="verifying" class="spinner"></span>
+                </button>
+                <a routerLink="/admin/membres" class="btn-ghost2">Annuler</a>
+              </div>
+
+            </form>
+          </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>Téléphone (8 chiffres)</label>
-            <input formControlName="telephone" placeholder="12345678" [class.is-error]="inv('telephone')">
-            <span class="error-msg" *ngIf="inv('telephone')">8 chiffres requis</span>
-          </div>
-          <div class="form-group"></div>
-        </div>
-
-        <div class="form-row">
-          <div class="form-group">
-            <label>Taille (cm) *</label>
-            <input type="number" formControlName="taille" placeholder="170" [class.is-error]="inv('taille')">
-            <span class="error-msg" *ngIf="inv('taille')">Entre 50 et 250 cm</span>
-          </div>
-          <div class="form-group">
-            <label>Poids (kg) *</label>
-            <input type="number" formControlName="poids" placeholder="70" [class.is-error]="inv('poids')">
-            <span class="error-msg" *ngIf="inv('poids')">Entre 20 et 300 kg</span>
-          </div>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn-primary" [disabled]="loading || !idValid">
-            {{ loading ? 'Création...' : 'Créer le membre' }}
-          </button>
-          <a routerLink="/admin/membres" class="btn-secondary">Annuler</a>
-        </div>
-      </form>
+      </div>
     </div>
 
   </div>

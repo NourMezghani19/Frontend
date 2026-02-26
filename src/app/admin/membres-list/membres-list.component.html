@@ -1,38 +1,122 @@
-<div class="page">
-  <div class="page-header">
-    <h2>Liste des Membres</h2>
-    <a routerLink="/admin/membres/create" class="btn-primary">+ Nouveau Membre</a>
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- HEADER -->
+    <div class="page-hrow">
+      <h1 class="page-title">Liste des Membres</h1>
+   
+    </div>
+
+    <!-- ALERT -->
+    <div class="g-alert alert-err" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <!-- SEARCH CARD -->
+   <div class="glass-card search-card">
+  <div class="gc-inner search-inner">
+    <input
+      [(ngModel)]="search"
+      (keyup.enter)="onSearch()"
+      class="search-input"
+      placeholder="Nom, prénom, email, ID salle..."
+    />
+    <button (click)="onSearch()" class="btn-red search-btn">Rechercher</button>
+    <button *ngIf="search" (click)="resetSearch()" class="btn-ghost search-btn">Effacer</button>
   </div>
+</div>
 
-  <div class="search-bar">
-    <input [(ngModel)]="search" placeholder="Rechercher (nom, prénom, email...)">
-    <button (click)="onSearch()" class="btn-secondary">Rechercher</button>
-    <button (click)="search=''; load()" class="btn-secondary">Réinitialiser</button>
+    <!-- TABLE CARD -->
+    <div class="glass-card table-card" *ngIf="!loading">
+      <div class="gc-inner">
+
+        <div class="table-header">
+          <p class="table-count">{{ totalCount }} adhérent(s)</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Membre</th>
+                <th>Genre</th>
+                <th>ID Salle</th>
+                <th>Téléphone</th>
+                <th>Morphologie</th>
+                <th>IMC</th>
+                <th>Inscription</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let m of membres; let i = index">
+              <td class="td-index">
+                {{ i + 1 }}
+              </td>
+                <td>
+                  <div class="member-cell">
+                    <div class="member-av">
+                      {{ m.prenom.charAt(0) }}{{ m.nom.charAt(0) }}
+                    </div>
+                    <div>
+                      <div class="member-name">
+                        {{ m.prenom }} {{ m.nom }}
+                      </div>
+                      <div class="member-email">
+                        {{ m.email }}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+
+                <!-- ✅ Remplacer votre <td> genre par ceci -->
+                <td>
+                  <span class="genre-badge"
+                        [class.genre-h]="genreLabel(m.genre) === 'Homme'"
+                        [class.genre-f]="genreLabel(m.genre) === 'Femme'">
+                    {{ genreLabel(m.genre) }}
+                  </span>
+                </td>
+                <td>
+                  <span class="id-chip">{{ m.idSalleSport }}</span>
+                </td>
+
+              <td class="td-phone">
+                <span class="phone-value">
+                  {{ m.telephone || '—' }}
+                </span>
+              </td>
+
+              <td class="td-morph">
+                <span class="morph-badge">
+                  {{ m.taille }} cm · {{ m.poids }} kg
+                </span>
+              </td>
+                <td>
+                  <span [class]="'imc-badge ' + imcClass(imc(m.taille, m.poids))">
+                    {{ imc(m.taille, m.poids) }}
+                  </span>
+                </td>
+
+               <td class="td-phone">
+                   <span class="phone-value">{{ m.dateInscription | date:'dd/MM/yyyy' }}</span>
+              </td>
+              </tr>
+
+              <tr *ngIf="membres.length === 0">
+                <td colspan="8" class="td-empty">
+                  Aucun membre trouvé
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
   </div>
-
-  <div class="loading" *ngIf="loading">Chargement...</div>
-
-  <table *ngIf="!loading">
-    <thead><tr>
-      <th>ID Salle</th><th>Nom</th><th>Prénom</th><th>Email</th>
-      <th>Taille</th><th>Poids</th><th>IMC</th><th>Inscrit le</th>
-    </tr></thead>
-    <tbody>
-      <tr *ngFor="let m of membres">
-        <td><code>{{ m.idSalleSport }}</code></td>
-        <td>{{ m.nom }}</td>
-        <td>{{ m.prenom }}</td>
-        <td>{{ m.email }}</td>
-        <td>{{ m.taille }} cm</td>
-        <td>{{ m.poids }} kg</td>
-        <td><span [class]="'imc-badge ' + imcClass(m.taille, m.poids)">{{ imcVal(m.taille, m.poids) }}</span></td>
-        <td>{{ m.dateInscription | date:'dd/MM/yyyy' }}</td>
-      </tr>
-      <tr *ngIf="membres.length === 0">
-        <td colspan="8" class="empty">Aucun membre trouvé</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <a routerLink="/admin/dashboard" class="btn-secondary">← Retour</a>
 </div>

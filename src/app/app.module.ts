@@ -4,6 +4,8 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { NgChartsModule } from 'ng2-charts';
+import { RouterModule } from '@angular/router';
 
 // Mohamed
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
@@ -25,6 +27,7 @@ import { CreateMembreComponent } from './admin/create-membre/create-membre.compo
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
+import { NavbarComponent } from './shared/navbar/navbar.component';
 
 @NgModule({
   declarations: [
@@ -37,14 +40,17 @@ import { ChangePasswordComponent } from './membre/change-password/change-passwor
     // Nour
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,
     // Emna
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
+    RouterModule, // <- ajouter
     HttpClientModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    NgChartsModule
+
   ],
   providers: [
     {

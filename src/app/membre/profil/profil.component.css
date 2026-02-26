@@ -4,14 +4,14 @@
 .profil-card { background:#fff; border-radius:16px; padding:36px; box-shadow:0 4px 24px rgba(0,0,0,.08); }
 
 .photo-section { text-align:center; margin-bottom:28px;
-  h2 { font-size:1.4rem; font-weight:700; margin-top:14px; }
-  p  { color:#888; }
+ .card h2 { font-size:1.4rem; }
+ .cart p  { color:#888; }
 }
 
 .photo-wrap {
   display:inline-block; position:relative; cursor:pointer;
   border-radius:50%; overflow:hidden; width:110px; height:110px;
-  img    { width:110px; height:110px; object-fit:cover; border-radius:50%; border:3px solid var(--primary); }
+  .cart img    { width:110px; height:110px; object-fit:cover; border-radius:50%; border:3px solid var(--primary); }
   .overlay {
     position:absolute; inset:0; background:rgba(0,0,0,.5);
     display:flex; align-items:center; justify-content:center;

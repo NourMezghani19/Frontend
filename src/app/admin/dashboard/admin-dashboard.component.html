@@ -1,23 +1,119 @@
-<div class="dashboard">
-  <nav class="navbar">
-    <span class="brand">🏋️ PFA GYM — Admin</span>
-    <div class="nav-links">
-      <a routerLink="/admin/membres">Membres</a>
-      <button (click)="logout()" class="btn-logout">Déconnexion</button>
-    </div>
-  </nav>
-  <div class="content">
-    <div class="loading" *ngIf="loading">Chargement...</div>
-    <div class="stats-grid" *ngIf="!loading">
-      <div class="stat-card">
-        <div class="stat-icon">💪</div>
-        <div class="stat-value">{{ totalMembres }}</div>
-        <div class="stat-label">Membres inscrits</div>
+<div class="dash-page">
+
+  <!-- ═══ TOPBAR ═══ -->
+  <app-navbar></app-navbar>
+
+  <!-- ═══ HERO BAND ═══ -->
+  <div class="dash-hero">
+    <div class="dash-hero-overlay"></div>
+    <div class="dash-hero-content">
+      <h1 class="dash-hero-title">Tableau de bord</h1>
+      <div class="dash-hero-stat" *ngIf="!loading">
+        <span class="dhs-num">{{ totalMembres }}</span>
+        <span class="dhs-label">membres enregistrés</span>
       </div>
     </div>
-    <div class="actions">
-      <a routerLink="/admin/membres/create" class="btn-primary">+ Créer un Membre</a>
-      <a routerLink="/admin/membres"        class="btn-secondary">Voir tous les membres</a>
+  </div>
+
+  <!-- ═══ BODY ═══ -->
+  <div class="dash-body">
+
+    <!-- ERREUR -->
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
     </div>
+
+    <!-- SKELETON -->
+    <div class="skel-grid" *ngIf="loading">
+      <div class="skel-card" *ngFor="let i of [1,2,3]"></div>
+    </div>
+
+    <!-- ═══ CHARTS GRID ═══ -->
+    <div class="charts-row" *ngIf="!loading">
+
+      <!-- DONUT GENRE -->
+      <div class="glass-card">
+        <div class="cg-accent cg-accent-pink"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Répartition</p>
+          <h3 class="cg-title">Genre des membres</h3>
+
+          <div class="donut-wrap">
+            <canvas
+              baseChart
+              [data]="genderChartData"
+              [options]="genderChartOptions"
+              [plugins]="genderChartPlugins"
+              chartType="doughnut">
+            </canvas>
+          </div>
+
+          <!-- LÉGENDE MANUELLE -->
+          <div class="donut-legend">
+            <div class="dl-item">
+              <div class="dl-dot dl-blue"></div>
+              <span class="dl-label">Hommes</span>
+              <span class="dl-val">{{ genderChartData.datasets[0].data[0] }}</span>
+            </div>
+            <div class="dl-sep"></div>
+            <div class="dl-item">
+              <div class="dl-dot dl-pink"></div>
+              <span class="dl-label">Femmes</span>
+              <span class="dl-val">{{ genderChartData.datasets[0].data[1] }}</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LINE CHART ÉVOLUTIF -->
+      <div class="glass-card">
+        <div class="cg-accent cg-accent-green"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Évolution des inscriptions</p>
+          <h3 class="cg-title">Inscriptions</h3>
+
+          <!-- BOUTONS JOUR / MOIS / ANNÉE -->
+          <div class="evolution-controls">
+            <button (click)="setEvolution('jour')" [class.active]="evolutionType==='jour'">Jour</button>
+            <button (click)="setEvolution('mois')" [class.active]="evolutionType==='mois'">Mois</button>
+            <button (click)="setEvolution('annee')" [class.active]="evolutionType==='annee'">Année</button>
+          </div>
+
+          <div class="line-wrap">
+            <canvas baseChart
+              [data]="creationChartData"
+              [options]="creationChartOptions"
+              chartType="line">
+            </canvas>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ ACTION CARDS ═══ -->
+    <div class="action-row" *ngIf="!loading">
+
+      <a routerLink="/admin/membres/create" class="action-card action-pink">
+        <div class="ac-icon">+</div>
+        <div>
+          <p class="ac-title">Créer un membre</p>
+          <p class="ac-sub">Ajouter un nouvel adhérent</p>
+        </div>
+        <div class="ac-arrow">→</div>
+      </a>
+
+      <a routerLink="/admin/membres" class="action-card action-blue">
+        <div class="ac-icon">☰</div>
+        <div>
+          <p class="ac-title">Liste des membres</p>
+          <p class="ac-sub">{{ totalMembres }} adhérents enregistrés</p>
+        </div>
+        <div class="ac-arrow">→</div>
+      </a>
+
+    </div>
+
   </div>
 </div>

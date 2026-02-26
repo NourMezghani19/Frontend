@@ -5,7 +5,8 @@
     "baseUrl": "./",
      "paths": {
       "@services/*": ["src/services/*"],
-      "@models/*": ["src/models/*"]
+      "@models/*": ["src/models/*"],
+      "@shared/*": ["src/shared/*"]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,

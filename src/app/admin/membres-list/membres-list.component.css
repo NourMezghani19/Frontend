@@ -1,0 +1,296 @@
+/* ===================== BACKGROUND ===================== */
+.gym-page {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.85)),
+              url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.gym-content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px;
+}
+
+/* ===================== HEADER ===================== */
+.page-hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 50px;
+}
+
+.page-title {
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(90deg,#ffffff,#bfbfbf);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* ===================== SEARCH CARD ===================== */
+.search-card {
+  backdrop-filter: blur(25px);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  margin-bottom: 30px;
+  transition: all 0.4s ease;
+}
+
+/* ===================== SEARCH INNER ===================== */
+.search-inner {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gender-text {
+  font-weight: 600;
+  color: #f4f4f5; /* texte blanc ou autre couleur de ton thème */
+  font-size: 0.85rem;
+}
+/* ===================== INPUT ===================== */
+.search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+
+/* ===================== BUTTONS ===================== */
+.search-btn {
+  padding: 10px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 13px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-red.search-btn {
+  background: #dc2626;
+  color: #fff;
+  border: none;
+}
+.btn-red.search-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(220,38,38,0.35);
+}
+
+.btn-ghost.search-btn {
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-ghost.search-btn:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-1px);
+}
+/* ===================== TABLE ===================== */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  border-bottom: 1px solid rgba(255,255,255,.2);
+}
+
+th {
+  text-align: left;
+  padding: 14px;
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+td {
+  padding: 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+tr:hover {
+  background: rgba(255,255,255,.03);
+}
+
+/* ===================== MEMBER ===================== */
+.member-cell {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.member-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#ff1a1a,#e10600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: white;
+}
+
+.member-name {
+  font-weight: 700;
+    color: #f3f4f6;
+}
+
+.member-email {
+  font-size: 12px;
+  color: #a1a1aa;
+}
+
+/* ===================== BADGES ===================== */
+.gender-badge {
+  padding: 6px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.g-male {
+  background: rgba(59,130,246,.15);
+  color: #93c5fd;
+}
+
+.g-female {
+  background: rgba(220,38,38,.15);
+  color: #f87171;
+}
+
+.id-chip {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.08);
+  font-family: monospace;
+  color :white;
+}
+
+.imc-badge {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+/* ================= PHONE ================= */
+
+.td-phone {
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.phone-value {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #e4e4e7;
+  font-size: 13px;
+  transition: all .3s ease;
+}
+
+.phone-value:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* Si pas de téléphone */
+.phone-value:empty,
+.phone-value:contains("—") {
+  opacity: 0.5;
+}
+
+
+/* ================= MORPHOLOGIE ================= */
+
+.td-morph {
+  font-weight: 600;
+}
+
+.morph-badge {
+  padding: 6px 14px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255,26,26,0.15), rgba(225,6,0,0.15));
+  border: 1px solid rgba(255,26,26,0.25);
+  color: #ff4d4d;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  transition: all .3s ease;
+}
+
+
+.morph-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,0,0,0.25);
+  background: linear-gradient(135deg, rgba(255,26,26,0.25), rgba(225,6,0,0.25));
+}
+.imc-blue { background: rgba(59,130,246,.15); color: #93c5fd; }
+.imc-green { background: rgba(34,197,94,.15); color: #86efac; }
+.imc-orange { background: rgba(249,115,22,.15); color: #fdba74; }
+.imc-red { background: rgba(220,38,38,.2); color: #f87171; }
+
+.td-empty {
+  text-align: center;
+  padding: 50px;
+  color: #a1a1aa;
+}
+/* ================= NUMÉRO DE LIGNE ================= */
+
+.td-index {
+  font-size: 13px;
+  font-weight: 700;
+  color: #a1a1aa; /* gris clair secondaire */
+  text-align: center;
+  width: 40px;
+}
+
+.td-index span {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: all 0.3s ease;
+}
+
+.td-index span:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(255,255,255,0.15);
+}
+.genre-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.genre-h {
+  background: rgba(79,70,229,.15);
+  color: #a5b4fc;
+  border: 1px solid rgba(79,70,229,.25);
+}
+.genre-f {
+  background: rgba(236,72,153,.15);
+  color: #f9a8d4;
+  border: 1px solid rgba(236,72,153,.25);
+}
