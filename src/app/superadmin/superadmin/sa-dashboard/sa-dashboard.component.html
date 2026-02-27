@@ -1,0 +1,62 @@
+<!--<div class="dashboard">
+  <nav class="navbar">
+    <span class="brand">🏋️ PFA GYM — SuperAdmin</span>
+    <div class="nav-links">
+      <a routerLink="/superadmin/admins">Administrateurs</a>
+      <button (click)="logout()" class="btn-logout">Déconnexion</button>
+    </div>
+  </nav>
+
+  <div class="content">
+    <h2>Bonjour, {{ nomComplet }} 👋</h2>
+    <p class="subtitle">Tableau de bord SuperAdministrateur</p>
+
+    <div class="loading" *ngIf="loading">Chargement...</div>
+
+    <div class="stats-grid" *ngIf="!loading">
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-value">{{ totalAdmins }}</div>
+        <div class="stat-label">Administrateurs</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a routerLink="/superadmin/admins/create" class="btn-primary">+ Créer un Admin</a>
+      
+      <a routerLink="/superadmin/admins"        class="btn-secondary">Voir tous les admins</a>
+    </div>
+  </div>
+</div>-->
+<div class="dashboard">
+  <div class="content">
+    <h2>Bonjour, {{ nomComplet }} 👋</h2>
+    <p class="subtitle">Tableau de bord SuperAdministrateur</p>
+
+    <div class="loading" *ngIf="loading">Chargement...</div>
+
+    <div class="stats-grid" *ngIf="!loading">
+
+      <!-- Carte Admins → clique redirige vers admins-list -->
+      <div class="stat-card" routerLink="/superadmin/admins" style="cursor:pointer">
+        <div class="stat-icon">👤</div>
+        <div class="stat-value">{{ totalAdmins }}</div>
+        <div class="stat-label">Administrateurs</div>
+      </div>
+
+      <!-- Carte SuperAdmins → clique redirige vers super-list -->
+      <div class="stat-card" routerLink="/superadmin/super-list" style="cursor:pointer">
+        <div class="stat-icon">🛡️</div>
+        <div class="stat-value">{{ totalSuperAdmins }}</div>
+        <div class="stat-label">Super Administrateurs</div>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <a routerLink="/superadmin/admins/create" class="btn-primary">+ Créer un compte</a>
+      <a routerLink="/superadmin/admins"        class="btn-secondary">👤 Admins</a>
+      <a routerLink="/superadmin/super-list"    class="btn-secondary">🛡️ SuperAdmins</a>
+    </div>
+  </div>
+</div>

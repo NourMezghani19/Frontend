@@ -7,6 +7,14 @@ import { AppComponent } from './app.component';
 import { NgChartsModule } from 'ng2-charts';
 import { RouterModule } from '@angular/router';
 
+//Material
+import{MatIconModule} from '@angular/material/icon';
+import {MatTableModule} from '@angular/material/table';
+import{MatInputModule} from '@angular/material/input';
+import { MatFormFieldModule }  from '@angular/material/form-field';
+import { MatSelectModule }     from '@angular/material/select';
+import { MatButtonModule }     from '@angular/material/button';
+
 // Mohamed
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
@@ -14,9 +22,12 @@ import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.compon
 
 
 // Farah
-/*import { SaDashboardComponent } from './superadmin/dashboard/sa-dashboard.component';
+import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
 import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
-import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';*/
+import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
+import { SuperListComponent } from './superadmin/super-list/super-list.component';
+import { SuperNavbarComponent } from './superadmin/super-navbar/super-navbar.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 // Nour
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
@@ -36,7 +47,7 @@ import { NavbarComponent } from './shared/navbar/navbar.component';
     UnauthorizedComponent,
     // Mohamed
     // Farah
-   /* SaDashboardComponent, AdminsListComponent, CreateAdminComponent,*/
+    SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     // Nour
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,
     // Emna
@@ -49,8 +60,15 @@ import { NavbarComponent } from './shared/navbar/navbar.component';
     HttpClientModule,
     ReactiveFormsModule,
     FormsModule,
-    NgChartsModule
-
+    NgChartsModule,
+    BrowserAnimationsModule,
+    MatIconModule,
+    MatTableModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatButtonModule
+   
   ],
   providers: [
     {

@@ -1,1 +1,10 @@
+<!-- navbar superadmin -->
+<!-- La vérification du rôle se fait ICI, pas dans la navbar -->
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<app-super-navbar *ngIf="isLoggedIn && role === 'SuperAdministrateur'">
+</app-super-navbar>
+
 <router-outlet></router-outlet>
+
+<!-- chaque route charge son composant ici -->
+<!-- nour <router-outlet></router-outlet> -->

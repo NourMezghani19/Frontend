@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="page-header">
+    <h2>Gestion des Administrateurs</h2>
+    <a routerLink="/superadmin/admins/create" class="btn-primary">+ Nouvel Admin</a>
+  </div>
+
+  <div class="alert-success" *ngIf="message">{{ message }}</div>
+  <div class="alert-error"   *ngIf="error">{{ error }}</div>
+
+  <div class="search-bar">
+    <input [(ngModel)]="search" (ngModelChange)="onSearch()"
+           placeholder="Rechercher par nom, prénom, email...">
+  </div>
+
+  <div class="loading" *ngIf="loading">Chargement...</div>
+
+  <table *ngIf="!loading">
+    <thead><tr>
+      <th>Nom</th><th>Prénom</th><th>Email</th><th>Téléphone</th><th>Créé le</th><th>Actions</th>
+    </tr></thead>
+    <tbody>
+      <tr *ngFor="let a of filtered">
+        <td>{{ a.nom }}</td>
+        <td>{{ a.prenom }}</td>
+        <td>{{ a.email }}</td>
+        <td>{{ a.telephone ?? '—' }}</td>
+        <td>{{ a.dateCreation | date:'dd/MM/yyyy' }}</td>
+        <td><button (click)="supprimer(a)" class="btn-danger btn-sm">Supprimer</button></td>
+      </tr>
+      <tr *ngIf="filtered.length === 0">
+        <td colspan="6" class="empty">Aucun admin trouvé</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <a routerLink="/superadmin/dashboard" class="btn-secondary">← Retour</a>
+</div>

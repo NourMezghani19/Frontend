@@ -1,24 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap');
 
+:root {
+  --red: #e53935;
+  --red-dark: #c62828;
+}
+
+/* ===================== GLOBAL ===================== */
+body, button, input, label, p, a, h1, h2 {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* ===================== LAYOUT ===================== */
 .login-page {
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0a0a0a;
+}
+
+/* ===================== COLONNE GAUCHE ===================== */
+.login-left {
+  position: relative;
+  overflow: hidden;
+  border-right: 3px solid var(--red);
+  background:
+    url('/assets/background.avif') center top / cover no-repeat;
+}
+
+/* Image assombrie */
+.login-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+/* Dégradé noir en bas */
+
+.login-left::after {
+  display: none;
+}
+
+.left-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 40px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;  /* ← logo haut, texte bas */
+}
+
+/* Logo */
+.logo-box {
+  background: transparent;         /* ← sans fond noir */
+  padding: 0;
+  border-radius: 0;
+  display: inline-flex;
+  margin-bottom: 16px;
+  box-shadow: none;
+  align-self: flex-start;
+}
+
+.logo-img {
+  max-width: 120px;
+  height: auto;
+}
+.slogan {
+  padding-bottom: 40px;
+}
+/* Texte gauche */
+.slogan h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: 1px;
+  color: #9a9a9a;                  /* ← gris foncé comme create-admin */
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+}
+
+.red-line {
+  width: 36px;
+  height: 3px;
+  background: var(--red);
+  margin-bottom: 14px;
+}
+
+.slogan p {
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color:#c7c7c7;                  /* ← gris foncé comme create-admin */
+  text-shadow: 0 1px 6px rgba(0,0,0,0.9);
+  white-space: normal;
+}
+
+/* ===================== COLONNE DROITE ===================== */
+.login-right {
+  background: #2a2a2a;             /* ← même fond que create-admin */
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 40px 32px;
+  overflow: hidden;
 }
 
+/* ===================== CARTE ===================== */
 .login-card {
-  background: #fff;
-  border-radius: 18px;
-  padding: 48px 40px;
+  background: #e8e8e8;             /* ← même gris que create-admin */
   width: 100%;
-  max-width: 420px;
-  box-shadow: 0 25px 60px rgba(0,0,0,.3);
-  text-align: center;
+  max-width: 460px;
+  padding: 36px 40px 32px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.6);
 }
 
-.logo { font-size: 3.5rem; margin-bottom: 10px; }
-h1    { font-size: 1.9rem; font-weight: 800; color: #1a1a2e; }
-.subtitle { color: #888; margin: 6px 0 28px; font-size: .9rem; }
+/* Titre */
+.login-card h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: var(--red);
+  text-align: center;
+  margin-bottom: 4px;
+  text-transform: none;
+}
 
-.btn-block { width: 100%; padding: 13px; margin-top: 8px; font-size: 1rem; }
+/* Sous-titre */
+.access-text {
+  text-align: center;
+  color: #999;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: .6px;
+  margin-bottom: 24px;
+  text-transform: none;
+}
+
+/* ===================== FORM ===================== */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 4px;
+}
+
+/* Inputs — même style que create-admin */
+.form-group input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  background: #d4d4d4;
+  border: 1px solid #bbb;
+  border-left: 4px solid var(--red);   /* ← barre rouge verticale */
+  border-radius: 0;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: #333;
+  box-sizing: border-box;
+  transition: background .2s, border-color .2s;
+  caret-color: var(--red);
+  font-family: 'Poppins', sans-serif;
+}
+
+.form-group input::placeholder {
+  color: #999;
+  font-size: 0.78rem;
+}
+
+.form-group input:focus {
+  background: #cacaca;
+  border-color: var(--red);
+  border-left: 4px solid var(--red-dark);
+  outline: none;
+  box-shadow: none;
+}
+
+.form-group input.is-error {
+  border-color: #c0392b;
+  border-left: 4px solid #c0392b;
+}
+
+/* ===================== ERROR ===================== */
+.alert-error {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fdedec;
+  color: #c0392b;
+  border: 1px solid #f5b7b1;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.error-msg {
+  font-size: .63rem;
+  color: #c0392b;
+  display: block;
+  margin-top: 2px;
+}
+
+/* ===================== BUTTON ===================== */
+.btn-primary.btn-block {
+  width: 100%;
+  margin-top: 18px;
+  display: block;
+  padding: 10px;
+  background: linear-gradient(135deg, var(--red), var(--red-dark));
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity .2s, transform .15s;
+  box-shadow: 0 4px 14px rgba(229,57,53,.4);
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-primary.btn-block:hover:not(:disabled) {
+  opacity: .9;
+  transform: translateY(-1px);
+}
+
+.btn-primary.btn-block:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===================== DIVIDER ===================== */
+.divider {
+  width: 100%;
+  margin: 20px auto 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  font-size: 0.72rem;
+  letter-spacing: .5px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #ccc;
+}
+
+/* ===================== REGISTER LINK ===================== */
+.register-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #777;
+}
+
+.register-hint a {
+  color: var(--red);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-hint a:hover {
+  text-decoration: underline;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 768px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+
+  .login-left {
+    display: none;              /* ← cache l'image sur mobile */
+  }
+
+  .login-right {
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    padding: 28px 20px;
+  }
+}
