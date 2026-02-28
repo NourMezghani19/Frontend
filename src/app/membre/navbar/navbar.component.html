@@ -1,0 +1,73 @@
+<nav class="cpf-nav" *ngIf="role === 'Membre'">
+
+  <!-- LEFT : Logo CPF Gym -->
+  <div class="cpf-logo">
+    <img src="assets/logo.jpeg" alt="CPF Gym" class="cpf-logo-img" />
+  </div>
+
+  <!-- CENTER : Liens -->
+  <ul class="cpf-links">
+    <li>
+      <a routerLink="/membre/accueil"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Accueil</a>
+    </li>
+    <li>
+      <a routerLink="/membre/cours"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Cours</a>
+    </li>
+    <li>
+      <a routerLink="/membre/abonnement"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Abonnement</a>
+    </li>
+    <li>
+      <a routerLink="/membre/infos"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Infos</a>
+    </li>
+    <li>
+      <a routerLink="/membre/coach"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Coach</a>
+    </li>
+    <li>
+      <a routerLink="/membre/temoignages"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Témoignages</a>
+    </li>
+    <li>
+      <a routerLink="/membre/contact"
+         routerLinkActive="cpf-active"
+         class="cpf-link">Contact</a>
+    </li>
+  </ul>
+
+  <!-- RIGHT : Avatar/Photo + Déconnexion -->
+  <div class="cpf-right">
+
+    <!-- Avatar cliquable → profil -->
+    <div class="cpf-avatar"
+         routerLink="/membre/profil"
+         routerLinkActive="cpf-avatar--active"
+         title="Mon Profil">
+
+      <!-- ✅ Photo de profil si elle existe -->
+      <img *ngIf="photoUrl"
+           [src]="photoUrl"
+           alt="Photo de profil"
+           class="cpf-avatar-img"
+           (error)="onPhotoError()" />
+
+      <!-- ✅ Initiales si pas de photo -->
+      <span *ngIf="!photoUrl">{{ initiales }}</span>
+
+    </div>
+
+    <!-- Bouton Déconnexion -->
+    <button (click)="logout()" class="cpf-btn-logout">Déconnexion</button>
+
+  </div>
+
+</nav>

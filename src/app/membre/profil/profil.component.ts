@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { MembreService } from '@services/membre.service';
 import { AuthService } from '@services/auth.service';
+import { MembreService } from '@services/membre.service';
+import { ProfilePhotoService } from '@services/profil-photo.service';
 import { MembreProfil } from '@models/membre.model';
 
 @Component({
@@ -9,14 +10,18 @@ import { MembreProfil } from '@models/membre.model';
   styleUrls: ['./profil.component.css']
 })
 export class ProfilComponent implements OnInit {
+
   profil:    MembreProfil | null = null;
   loading   = true;
   uploading = false;
   message   = '';
   error     = '';
 
-  // ✅ public pour être accessible depuis le template HTML
-  constructor(public svc: MembreService, private auth: AuthService) {}
+  constructor(
+    public  svc:          MembreService,
+    private auth:         AuthService,
+    private photoService: ProfilePhotoService   // ✅ injection
+  ) {}
 
   ngOnInit(): void { this.load(); }
 
@@ -28,7 +33,6 @@ export class ProfilComponent implements OnInit {
     });
   }
 
-  // ✅ Construit l'URL avec cache-busting pour forcer le rechargement de l'image
   photoUrl(): string {
     return this.svc.photoUrl(this.profil?.photoProfile) + '?t=' + Date.now();
   }
@@ -54,16 +58,16 @@ export class ProfilComponent implements OnInit {
         this.uploading = false;
         this.message   = 'Photo mise à jour ✓';
 
-        // ✅ Mettre à jour photoProfile localement avec le chemin retourné par le backend
-        // Cela force Angular à afficher <img> immédiatement sans attendre load()
+        // ✅ Mettre à jour localement
         if (this.profil) {
-          this.profil = {
-            ...this.profil,
-            photoProfile: res.photoUrl ?? this.profil.photoProfile
-          };
+          this.profil = { ...this.profil, photoProfile: res.photoUrl };
         }
 
-        // Recharger quand même pour avoir les données fraîches
+        // ✅ Notifier la navbar IMMÉDIATEMENT via le service partagé
+        const fullUrl = this.svc.photoUrl(res.photoUrl) + '?t=' + Date.now();
+        this.photoService.setPhoto(fullUrl);
+
+        // Recharger le profil complet après 500ms
         setTimeout(() => this.load(), 500);
       },
       error: (err) => {
@@ -73,12 +77,13 @@ export class ProfilComponent implements OnInit {
     });
   }
 
-  // ✅ Si l'image casse (404, CORS...), revenir aux initiales
   onImgError(e: Event): void {
     (e.target as HTMLImageElement).style.display = 'none';
     if (this.profil) {
       this.profil = { ...this.profil, photoProfile: null as any };
     }
+    // ✅ Revenir aux initiales dans la navbar aussi
+    this.photoService.setPhoto(null);
   }
 
   logout(): void { this.auth.logout(); }
