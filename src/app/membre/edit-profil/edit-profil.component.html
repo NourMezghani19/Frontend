@@ -1,49 +1,99 @@
-<p>edit-profil works!</p>
-<div class="page">
-  <h2>Modifier mon Profil</h2>
-  <div class="loading" *ngIf="loading">Chargement...</div>
-  <div class="alert-error" *ngIf="error">{{ error }}</div>
+<app-navbar></app-navbar>
+<div class="gym-page">
+  <div class="gym-content">
 
-  <div class="form-card" *ngIf="!loading">
-    <form [formGroup]="form" (ngSubmit)="submit()">
-      <div class="form-row">
-        <div class="form-group">
-          <label>Nom *</label>
-          <input formControlName="nom" [class.is-error]="inv('nom')">
-          <span class="error-msg" *ngIf="inv('nom')">Requis</span>
-        </div>
-        <div class="form-group">
-          <label>Prénom *</label>
-          <input formControlName="prenom" [class.is-error]="inv('prenom')">
-          <span class="error-msg" *ngIf="inv('prenom')">Requis</span>
-        </div>
+    <!-- HEADER -->
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">Modifier mon Profil</h1>
       </div>
+      <a routerLink="/membre/profil" class="btn-back">← Retour au profil</a>
+    </div>
 
-      <div class="form-group">
-        <label>Téléphone (8 chiffres)</label>
-        <input formControlName="telephone" placeholder="12345678" [class.is-error]="inv('telephone')">
-        <span class="error-msg" *ngIf="inv('telephone')">8 chiffres requis</span>
-      </div>
+    <!-- ALERTS -->
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
+    </div>
 
-      <div class="form-row">
-        <div class="form-group">
-          <label>Taille (cm) *</label>
-          <input type="number" formControlName="taille" [class.is-error]="inv('taille')">
-          <span class="error-msg" *ngIf="inv('taille')">50–250 cm</span>
-        </div>
-        <div class="form-group">
-          <label>Poids (kg) *</label>
-          <input type="number" formControlName="poids" [class.is-error]="inv('poids')">
-          <span class="error-msg" *ngIf="inv('poids')">20–300 kg</span>
-        </div>
+    <!-- LOADING -->
+    <div class="glass-card" *ngIf="loading">
+      <div class="gc-top-stripe"></div>
+      <div class="gc-inner" style="text-align:center; padding:60px">
+        <span class="spinner"></span>
+        <p style="margin-top:16px; color:#a1a1aa">Chargement...</p>
       </div>
+    </div>
 
-      <div class="form-actions">
-        <button type="submit" class="btn-primary" [disabled]="saving">
-          {{ saving ? 'Enregistrement...' : 'Enregistrer' }}
-        </button>
-        <a routerLink="/membre/profil" class="btn-secondary">Annuler</a>
+    <!-- FORM -->
+    <div class="glass-card" *ngIf="!loading">
+      <div class="gc-top-stripe"></div>
+      <div class="gc-inner">
+
+        <div class="step-header">
+          <div>
+            <p class="step-title">Informations personnelles</p>
+          </div>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submit()">
+
+          <!-- NOM / PRÉNOM -->
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label">Prénom <span class="f-req">*</span></label>
+              <input formControlName="prenom" class="f-input"
+                     [class.f-input-err]="inv('prenom')"
+                     placeholder="Votre prénom">
+              <p class="f-error" *ngIf="inv('prenom')">Champ requis</p>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Nom <span class="f-req">*</span></label>
+              <input formControlName="nom" class="f-input"
+                     [class.f-input-err]="inv('nom')"
+                     placeholder="Votre nom">
+              <p class="f-error" *ngIf="inv('nom')">Champ requis</p>
+            </div>
+          </div>
+
+          <!-- TÉLÉPHONE -->
+          <div class="f-group">
+            <label class="f-label">Téléphone <span class="f-opt">(optionnel)</span></label>
+            <input formControlName="telephone" class="f-input"
+                   [class.f-input-err]="inv('telephone')"
+                   placeholder="12345678">
+            <p class="f-error" *ngIf="inv('telephone')">8 chiffres requis</p>
+          </div>
+
+          <!-- TAILLE / POIDS -->
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label">Taille <span class="f-unit">cm</span> <span class="f-req">*</span></label>
+              <input type="number" formControlName="taille" class="f-input"
+                     [class.f-input-err]="inv('taille')"
+                     placeholder="175">
+              <p class="f-error" *ngIf="inv('taille')">Entre 50 et 250 cm</p>
+            </div>
+            <div class="f-group">
+              <label class="f-label">Poids <span class="f-unit">kg</span> <span class="f-req">*</span></label>
+              <input type="number" formControlName="poids" class="f-input"
+                     [class.f-input-err]="inv('poids')"
+                     placeholder="70">
+              <p class="f-error" *ngIf="inv('poids')">Entre 20 et 300 kg</p>
+            </div>
+          </div>
+
+          <!-- ACTIONS -->
+          <div class="f-actions">
+            <button type="submit" class="btn-verify" [disabled]="saving">
+              <span *ngIf="!saving">Enregistrer les modifications</span>
+              <span *ngIf="saving" class="spinner"></span>
+            </button>
+            <a routerLink="/membre/profil" class="btn-ghost2">Annuler</a>
+          </div>
+
+        </form>
       </div>
-    </form>
+    </div>
+
   </div>
 </div>

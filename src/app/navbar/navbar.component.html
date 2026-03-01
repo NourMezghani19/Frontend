@@ -1,0 +1,117 @@
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║   SUPER ADMINISTRATEUR               ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<nav class="gn-nav" *ngIf="role === 'SuperAdministrateur'">
+
+  <div class="gn-left">
+    <div class="gn-stripe gn-stripe--gold"></div>
+    <div class="gn-brand">
+      <div class="gn-logo">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="19" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+          <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#fff">CP</text>
+        </svg>
+      </div>
+      <span class="gn-brand-sub gn-brand-sub--gold">SUPER ADMIN</span>
+    </div>
+  </div>
+
+  <div class="gn-links">
+    <a routerLink="/superadmin/dashboard"
+       routerLinkActive="gn-active"
+       [routerLinkActiveOptions]="{exact:true}"
+       class="gn-link">Tableau de bord</a>
+    <a routerLink="/superadmin/admins"
+       routerLinkActive="gn-active"
+       class="gn-link">Liste des Admins</a>
+    <a routerLink="/superadmin/admins/create"
+       routerLinkActive="gn-active"
+       class="gn-link gn-link--action gn-link--gold">+ Nouvel admin</a>
+  </div>
+
+  <div class="gn-right">
+    <div class="gn-avatar gn-avatar--gold">{{ initiales }}</div>
+    <button (click)="logout()" class="gn-logout">Déconnexion</button>
+  </div>
+
+</nav>
+
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║   ADMINISTRATEUR                     ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<nav class="gn-nav" *ngIf="role === 'Administrateur'">
+
+  <div class="gn-left">
+    <div class="gn-stripe gn-stripe--red"></div>
+    <div class="gn-brand">
+      <div class="gn-logo">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="19" stroke="#cc0000" stroke-width="2.5" fill="none"/>
+          <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#fff">CP</text>
+        </svg>
+      </div>
+      <span class="gn-brand-sub">ADMINISTRATION</span>
+    </div>
+  </div>
+
+  <div class="gn-links">
+    <a routerLink="/admin/dashboard"
+       routerLinkActive="gn-active"
+       [routerLinkActiveOptions]="{exact:true}"
+       class="gn-link">Tableau de bord</a>
+    <a routerLink="/admin/membres"
+       routerLinkActive="gn-active"
+       class="gn-link">Liste des Membres</a>
+    <a routerLink="/admin/membres/create"
+       routerLinkActive="gn-active"
+       class="gn-link gn-link--action gn-link--red">+ Nouveau membre</a>
+  </div>
+
+  <div class="gn-right">
+    <div class="gn-avatar gn-avatar--red">{{ initiales }}</div>
+    <button (click)="logout()" class="gn-logout">Déconnexion</button>
+  </div>
+
+</nav>
+
+
+<!-- ╔══════════════════════════════════════╗ -->
+<!-- ║   MEMBRE                             ║ -->
+<!-- ╚══════════════════════════════════════╝ -->
+<nav class="gn-nav" *ngIf="role === 'Membre'">
+
+  <div class="gn-left">
+    <div class="gn-stripe gn-stripe--red"></div>
+    <div class="gn-brand">
+      <div class="gn-logo">
+        <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="19" stroke="#cc0000" stroke-width="2.5" fill="none"/>
+          <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Georgia,serif" font-size="15" font-weight="bold" fill="#fff">CP</text>
+        </svg>
+      </div>
+      <span class="gn-brand-sub">PFA GYM</span>
+    </div>
+  </div>
+
+  <div class="gn-links">
+    <a routerLink="/membre/profil"
+       routerLinkActive="gn-active"
+       class="gn-link">Mon Profil</a>
+    <a routerLink="/membre/edit"
+       routerLinkActive="gn-active"
+       class="gn-link">Modifier mes infos</a>
+    <a routerLink="/membre/change-password"
+       routerLinkActive="gn-active"
+       class="gn-link gn-link--action gn-link--red">🔒 Mot de passe</a>
+  </div>
+
+  <div class="gn-right">
+    <div class="gn-avatar gn-avatar--red">{{ initiales }}</div>
+    <button (click)="logout()" class="gn-logout">Déconnexion</button>
+  </div>
+
+</nav>

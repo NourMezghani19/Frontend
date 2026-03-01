@@ -19,7 +19,7 @@ import { MatButtonModule }     from '@angular/material/button';
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
-
+import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 
 // Farah
 import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
@@ -37,7 +37,6 @@ import { CreateMembreComponent } from './admin/create-membre/create-membre.compo
 // Emna
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
-import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 import { NavbarComponent } from './shared/navbar/navbar.component';
 
 @NgModule({
@@ -46,6 +45,12 @@ import { NavbarComponent } from './shared/navbar/navbar.component';
     LoginComponent,
     UnauthorizedComponent,
     // Mohamed
+    ProfilComponent, 
+    EditProfilComponent, 
+    ChangePasswordComponent,
+    AdminDashboardComponent, 
+    MembresListComponent, 
+    CreateMembreComponent, NavbarComponent,
     // Farah
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     // Nour

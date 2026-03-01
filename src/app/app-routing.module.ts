@@ -13,12 +13,9 @@ import { SuperListComponent } from './superadmin/super-list/super-list.component
 import { AdminDashboardComponent } from './admin/dashboard/admin-dashboard.component';
 import { MembresListComponent } from './admin/membres-list/membres-list.component';
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
-
-
-//emna
-/*import { ProfilComponent } from './membre/profil/profil.component';
+import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
-import { ChangePasswordComponent } from './membre/change-password/change-password.component';*/
+import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -53,18 +50,18 @@ const routes: Routes = [
     ]
   },
 
-  /*/ -------- MEMBRE (Emna) --------
+  // -------- MEMBRE (Emna) --------
   {
     path: 'membre',
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['Membre'] },
     children: [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
-      //{ path: 'profil',         component: ProfilComponent },
-      //{ path: 'edit',           component: EditProfilComponent },
-      //{ path: 'change-password', component: ChangePasswordComponent }
+      { path: 'profil',         component: ProfilComponent },
+      { path: 'edit',           component: EditProfilComponent },
+      { path: 'change-password', component: ChangePasswordComponent }
     ]
-  }*/
+  }
 ];
 
 @NgModule({
