@@ -37,7 +37,7 @@ import { CreateMembreComponent } from './admin/create-membre/create-membre.compo
 // Emna
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
-import { NavbarComponent } from './shared/navbar/navbar.component';
+import { NavbarComponent } from './membre/navbar/navbar.component';
 
 @NgModule({
   declarations: [
