@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ProfilPhotoService } from './profil-photo.service';
+import { ProfilePhotoService } from './profil-photo.service';
 
-describe('ProfilPhotoService', () => {
-  let service: ProfilPhotoService;
+describe('ProfilePhotoService', () => {
+  let service: ProfilePhotoService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(ProfilPhotoService);
+    service = TestBed.inject(ProfilePhotoService);
   });
 
   it('should be created', () => {

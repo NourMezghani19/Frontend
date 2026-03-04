@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { SuperAdminService } from '../../../services/superadmin.service';
-import { Admin } from '../../../models/admin.model';
+import { SuperAdminService } from '@services/superadmin.service';
+import { Admin } from '@models/admin.model';
 
 @Component({
   selector: 'app-super-list',

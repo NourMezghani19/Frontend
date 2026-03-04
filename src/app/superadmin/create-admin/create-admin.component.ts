@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { SuperAdminService } from '../../../services/superadmin.service';
+import { SuperAdminService } from '@services/superadmin.service';
 
 @Component({
   selector: 'app-create-admin',
@@ -14,7 +14,7 @@ export class CreateAdminComponent {
   }
 
   ngOnDestroy(): void {
-    document.body.style.overflow = '';  // ← restaure pour les autres pages
+    document.body.style.overflow = '';  
   }
   loading   = false;
   succesMsg = '';

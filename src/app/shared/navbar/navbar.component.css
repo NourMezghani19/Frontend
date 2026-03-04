@@ -1,6 +1,4 @@
-/* ================================
-   GLOBAL FIX (IMPORTANT)
-================================ */
+
 
 html, body {
   margin: 0;
@@ -8,9 +6,7 @@ html, body {
   overflow-x: hidden;
 }
 
-/* ================================
-   TOPBAR PREMIUM
-================================ */
+
 
 .topbar {
   display: flex;
@@ -27,14 +23,12 @@ html, body {
   box-sizing: border-box;
 }
 
-/* LEFT */
 .topbar-left {
   display: flex;
   align-items: center;
   gap: 50px;
 }
 
-/* LOGO */
 .topbar-logo {
   display: flex;
   align-items: center;
@@ -65,7 +59,6 @@ html, body {
   margin-top: 2px;
 }
 
-/* NAVIGATION */
 .topbar-nav {
   display: flex;
   align-items: center;
@@ -102,14 +95,12 @@ html, body {
   color: #fca5a5;
 }
 
-/* RIGHT */
 .topbar-right {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-/* USER INFO */
 .user-info {
   display: flex;
   align-items: center;
@@ -135,7 +126,6 @@ html, body {
   color: #f3f4f6;
 }
 
-/* LOGOUT BUTTON */
 .logout-btn {
   padding: 8px 16px;
   border-radius: 8px;
@@ -153,10 +143,10 @@ html, body {
   border-color: rgba(220,38,38,.4);
   color: #fca5a5;
 }
-/* IMAGE LOGO NAVBAR */
+
 .logo-img {
-  height: 32px;        /* taille réduite propre */
-  width: auto;         /* garde les proportions */
-  object-fit: contain; /* évite la déformation */
+  height: 32px;        
+  width: auto;        
+  object-fit: contain; 
   display: block;
 }

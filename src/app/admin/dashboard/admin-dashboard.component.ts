@@ -19,7 +19,7 @@ export class AdminDashboardComponent implements OnInit {
   membres: any[] = [];
   evolutionType: 'jour' | 'mois' | 'annee' = 'mois';
 
-  // ── PLUGIN POUR AFFICHER LE TOTAL AU CENTRE DU DONUT
+ 
   centerTextPlugin: Plugin<'doughnut'> = {
     id: 'centerText',
     beforeDraw: (chart) => {
@@ -121,7 +121,6 @@ export class AdminDashboardComponent implements OnInit {
     });
   }
 
-  // ── MÉTHODE POUR METTRE À JOUR LE LINE CHART
   updateLineChart() {
     if (!this.membres.length) return;
 
@@ -152,7 +151,6 @@ export class AdminDashboardComponent implements OnInit {
     }
   }
 
-  // ── MÉTHODE POUR CHANGER LE TYPE D'ÉVOLUTION
   setEvolution(type: 'jour' | 'mois' | 'annee') {
     this.evolutionType = type;
     this.updateLineChart();

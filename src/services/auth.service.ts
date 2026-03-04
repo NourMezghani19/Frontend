@@ -11,10 +11,9 @@ export class AuthService {
   private readonly URL    = `${environment.apiUrl}/Auth`;
   private readonly TOKEN  = 'pfa_token';
   private readonly USER   = 'pfa_user';
-
+  
   constructor(private http: HttpClient, private router: Router) {}
 
-  // POST /api/Auth/login — body: {email, motDePasse}
   login(credentials: LoginDto): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.URL}/login`, credentials).pipe(
       tap(res => {
@@ -31,7 +30,6 @@ export class AuthService {
     );
   }
 
-  // POST /api/Auth/logout — [Authorize]
   logout(): void {
     this.http.post(`${this.URL}/logout`, {}).subscribe();
     localStorage.removeItem(this.TOKEN);

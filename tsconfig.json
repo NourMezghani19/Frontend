@@ -6,7 +6,7 @@
      "paths": {
       "@services/*": ["src/services/*"],
       "@models/*": ["src/models/*"],
-      "@shared/*": ["src/shared/*"]
+      "@shared/*": ["src/app/shared/*"],
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,

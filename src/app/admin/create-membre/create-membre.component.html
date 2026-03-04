@@ -1,17 +1,17 @@
-<!-- NAVBAR -->
-<app-navbar></app-navbar>
 
-<!-- GYM BACKGROUND PAGE -->
+<app-admin-navbar></app-admin-navbar>
+
+
 <div class="gym-page gym-create">
   <div class="gym-content">
 
-    <!-- PAGE HEADER -->
+   
     <div class="page-hrow">
       <h1 class="page-title">Nouveau Membre</h1>
       <a routerLink="/admin/membres" class="btn-back">Retour à la liste</a>
     </div>
 
-    <!-- ALERTS -->
+   
     <div class="g-alert alert-ok" *ngIf="message">
       <div class="g-dot"></div>{{ message }}
     </div>
@@ -19,13 +19,12 @@
       <div class="g-dot"></div>{{ error }}
     </div>
 
-    <!-- MAIN GRID -->
+   
     <div class="create-grid">
 
-      <!-- COLONNE GAUCHE — FORMULAIRES -->
+     
       <div class="create-col-left">
 
-        <!-- ÉTAPE 1 : ID SALLE -->
         <div class="glass-card" [class.gc-done]="idValid">
           <div class="gc-top-stripe" [class.done-stripe]="idValid"></div>
           <div class="gc-inner">
@@ -66,7 +65,7 @@
           </div>
         </div>
 
-        <!-- ÉTAPE 2 : INFORMATIONS MEMBRE -->
+     
         <div class="glass-card" [class.gc-locked]="!idValid">
           <div class="gc-top-stripe"></div>
           <div class="gc-inner">
@@ -83,7 +82,7 @@
 
             <form [formGroup]="form" (ngSubmit)="submit()">
 
-              <!-- NOM / PRÉNOM -->
+          
               <div class="f-row">
                 <div class="f-group">
                   <label class="f-label">Nom <span class="f-req">*</span></label>
@@ -104,10 +103,9 @@
                         class="f-input"
                         [class.f-input-err]="inv('genre')">
 
-                  <!-- Option vide par défaut = empêche Angular de prendre "Femme" -->
                   <option value="" disabled selected>-- Sélectionner --</option>
 
-                  <!-- Les valeurs DOIVENT correspondre exactement à ce que le backend attend -->
+                 
                   <option value="Homme">Homme</option>
                   <option value="Femme">Femme</option>
 
@@ -116,21 +114,21 @@
                 <p class="f-error" *ngIf="inv('genre')">Champ requis</p>
               </div>
 
-              <!-- EMAIL -->
+         
               <div class="f-group">
                 <label class="f-label">Email <span class="f-req">*</span></label>
                 <input type="email" formControlName="email" class="f-input" [class.f-input-err]="inv('email')" placeholder="ahmed@email.com">
                 <p class="f-error" *ngIf="inv('email')">Adresse email invalide</p>
               </div>
 
-              <!-- TÉLÉPHONE -->
+         
               <div class="f-group">
                 <label class="f-label">Téléphone <span class="f-opt">(optionnel)</span></label>
                 <input formControlName="telephone" class="f-input" [class.f-input-err]="inv('telephone')" placeholder="12345678">
                 <p class="f-error" *ngIf="inv('telephone')">8 chiffres requis</p>
               </div>
 
-              <!-- TAILLE / POIDS -->
+       
               <div class="f-row">
                 <div class="f-group">
                   <label class="f-label">Taille <span class="f-unit">cm</span> <span class="f-req">*</span></label>
@@ -144,7 +142,7 @@
                 </div>
               </div>
 
-              <!-- ACTIONS -->
+         
               <div class="f-actions">
                 <button type="submit" class="btn-verify" [disabled]="verifying">
                   <span *ngIf="!verifying">Créer le membre</span>

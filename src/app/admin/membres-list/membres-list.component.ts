@@ -13,6 +13,9 @@ export class MembresListComponent implements OnInit {
   search      = '';
   loading     = true;
   error       = '';
+  toast: 'ok' | 'err' | null = null;
+  membreASupprimer: any | null = null;  
+  deletingId:       number | null = null; 
 
   constructor(private svc: AdminService) {}
   genreLabel(g: string): string {
@@ -20,7 +23,7 @@ export class MembresListComponent implements OnInit {
     const v = g.trim().toLowerCase();
     if (['homme', 'h', 'm', 'male'].includes(v))  return 'Homme';
     if (['femme', 'f', 'female'].includes(v)) return 'Femme';
-    return g; // retourne tel quel si inconnu
+    return g; 
   }
   ngOnInit(): void { this.load(); }
 
@@ -43,7 +46,33 @@ export class MembresListComponent implements OnInit {
   onSearch(): void { this.load(this.search || undefined); }
   resetSearch(): void { this.search = ''; this.load(); }
 
-  // IMC
+  ouvrirModal(m: any): void  { this.membreASupprimer = m; }
+  fermerModal(): void         { this.membreASupprimer = null; }
+
+  confirmerSuppression(): void {
+    if (!this.membreASupprimer) return;
+
+    this.deletingId = this.membreASupprimer.id;
+    this.fermerModal();
+
+    this.svc.supprimerMembre(this.deletingId!).subscribe({
+      next: () => {
+        this.membres = this.membres.filter(m => m.id !== this.deletingId);
+        this.deletingId = null;
+        this.showToast('ok');
+      },
+      error: () => {
+        this.deletingId = null;
+        this.showToast('err');
+      }
+    });
+  }
+
+  private showToast(type: 'ok' | 'err'): void {
+    this.toast = type;
+    setTimeout(() => this.toast = null, 3500);
+  }
+  
   imc(t: number, p: number): number { return +(p / Math.pow(t / 100, 2)).toFixed(1); }
   imcLabel(v: number): string {
     if (v < 18.5) return 'Insuffisant';

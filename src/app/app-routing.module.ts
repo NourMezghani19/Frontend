@@ -22,10 +22,8 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
-  // -------- SUPERADMIN (Farah) --------
   {
     path: 'superadmin',
-    //path: 'SuperAdministrateur',
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['SuperAdministrateur'] },
     children: [
@@ -37,7 +35,6 @@ const routes: Routes = [
     ]
   },
 
-  // -------- ADMIN (Nour) --------
   {
     path: 'admin',
     canActivate: [AuthGuard, RoleGuard],
@@ -50,7 +47,6 @@ const routes: Routes = [
     ]
   },
 
-  // -------- MEMBRE (Emna) --------
   {
     path: 'membre',
     canActivate: [AuthGuard, RoleGuard],

@@ -1,20 +1,24 @@
-<app-navbar></app-navbar>
+<app-admin-navbar></app-admin-navbar>
 
 <div class="gym-page">
   <div class="gym-content">
 
-    <!-- HEADER -->
     <div class="page-hrow">
       <h1 class="page-title">Liste des Membres</h1>
    
     </div>
 
-    <!-- ALERT -->
     <div class="g-alert alert-err" *ngIf="error">
       {{ error }}
     </div>
 
-    <!-- SEARCH CARD -->
+
+
+    <div class="toast toast-ok"  *ngIf="toast === 'ok'">  Membre supprimé avec succès</div>
+    <div class="toast toast-err" *ngIf="toast === 'err'">  Erreur lors de la suppression</div>
+    <!-- TOAST -->
+
+
    <div class="glass-card search-card">
   <div class="gc-inner search-inner">
     <input
@@ -28,7 +32,6 @@
   </div>
 </div>
 
-    <!-- TABLE CARD -->
     <div class="glass-card table-card" *ngIf="!loading">
       <div class="gc-inner">
 
@@ -72,7 +75,6 @@
                   </div>
                 </td>
 
-                <!-- ✅ Remplacer votre <td> genre par ceci -->
                 <td>
                   <span class="genre-badge"
                         [class.genre-h]="genreLabel(m.genre) === 'Homme'"
@@ -104,6 +106,15 @@
                <td class="td-phone">
                    <span class="phone-value">{{ m.dateInscription | date:'dd/MM/yyyy' }}</span>
               </td>
+              <td class="td-action">
+                <button class="btn-delete"
+                        (click)="ouvrirModal(m)"
+                        [disabled]="deletingId === m.id"
+                        title="Supprimer ce membre">
+                  <span *ngIf="deletingId !== m.id">🗑️</span>
+                  <span *ngIf="deletingId === m.id" class="spin">⏳</span>
+                </button>
+              </td>
               </tr>
 
               <tr *ngIf="membres.length === 0">
@@ -120,3 +131,29 @@
 
   </div>
 </div>
+
+<div class="modal-backdrop" *ngIf="membreASupprimer" (click)="fermerModal()"></div>
+
+<div class="modal-box" *ngIf="membreASupprimer">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body">
+
+    <div class="modal-icon"></div>
+    <h3 class="modal-title">Confirmer la suppression</h3>
+
+    <p class="modal-text">
+      Voulez-vous supprimer le compte de
+      <strong>{{ membreASupprimer.prenom }} {{ membreASupprimer.nom }}</strong> ?
+      <br>
+      <span class="modal-sub">Cette action est irréversible.</span>
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerModal()">Annuler</button>
+      <button class="btn-confirm-delete"
+              (click)="confirmerSuppression()"
+              [disabled]="deletingId !== null">
+        <span *ngIf="!deletingId">🗑️ Supprimer</span>
+        <span *ngIf="deletingId">Suppression...</span>
+      </button>
+    </div>

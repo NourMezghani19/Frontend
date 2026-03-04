@@ -1,6 +1,6 @@
 export interface LoginDto {
   email:      string;
-  motDePasse: string;
+  password: string;
 }
 
 // Ce que .NET 9 retourne après login :

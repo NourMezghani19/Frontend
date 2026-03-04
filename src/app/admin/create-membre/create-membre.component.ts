@@ -59,40 +59,55 @@ export class CreateMembreComponent {
   }
 
   submit(): void {
-    if (!this.idValid)    { this.error = "Vérifiez d'abord l'ID salle"; return; }
-    if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+  if (!this.idValid)     { this.error = "Vérifiez d'abord l'ID salle"; return; }
+  if (this.form.invalid) { this.form.markAllAsTouched(); return; }
 
-    this.loading = true;
-    this.error   = '';
-    this.message = '';
+  this.loading = true;
+  this.error   = '';
+  this.message = '';
 
-    const dto: CreateMembreDto = {
-      idSalleSport: this.idForm.get('idSalleSport')!.value,
-      nom:       this.form.get('nom')!.value,
-      prenom:    this.form.get('prenom')!.value,
-      genre:     this.form.get('genre')!.value,
-      email:     this.form.get('email')!.value,
-      telephone: this.form.get('telephone')!.value ?? '',
-      taille:    +this.form.get('taille')!.value,
-      poids:     +this.form.get('poids')!.value
-    };
+  const taille = +this.form.get('taille')!.value;
+  const poids  = +this.form.get('poids')!.value;
 
-    this.svc.creerMembre(dto).subscribe({
-      next: r => {
-        this.loading    = false;
-        this.message    = r.message ?? 'Membre créé avec succès !';
-        this.form.reset();
-        this.idForm.reset();
-        this.idValid    = false;
-        this.idVerified = false;
-        this.idMsg      = '';
-      },
-      error: e => {
-        this.loading = false;
-        this.error   = e.error?.message ?? 'Erreur lors de la création';
-      }
-    });
+  if (!taille || taille < 50 || taille > 250) {
+    this.error   = 'Taille invalide (entre 50 et 250 cm)';
+    this.loading = false;
+    return;
   }
+  if (!poids || poids < 20 || poids > 300) {
+    this.error   = 'Poids invalide (entre 20 et 300 kg)';
+    this.loading = false;
+    return;
+  }
+
+  const dto: CreateMembreDto = {
+    idSalleSport: this.idForm.get('idSalleSport')!.value,
+    nom:          this.form.get('nom')!.value,
+    prenom:       this.form.get('prenom')!.value,
+    genre:        this.form.get('genre')!.value,
+    email:        this.form.get('email')!.value,
+    telephone:    this.form.get('telephone')!.value || '',
+    taille,  
+    poids
+  };
+
+  this.svc.creerMembre(dto).subscribe({
+    next: r => {
+      this.loading    = false;
+      this.message    = r.message ?? 'Membre créé avec succès !';
+      this.form.reset();
+      this.idForm.reset();
+      this.idValid    = false;
+      this.idVerified = false;
+      this.idMsg      = '';
+    },
+    error: e => {
+      this.loading = false;
+      this.error   = e.error?.message ?? 'Erreur lors de la création';
+    }
+  });
+}
+
 
   inv(f: string, g: FormGroup = this.form): boolean {
     const c = g.get(f);

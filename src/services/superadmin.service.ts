@@ -1,35 +1,3 @@
-/*import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import { environment } from '../environments/environment';
-import { Admin, AdminsListResponse, CreateCompteDto } from '../models/admin.model';
-
-@Injectable({ providedIn: 'root' })
-export class SuperAdminService {
-  private readonly URL = `${environment.apiUrl}/superadmin`;
-
-  constructor(private http: HttpClient) {}
-
-  // GET /api/SuperAdmin/administrateur
-  getAdmins(): Observable<AdminsListResponse> {
-    return this.http.get<AdminsListResponse>(`${this.URL}/administrateur`);
-  }
- 
-  // GET /api/SuperAdmin/administrateur/{id}
-  getAdmin(id: number): Observable<Admin> {
-    return this.http.get<Admin>(`${this.URL}/administrateur/${id}`);
-  }
-
-  // POST /api/SuperAdmin/comptes — {Nom, Prenom, Email, Telephone, Role, MotDePasse}
-  creerCompte(dto: CreateCompteDto): Observable<any> {
-    return this.http.post(`${this.URL}/comptes`, dto);
-  }
-
-  // DELETE /api/SuperAdmin/admins/{id}
-  supprimerAdmin(id: number): Observable<any> {
-    return this.http.delete(`${this.URL}/admins/${id}`);
-  }
-}*/
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';

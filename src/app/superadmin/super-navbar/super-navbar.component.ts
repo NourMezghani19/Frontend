@@ -6,7 +6,7 @@ import { filter } from 'rxjs/operators';
 @Component({
   selector: 'app-super-navbar',
   templateUrl: './super-navbar.component.html',
-  styleUrls: ['./super-navbar.component.css']   // ← ajout
+  styleUrls: ['./super-navbar.component.css']  
 })
 export class SuperNavbarComponent implements OnInit {
   currentUser: any = null;

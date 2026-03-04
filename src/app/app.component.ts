@@ -16,7 +16,6 @@ export class AppComponent implements OnInit {
   constructor(private auth: AuthService, private router: Router) {}
 
   ngOnInit(): void {
-    // Se déclenche à CHAQUE changement de route
     this.router.events
       .pipe(filter(e => e instanceof NavigationEnd))
       .subscribe(() => this.refresh());

@@ -14,7 +14,7 @@ export class LoginComponent {
 
   form = this.fb.group({
     email:      ['', [Validators.required, Validators.email]],
-    motDePasse: ['', [Validators.required, Validators.minLength(6)]]
+    password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
   constructor(
