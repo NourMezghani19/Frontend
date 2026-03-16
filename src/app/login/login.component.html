@@ -16,8 +16,7 @@
   <div class="login-right">
     <div class="login-card">
       <h1>CONNEXION</h1>
-      <p class="access-text">ACCÈS ESPACE MEMBRE</p>
-
+<br>
       <div class="alert-error" *ngIf="error">
         <span class="material-icons">error_outline</span>
         {{ error }}
@@ -31,7 +30,7 @@
                  [class.is-error]="inv('email')">
           <span class="error-msg" *ngIf="inv('email')">Email invalide</span>
         </div>
-
+<br>
         <div class="form-group">
           <label>MOT DE PASSE</label>
           <div class="password-wrapper">
@@ -41,7 +40,7 @@
           </div>
           <span class="error-msg" *ngIf="inv('password')">Minimum 6 caractères</span>
         </div>
-
+<br>
         <button type="submit" class="btn-primary btn-block" [disabled]="loading">
           SE CONNECTER
         </button>
