@@ -197,3 +197,58 @@ select.f-input:focus { border-color: #dc2626; box-shadow: 0 0 0 3px rgba(220,38,
   opacity: .5;
   pointer-events: none;
 }
+
+
+/* Responsive adjustments */
+.gender-container{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:20px;
+}
+
+
+.required{
+  color:#ffffff;
+}
+
+.gender-options{
+  display:flex;
+  gap:30px; /* espace entre Homme et Femme */
+}
+
+/* carte radio */
+.radio-card{
+  display:flex;
+  align-items:center;
+  gap:10px; /* espace entre radio et texte */
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:14px;
+}
+
+/* style du radio */
+.radio-card input[type="radio"]{
+  accent-color:#e74c3c; /* radio rouge quand sélectionné */
+  width:16px;
+  height:16px;
+  cursor:pointer;
+}
+
+/* Homme */
+.radio-card.male{
+
+  color:#ffffff;
+}
+
+/* Femme */
+.radio-card.female{
+  
+  color:#ffffff;
+}
+
+.gender-error{
+  margin-top:5px;
+  font-size:12px;
+  color:#e74c3c;
+}
