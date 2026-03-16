@@ -125,7 +125,7 @@ export class CreateMembreComponent {
     const v = +this.imcPreview();
     if (!v)       return '';
     if (v < 18.5) return 'Insuffisant';
-    if (v < 25)   return 'Normal ✓';
+    if (v < 25)   return 'Normal ';
     if (v < 30)   return 'Surpoids';
     return           'Obésité';
   }

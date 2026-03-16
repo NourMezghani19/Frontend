@@ -1,4 +1,3 @@
-
 <app-admin-navbar></app-admin-navbar>
 
 
@@ -59,7 +58,7 @@
               </div>
             </form>
 
-            <div class="id-feedback fb-ok" *ngIf="idVerified && idValid">✓ {{ idMsg }}</div>
+            <div class="id-feedback fb-ok" *ngIf="idVerified && idValid"> {{ idMsg }}</div>
             <div class="id-feedback fb-ko" *ngIf="idVerified && idIsError">✕ {{ idMsg }}</div>
 
           </div>
@@ -86,44 +85,57 @@
               <div class="f-row">
                 <div class="f-group">
                   <label class="f-label">Nom <span class="f-req">*</span></label>
-                  <input formControlName="nom" class="f-input" [class.f-input-err]="inv('nom')" placeholder="Ben Ali">
+                  <input formControlName="nom" class="f-input" [class.f-input-err]="inv('nom')" placeholder="Entrer le nom de famille">
                   <p class="f-error" *ngIf="inv('nom')">Champ requis</p>
                 </div>
                 <div class="f-group">
                   <label class="f-label">Prénom <span class="f-req">*</span></label>
-                  <input formControlName="prenom" class="f-input" [class.f-input-err]="inv('prenom')" placeholder="Ahmed">
+                  <input formControlName="prenom" class="f-input" [class.f-input-err]="inv('prenom')" placeholder="Entrer le prénom">
                   <p class="f-error" *ngIf="inv('prenom')">Champ requis</p>
                 </div>
               </div>
 
-              <div class="f-group">
-                <label class="f-label">Genre <span class="f-req">*</span></label>
+              <div class="gender-container">
 
-                <select formControlName="genre"
-                        class="f-input"
-                        [class.f-input-err]="inv('genre')">
+                  <label class="f-label">
+                    Genre <span class="f-req">*</span>
+                  </label>
 
-                  <option value="" disabled selected>-- Sélectionner --</option>
+                  <div class="gender-options">
 
-                 
-                  <option value="Homme">Homme</option>
-                  <option value="Femme">Femme</option>
+                    <label class="radio-card male">
+                      <input type="radio"
+                            formControlName="genre"
+                            value="Homme">
+                      <span class="radio-text">Homme</span>
+                    </label>
 
-                </select>
+                    <label class="radio-card female">
+                      <input type="radio"
+                            formControlName="genre"
+                            value="Femme">
+                      <span class="radio-text">Femme</span>
+                    </label>
 
-                <p class="f-error" *ngIf="inv('genre')">Champ requis</p>
-              </div>
+                  </div>
 
+
+
+          <p class="gender-error" *ngIf="inv('genre')">
+            Champ requis
+          </p>
+
+        </div>
          
               <div class="f-group">
                 <label class="f-label">Email <span class="f-req">*</span></label>
-                <input type="email" formControlName="email" class="f-input" [class.f-input-err]="inv('email')" placeholder="ahmed@email.com">
+                <input type="email" formControlName="email" class="f-input" [class.f-input-err]="inv('email')" placeholder="exemple@email.com">
                 <p class="f-error" *ngIf="inv('email')">Adresse email invalide</p>
               </div>
 
          
               <div class="f-group">
-                <label class="f-label">Téléphone <span class="f-opt">(optionnel)</span></label>
+                <label class="f-label">Téléphone </label>
                 <input formControlName="telephone" class="f-input" [class.f-input-err]="inv('telephone')" placeholder="12345678">
                 <p class="f-error" *ngIf="inv('telephone')">8 chiffres requis</p>
               </div>
@@ -131,12 +143,12 @@
        
               <div class="f-row">
                 <div class="f-group">
-                  <label class="f-label">Taille <span class="f-unit">cm</span> <span class="f-req">*</span></label>
+                  <label class="f-label">Taille <span class="f-unit">cm </span> <span class="f-req">*</span></label>
                   <input type="number" formControlName="taille" class="f-input" [class.f-input-err]="inv('taille')" placeholder="170">
                   <p class="f-error" *ngIf="inv('taille')">Entre 50 et 250 cm</p>
                 </div>
                 <div class="f-group">
-                  <label class="f-label">Poids <span class="f-unit">kg</span> <span class="f-req">*</span></label>
+                  <label class="f-label">Poids <span class="f-unit">kg </span> <span class="f-req">*</span></label>
                   <input type="number" formControlName="poids" class="f-input" [class.f-input-err]="inv('poids')" placeholder="70">
                   <p class="f-error" *ngIf="inv('poids')">Entre 20 et 300 kg</p>
                 </div>
