@@ -59,7 +59,7 @@
             </form>
 
             <div class="id-feedback fb-ok" *ngIf="idVerified && idValid"> {{ idMsg }}</div>
-            <div class="id-feedback fb-ko" *ngIf="idVerified && idIsError"> {{ idMsg }}</div>
+            <div class="id-feedback fb-ko" *ngIf="idVerified && idIsError">✕ {{ idMsg }}</div>
 
           </div>
         </div>
