@@ -34,6 +34,11 @@ import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { NavbarComponent } from './membre/navbar/navbar.component';
 
+import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
+import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
+import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -41,7 +46,7 @@ import { NavbarComponent } from './membre/navbar/navbar.component';
     UnauthorizedComponent,
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent
   ],
   imports: [
     BrowserModule,
