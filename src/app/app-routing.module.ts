@@ -21,6 +21,9 @@ import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.co
 
 import { CreateCoursComponent } from './admin/create-cours/create-cours.component';
 
+import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coachs.component';
+import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
+import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
@@ -35,7 +38,11 @@ const routes: Routes = [
       { path: 'dashboard',     component: SaDashboardComponent },
       { path: 'admins',        component: AdminsListComponent },
       { path: 'super-list',   component: SuperListComponent },
-      { path: 'admins/create', component: CreateAdminComponent }
+      { path: 'admins/create', component: CreateAdminComponent },
+      {path: 'coachs', component: ListeCoachsComponent},
+      {path: 'coachs/create', component: CreateCoachComponent},
+      {path: 'coachs/update/:id', component: UpdateCoachComponent}
+
     ]
   },
 

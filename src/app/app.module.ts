@@ -38,6 +38,11 @@ import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.co
 import { PlanifierSessionComponent } from './admin/planifier-session/planifier-session.component';
 import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
 
+import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
+import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
+import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
+
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -45,7 +50,8 @@ import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
     UnauthorizedComponent,
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, PlanifierSessionComponent, ListeCoursComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, PlanifierSessionComponent, ListeCoursComponent,
+    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent
   ],
   imports: [
     BrowserModule,
