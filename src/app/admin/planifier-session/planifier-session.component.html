@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Planifier une session</h2>
+    </div>
+    <div class="card-body">
+
+      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <!-- Select Cours -->
+        <div class="form-group">
+          <label for="cours">Cours</label>
+          <select id="cours" formControlName="coursId" class="form-control">
+            <option value="" disabled>-- Sélectionnez un cours --</option>
+            <option *ngFor="let cours of coursList" [value]="cours.id">{{ cours.nom }}</option>
+          </select>
+          <span class="text-danger" *ngIf="inv('coursId')">Cours requis</span>
+        </div>
+
+        <!-- Date et heure -->
+        <div class="form-group">
+          <label for="date">Date et heure</label>
+          <input type="datetime-local" id="date" formControlName="dateHeure" class="form-control">
+          <span class="text-danger" *ngIf="inv('dateHeure')">Date et heure requises</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading">
+          {{ loading ? 'Planification...' : 'Planifier la session' }}
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>

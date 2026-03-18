@@ -16,6 +16,10 @@ import { CreateMembreComponent } from './admin/create-membre/create-membre.compo
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
+import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
+import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.component';
+
+import { CreateCoursComponent } from './admin/create-cours/create-cours.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -56,8 +60,17 @@ const routes: Routes = [
       { path: 'profil',         component: ProfilComponent },
       { path: 'edit',           component: EditProfilComponent },
       { path: 'change-password', component: ChangePasswordComponent }
+
     ]
-  }
+  },
+  
+  { path: "admin/cours",          component: ListeCoursComponent,    canActivate:[AuthGuard] },
+
+  { path: "admin/cours/create",   component: CreateCoursComponent,  canActivate:[AuthGuard] },
+
+  { path: "admin/sessions",       component: ListeSessionsComponent, canActivate:[AuthGuard] },
+
+
 ];
 
 @NgModule({

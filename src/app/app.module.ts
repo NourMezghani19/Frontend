@@ -33,6 +33,10 @@ import { AdminNavbarComponent } from '@shared/navbar/navbar.component';
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { NavbarComponent } from './membre/navbar/navbar.component';
+import { CreateCoursComponent } from './admin/create-cours/create-cours.component';
+import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.component';
+import { PlanifierSessionComponent } from './admin/planifier-session/planifier-session.component';
+import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
 
 @NgModule({
   declarations: [
@@ -41,7 +45,7 @@ import { NavbarComponent } from './membre/navbar/navbar.component';
     UnauthorizedComponent,
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, PlanifierSessionComponent, ListeCoursComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,319 @@
+<div class="gym-page">
+
+
+  <app-admin-navbar></app-admin-navbar>
+
+
+
+
+  <!-- TOAST -->
+
+
+  <div class="toast toast-ok" *ngIf="toast === 'ok'">
+
+
+    ✅ Cours supprimé
+
+
+  </div>
+
+
+
+
+  <div class="gym-content">
+
+
+    <div class="page-hrow">
+
+
+      <h1 class="page-title">Gestion des Cours</h1>
+
+
+      <a routerLink="/admin/cours/create"
+
+
+         class="btn-red">+ Nouveau cours</a>
+
+
+    </div>
+
+
+
+
+    <!-- BARRE FILTRES ─────────────────────────── -->
+
+
+    <div class="glass-card search-card">
+
+
+      <div class="gc-inner search-inner">
+
+
+        <input [(ngModel)]="search"
+
+
+               (keyup.enter)="charger()"
+
+
+               class="search-input"
+
+
+               placeholder="Nom du cours..." />
+
+
+
+
+        <!-- SELECT GENRE ──────────────────────── -->
+
+
+        <select [(ngModel)]="filtreGenre"
+
+
+                (change)="charger()"
+
+
+                class="genre-select">
+
+
+          <option *ngFor="let o of genreOptions"
+
+
+                  [value]="o.value">
+
+
+            {{ o.label }}
+
+
+          </option>
+
+
+        </select>
+
+
+
+
+        <button (click)="charger()"
+
+
+                class="btn-red">Rechercher</button>
+
+
+      </div>
+
+
+    </div>
+
+
+
+
+    <!-- TABLE COURS ──────────────────────────── -->
+
+
+    <div class="glass-card" *ngIf="!loading">
+
+
+      <div class="gc-inner">
+
+
+        <table>
+
+
+          <thead><tr>
+
+
+            <th>Nom</th>
+
+
+            <th>Genre</th>
+
+
+            <th>Capacité</th>
+
+
+            <th>Sessions</th>
+
+
+            <th>Statut</th>
+
+
+            <th>Actions</th>
+
+
+          </tr></thead>
+
+
+          <tbody>
+
+
+            <tr *ngFor="let c of cours">
+
+
+              <td>{{ c.nom }}</td>
+
+
+
+
+              <!-- BADGE GENRE ─────────────────── -->
+
+
+              <td>
+
+
+                <span class="genre-badge"
+
+
+                      [ngClass]="genreBadgeClass(c.genre)">
+
+
+                  {{ c.genreLabel }}
+
+
+                </span>
+
+
+              </td>
+
+
+
+
+              <td>{{ c.capaciteMax }} places</td>
+
+
+              <td>{{ c.nbSessions }}</td>
+
+
+              <td>
+
+
+                <span [class]="c.actif
+
+
+                    ? 'badge-green' : 'badge-red'">
+
+
+                  {{ c.actif ? "Actif" : "Inactif" }}
+
+
+                </span>
+
+
+              </td>
+
+
+              <td>
+
+
+                <a [routerLink]="
+
+
+                    ['/admin/cours/edit', c.id]"
+
+
+                   class="btn-ghost">Modifier</a>
+
+
+                <button class="btn-delete"
+
+
+                        (click)="coursASuppr = c">
+
+
+                  🗑️
+
+
+                </button>
+
+
+              </td>
+
+
+            </tr>
+
+
+
+
+            <tr *ngIf="cours.length === 0">
+
+
+              <td colspan="6">Aucun cours trouvé</td>
+
+
+            </tr>
+
+
+          </tbody>
+
+
+        </table>
+
+
+      </div>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>
+
+
+
+
+<!-- MODAL SUPPRESSION ──────────────────────── -->
+
+
+<div class="modal-backdrop"
+
+
+     *ngIf="coursASuppr"
+
+
+     (click)="coursASuppr = null"></div>
+
+
+<div class="modal-box" *ngIf="coursASuppr">
+
+
+  <div class="modal-body">
+
+
+    <p>Supprimer <strong>{{ coursASuppr.nom }}</strong> ?</p>
+
+
+    <div class="modal-actions">
+
+
+      <button class="btn-cancel"
+
+
+              (click)="coursASuppr = null">
+
+
+        Annuler
+
+
+      </button>
+
+
+      <button class="btn-confirm-delete"
+
+
+              (click)="supprimerCours()">
+
+
+        🗑️ Supprimer
+
+
+      </button>
+
+
+    </div>
+
+
+  </div>
+
+
+</div>
+
