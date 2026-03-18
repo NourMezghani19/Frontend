@@ -1,0 +1,180 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h2>Gestion des <span class="highlight">Coachs</span></h2>
+      <p class="subtitle">Super Administrateur </p>
+    </div>
+    <button class="btn-primary" (click)="allerCreer()">
+      <mat-icon>add</mat-icon> Nouveau Coach
+    </button>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Toast -->
+  <div *ngIf="toast === 'ok'" class="alert alert-success">
+    <mat-icon>check_circle</mat-icon> Coach supprimé avec succès.
+  </div>
+  <div *ngIf="toast === 'err'" class="alert alert-error">
+    <mat-icon>error</mat-icon> Erreur lors de la suppression.
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-wrapper">
+    <div class="search-wrapper">
+      <mat-icon class="search-icon">person_search</mat-icon>
+      <input class="search-input"
+             type="text"
+             placeholder="Rechercher par nom ou prénom..."
+             [(ngModel)]="searchNom"
+             (input)="filtrer()" />
+    </div>
+    <div class="search-wrapper">
+      <mat-icon class="search-icon">fitness_center</mat-icon>
+      <input class="search-input"
+             type="text"
+             placeholder="Rechercher par spécialité..."
+             [(ngModel)]="searchSpecialite"
+             (input)="filtrer()" />
+    </div>
+    <button class="btn-secondary" (click)="resetFiltres()">
+      <mat-icon>refresh</mat-icon> Réinitialiser
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <mat-icon class="spin">autorenew</mat-icon> Chargement...
+  </div>
+
+  <!-- Table -->
+  <div *ngIf="!loading" class="table-wrapper">
+    <table mat-table [dataSource]="coachsFiltres">
+
+      <!-- Nom Complet -->
+      <ng-container matColumnDef="nomComplet">
+        <th mat-header-cell *matHeaderCellDef>Coach</th>
+        <td mat-cell *matCellDef="let c">
+           <div class="coach-info">
+
+            <!-- Avatar -->
+            <img *ngIf="c.photoUrl"
+                 [src]="c.photoUrl"
+                 class="avatar" alt="photo" />
+            <div *ngIf="!c.photoUrl" class="avatar-placeholder">
+                {{ c.prenom[0] }}{{ c.nom[0] }}
+            </div>
+
+            <!-- Infos -->
+            <div>
+                <!-- Nom + Prénom même ligne -->
+                <div class="coach-fullname">
+                    {{ c.prenom }} {{ c.nom }}
+                </div>
+                <!-- Spécialité -->
+                <div class="coach-specialite">
+                    <mat-icon>fitness_center</mat-icon>
+                    {{ c.specialite }}
+                </div>
+            </div>
+
+        </div>
+        </td>
+      </ng-container>
+
+      <!-- Email -->
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let c">
+          <span class="email-cell">
+            <mat-icon>mail</mat-icon> {{ c.email }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Téléphone -->
+      <ng-container matColumnDef="telephone">
+        <th mat-header-cell *matHeaderCellDef>Téléphone</th>
+        <td mat-cell *matCellDef="let c">
+          {{ c.telephone ?? '—' }}
+        </td>
+      </ng-container>
+
+      <!-- Disponibilité -->
+      <ng-container matColumnDef="disponible">
+        <th mat-header-cell *matHeaderCellDef>Statut</th>
+        <td mat-cell *matCellDef="let c">
+          <span [class]="c.disponible ? 'badge badge-ok' : 'badge badge-off'">
+            {{ c.disponible ? 'Disponible' : 'Indisponible' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Date -->
+      <ng-container matColumnDef="dateCreation">
+        <th mat-header-cell *matHeaderCellDef>Ajouté le</th>
+        <td mat-cell *matCellDef="let c">
+          <span class="date-cell">
+            <mat-icon>calendar_today</mat-icon>
+            {{ c.dateCreation | date:'dd/MM/yyyy' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Actions -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let c">
+          <div class="actions-cell">
+            <button class="btn-secondary btn-sm"
+                    (click)="allerModifier(c.id)">
+              <mat-icon>edit</mat-icon> Modifier
+            </button>
+            <button class="btn-danger btn-sm"
+                    (click)="ouvrirModal(c)"
+                    [disabled]="deletingId === c.id">
+              <mat-icon>delete</mat-icon>
+              {{ deletingId === c.id ? '...' : 'Supprimer' }}
+            </button>
+          </div>
+        </td>
+      </ng-container>
+
+      <!-- Empty -->
+      <ng-container matColumnDef="empty">
+        <td mat-footer-cell *matFooterCellDef colspan="6"
+            class="empty-state">
+          <mat-icon>person_off</mat-icon>
+          <p>Aucun coach trouvé</p>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="cols"></tr>
+      <tr mat-row *matRowDef="let row; columns: cols;"></tr>
+      <tr mat-footer-row *matFooterRowDef="['empty']"
+          [class.hidden]="coachsFiltres.length > 0"></tr>
+    </table>
+  </div>
+
+  <!-- Modal suppression -->
+  <div *ngIf="coachASupprimer" class="modal-overlay" (click)="fermerModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-icon">
+        <mat-icon>warning</mat-icon>
+      </div>
+      <h3>Confirmer la suppression</h3>
+      <p>Voulez-vous supprimer <strong>{{ coachASupprimer.nomComplet }}</strong> ?</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="fermerModal()">
+          <mat-icon>close</mat-icon> Annuler
+        </button>
+        <button class="btn-danger" (click)="confirmerSuppression()">
+          <mat-icon>delete</mat-icon> Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
