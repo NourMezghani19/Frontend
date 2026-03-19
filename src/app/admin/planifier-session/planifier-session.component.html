@@ -1,36 +1,64 @@
-<div class="container">
-  <div class="card">
-    <div class="card-header">
-      <h2>Planifier une session</h2>
+<div class="gym-page">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="gym-content">
+    <div class="page-hrow">
+      <h1 class="page-title">Planifier une session</h1>
+      <a routerLink="/admin/cours" class="btn-back">Retour</a>
     </div>
-    <div class="card-body">
 
-      <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+    <div class="g-alert alert-err" *ngIf="error">
+      {{ error }}
+    </div>
 
-      <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="create-grid">
+      <div class="glass-card">
+        <div class="gc-top-stripe"></div>
+        <div class="gc-inner">
+          
+          <form [formGroup]="form" (ngSubmit)="submit()">
 
-        <!-- Select Cours -->
-        <div class="form-group">
-          <label for="cours">Cours</label>
-          <select id="cours" formControlName="coursId" class="form-control">
-            <option value="" disabled>-- Sélectionnez un cours --</option>
-            <option *ngFor="let cours of coursList" [value]="cours.id">{{ cours.nom }}</option>
-          </select>
-          <span class="text-danger" *ngIf="inv('coursId')">Cours requis</span>
+            <div class="f-group">
+              <label class="f-label">Choisir le cours <span class="f-req">*</span></label>
+              <select formControlName="coursId" class="f-input" [class.f-input-err]="inv('coursId')">
+                <option value="" disabled selected>-- Sélectionnez un cours --</option>
+                <option *ngFor="let c of coursList" [value]="c.id">
+                  {{ c.nom }} ({{ c.genreLabel }})
+                </option>
+              </select>
+              <p class="f-error" *ngIf="inv('coursId')">Veuillez sélectionner un cours</p>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label">ID du Coach <span class="f-req">*</span></label>
+              <input type="number" formControlName="coachId" class="f-input" [class.f-input-err]="inv('coachId')">
+              <p class="f-error" *ngIf="inv('coachId')">ID du coach requis</p>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label">Date et Heure du début <span class="f-req">*</span></label>
+              <input 
+                type="datetime-local" 
+                formControlName="dateHeure" 
+                class="f-input" 
+                [class.f-input-err]="inv('dateHeure')"
+              />
+              <p class="f-error" *ngIf="inv('dateHeure')">La date et l'heure sont requises</p>
+            </div>
+
+            <div class="f-actions">
+              <button type="submit" class="btn-verify" [disabled]="loading || form.invalid">
+                <span *ngIf="!loading">CONFIRMER LA PLANIFICATION</span>
+                <span *ngIf="loading" class="spinner"></span>
+              </button>
+              <a routerLink="/admin/cours" class="btn-ghost2">ANNULER</a>
+            </div>
+
+          </form>
         </div>
+      </div>
 
-        <!-- Date et heure -->
-        <div class="form-group">
-          <label for="date">Date et heure</label>
-          <input type="datetime-local" id="date" formControlName="dateHeure" class="form-control">
-          <span class="text-danger" *ngIf="inv('dateHeure')">Date et heure requises</span>
-        </div>
-
-        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || loading">
-          {{ loading ? 'Planification...' : 'Planifier la session' }}
-        </button>
-
-      </form>
+      
     </div>
   </div>
 </div>

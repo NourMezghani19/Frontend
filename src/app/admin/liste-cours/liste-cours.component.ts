@@ -17,6 +17,9 @@ export class ListeCoursComponent implements OnInit {
   filtreGenre: GenreCours | "" = "";
   toast: "ok" | "err" | null = null;
   coursASuppr: Cours | null = null;
+  errorMessage: string = "";  
+  // ✅ Ajout de la variable pour traquer quel cours est en train d'être supprimé
+  deletingId: number | null = null; 
 
   genreOptions = [
     { value: "",      label: "Tous les genres" },
@@ -33,7 +36,6 @@ export class ListeCoursComponent implements OnInit {
 
   charger(): void {
     this.loading = true;
-
     const genre = this.filtreGenre ? this.filtreGenre as GenreCours : undefined;
 
     this.svc.getCours(this.search || undefined, genre)
@@ -46,25 +48,38 @@ export class ListeCoursComponent implements OnInit {
       });
   }
 
-  genreBadgeClass(g: string): string {
-    if (g === "Homme") return "genre-h";
-    if (g === "Femme") return "genre-f";
-    return "genre-m";
+  genreBadgeClass(g: any): string {
+    if (g === 1 || g === 'Homme') return 'genre-h';
+    if (g === 2 || g === 'Femme') return 'genre-f';
+    return 'genre-m';
   }
 
-  supprimerCours(): void {
-    if (!this.coursASuppr) return;
+ annulerSuppression(): void {
+  this.coursASuppr = null;
+  this.deletingId = null;
+  this.toast = null; // On reset le toast pour que la prochaine ouverture soit propre
+  this.errorMessage = "";
+}
 
-    this.svc.deleteCours(this.coursASuppr.id)
-      .subscribe({
-        next: () => {
-          this.cours = this.cours.filter(c => c.id !== this.coursASuppr!.id);
-          this.coursASuppr = null;
-          this.toast = "ok";
-          setTimeout(() => this.toast = null, 3000);
-        },
-        error: () => this.toast = "err"
-      });
-  }
+supprimerCours(): void {
+  if (!this.coursASuppr) return;
+  const idASupprimer = this.coursASuppr.id;
+  this.deletingId = idASupprimer;
 
+  this.svc.deleteCours(idASupprimer).subscribe({
+    next: () => {
+      this.cours = this.cours.filter(c => c.id !== idASupprimer);
+      this.toast = "ok";
+      this.annulerSuppression();
+      setTimeout(() => this.toast = null, 3000);
+    },
+    error: (err) => {
+      // ✅ On met le message en valeur
+      this.errorMessage = err.error?.message || "Impossible de supprimer ce cours.";
+      this.toast = "err";
+      this.deletingId = null; 
+      // Note : On ne ferme pas la modal ici pour laisser l'utilisateur lire l'erreur
+    }
+  });
+}
 }

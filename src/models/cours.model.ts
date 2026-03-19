@@ -1,6 +1,17 @@
 // src/app/models/cours.model.ts
-export type GenreCours =
-    "Mixte" | "Homme" | "Femme";
+// cours.model.ts
+export enum GenreCours {
+  Mixte = 0,
+  Homme = 1,
+  Femme = 2
+}
+
+export interface CreateCoursDto {
+  nom:          string;
+  capaciteMax:  number;
+  genre:        number;   // ← number pas string
+  description?: string;
+}
 export interface Cours {
     id:           number;
     nom:          string;
@@ -30,12 +41,6 @@ export interface SessionCours {
     statut:            string;
 }
 
-export interface CreateCoursDto {
-    nom:          string;
-    capaciteMax:  number;
-    genre:        GenreCours;
-    description?: string;
-}
 export interface UpdateCoursDto {
     nom?:          string;
     capaciteMax?:  number;

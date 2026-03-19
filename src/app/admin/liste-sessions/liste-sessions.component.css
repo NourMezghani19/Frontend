@@ -1,0 +1,158 @@
+/* --- Mise en page globale --- */
+.gym-page {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.95)), 
+              url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=1600');
+  background-size: cover;
+  background-attachment: fixed;
+  color: white;
+  font-family: 'Inter', sans-serif;
+}
+
+.gym-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 25px;
+}
+
+/* --- En-tête --- */
+.page-hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #ffffff, #888888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Layout --- */
+.create-grid {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 30px;
+}
+
+/* --- Glassmorphism --- */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.gc-top-stripe {
+  height: 5px;
+  background: linear-gradient(90deg, #ff3e3e, #800000);
+}
+
+.gc-inner { padding: 30px; }
+
+/* --- Table --- */
+.gym-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.gym-table th {
+  padding: 15px 20px;
+  text-align: left;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #666;
+  font-weight: 700;
+}
+
+.gym-table tbody tr {
+  background: rgba(255, 255, 255, 0.02);
+  transition: 0.3s;
+}
+
+.gym-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.gym-table td {
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.gym-table td:first-child { border-left: 1px solid rgba(255,255,255,0.05); border-radius: 12px 0 0 12px; }
+.gym-table td:last-child { border-right: 1px solid rgba(255,255,255,0.05); border-radius: 0 12px 12px 0; }
+
+/* --- Badges & Buttons --- */
+.badge {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-block;
+}
+.badge-green { background: rgba(0, 255, 127, 0.1); color: #00ff7f; border: 1px solid rgba(0, 255, 127, 0.3); }
+.badge-red { background: rgba(255, 62, 62, 0.1); color: #ff3e3e; border: 1px solid rgba(255, 62, 62, 0.3); }
+.badge-gray { background: rgba(150, 150, 150, 0.1); color: #aaa; border: 1px solid rgba(150, 150, 150, 0.3); }
+
+.btn-action-cancel {
+  background: transparent;
+  color: #ff3e3e;
+  border: 1px solid rgba(255, 62, 62, 0.4);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.btn-action-cancel:hover { background: #ff3e3e; color: white; }
+
+.btn-back {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 10px 20px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* --- Stats Panel --- */
+.stat-item { margin-bottom: 20px; }
+.stat-label { font-size: 11px; color: #666; text-transform: uppercase; display: block; letter-spacing: 1px; }
+.stat-value { font-size: 28px; font-weight: 900; color: white; }
+.stat-divider { border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 25px 0; }
+
+.btn-main-action {
+  display: block;
+  text-align: center;
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 12px;
+  transition: 0.3s;
+}
+.btn-main-action:hover { background: #eee; transform: translateY(-2px); }
+
+/* --- Divers --- */
+.empty-msg { text-align: center; padding: 40px; color: #666; }
+.txt-right { text-align: right; }
+.loader { text-align: center; padding: 100px; color: white; font-weight: 800; }
+
+/* Alerts */
+.g-alert { padding: 15px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; }
+.alert-ok { background: rgba(0, 255, 127, 0.1); color: #00ff7f; border: 1px solid rgba(0, 255, 127, 0.3); }
+.alert-err { background: rgba(255, 62, 62, 0.1); color: #ff3e3e; border: 1px solid rgba(255, 62, 62, 0.3); }

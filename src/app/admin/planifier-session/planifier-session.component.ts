@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
-import { PlanifierSessionDto, Cours } from '@models/cours.model';
+import { Router } from '@angular/router';
 import { CoursService } from '@services/cours.service';
+import { Cours, PlanifierSessionDto } from '@models/cours.model'; // Corrigé ici
 
 @Component({
   selector: "app-planifier-session",
@@ -13,31 +13,30 @@ export class PlanifierSessionComponent implements OnInit {
 
   loading = false;
   error = "";
-
-  coursList: Cours[] = [];  // Liste des cours pour le select
+  coursList: Cours[] = []; // Utilisation de l'interface Cours
 
   form = this.fb.group({
-    coursId: [null, Validators.required],
-    dateHeure: ["", Validators.required]
+    coursId: ["", Validators.required],
+    dateHeure: ["", Validators.required],
+    coachId: [1, [Validators.required, Validators.min(1)]]
   });
 
   constructor(
     private fb: FormBuilder,
-    private coursSvc: CoursService,
-    private router: Router,
-    private route: ActivatedRoute
+    private svc: CoursService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
-    // Récupérer le coursId depuis l'URL si nécessaire
-    const id = +this.route.snapshot.paramMap.get("coursId")!;
-    //if (id) this.form.patchValue({ coursId: id });
-
-    // Charger la liste des cours pour le select
-    this.coursSvc.getCours().subscribe({
-      next: c => this.coursList = c,
+    this.svc.getCours().subscribe({
+      next: (c) => this.coursList = c,
       error: () => this.coursList = []
     });
+  }
+
+  inv(fieldName: string): boolean {
+    const control = this.form.get(fieldName);
+    return !!(control && control.invalid && (control.dirty || control.touched));
   }
 
   submit(): void {
@@ -50,27 +49,20 @@ export class PlanifierSessionComponent implements OnInit {
     this.error = "";
 
     const dto: PlanifierSessionDto = {
-      coursId: this.form.value.coursId!,
-      coachId: 1, // à remplacer par un vrai coachId si tu ajoutes le select des coachs
-      dateHeure: this.form.value.dateHeure!
+      coursId: Number(this.form.value.coursId),
+      dateHeure: this.form.value.dateHeure!,
+      coachId: Number(this.form.value.coachId)
     };
 
-    this.coursSvc.planifierSession(dto).subscribe({
+    this.svc.planifierSession(dto).subscribe({
       next: () => {
         this.loading = false;
-        this.router.navigate(["/admin/cours", dto.coursId, "sessions"]);
+        this.router.navigate(['/admin/cours']); 
       },
-      error: e => {
+      error: (e) => {
         this.loading = false;
-        this.error = e.error?.message ?? "Erreur";
+        this.error = e.error?.message || "Erreur lors de la planification (Vérifiez la disponibilité du coach).";
       }
     });
   }
-
-  // Validation simple
-  inv(f: string): boolean {
-    const c = this.form.get(f);
-    return !!(c?.invalid && c?.touched);
-  }
-
 }

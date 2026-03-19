@@ -24,6 +24,7 @@ import { CreateCoursComponent } from './admin/create-cours/create-cours.componen
 import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
+import { PlanifierSessionComponent } from './admin/planifier-session/planifier-session.component';
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
@@ -54,7 +55,11 @@ const routes: Routes = [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       { path: 'dashboard',       component: AdminDashboardComponent },
       { path: 'membres',         component: MembresListComponent },
-      { path: 'membres/create',  component: CreateMembreComponent }
+      { path: 'membres/create',  component: CreateMembreComponent },
+      { path: 'cours', component: ListeCoursComponent },
+      // ✅ AJOUTE CETTE LIGNE ICI
+      { path: 'sessions', component: ListeSessionsComponent }, 
+  
     ]
   },
 
@@ -71,11 +76,21 @@ const routes: Routes = [
     ]
   },
   
-  { path: "admin/cours",          component: ListeCoursComponent,    canActivate:[AuthGuard] },
+  // Gestion des cours
+  { path: "admin/cours", component: ListeCoursComponent, canActivate:[AuthGuard] },
+  { path: "admin/cours/create", component: CreateCoursComponent, canActivate:[AuthGuard] },
 
-  { path: "admin/cours/create",   component: CreateCoursComponent,  canActivate:[AuthGuard] },
-
-  { path: "admin/sessions",       component: ListeSessionsComponent, canActivate:[AuthGuard] },
+  // Gestion des sessions (Correction ici)
+  { path: "admin/cours/:coursId/sessions", component: ListeSessionsComponent, canActivate:[AuthGuard] },
+  
+  // Planification
+  { path: 'admin/sessions/planifier', component: PlanifierSessionComponent, canActivate:[AuthGuard] },
+  // Dans votre fichier app-routing.module.ts, ajoutez cette ligne :
+{ 
+  path: "admin/cours/edit/:id", 
+  component: CreateCoursComponent, 
+  canActivate: [AuthGuard] 
+},
 
 
 ];
