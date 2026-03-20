@@ -1,0 +1,82 @@
+<div class="gym-page">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="gym-content">
+    <div class="page-hrow">
+      <h1 class="page-title">{{ nomCours || 'Sessions' }}</h1>
+      <a routerLink="/admin/cours" class="btn-back">RETOUR</a>
+    </div>
+
+    <div class="g-alert alert-ok" *ngIf="toast === 'ok'">Session mise à jour avec succès.</div>
+    <div class="g-alert alert-err" *ngIf="toast === 'err'">Une erreur est survenue.</div>
+
+    <div class="create-grid" *ngIf="!loading">
+      <div class="glass-card">
+        <div class="gc-top-stripe"></div>
+        <div class="gc-inner">
+          <table class="gym-table" *ngIf="sessions.length > 0">
+            <thead>
+              <tr>
+                <th>Date & Heure</th>
+                <th>Coach</th>
+                <th>Statut</th>
+                <th class="txt-right">Gestion</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let s of sessions">
+                <td>
+                  <div style="font-weight: 700;">{{ s.dateHeure | date:'dd/MM/yyyy' }}</div>
+                  <div style="color: #888; font-size: 12px;">{{ s.dateHeure | date:'HH:mm' }}</div>
+                </td>
+                <td>
+                  <div style="font-size: 14px; font-weight: 500;">{{ s.coachNomComplet }}</div>
+                </td>
+                <td>
+                  <span class="badge" [ngClass]="statusClass(s.statut)">{{ s.statut }}</span>
+                </td>
+                <td class="txt-right">
+                  <button *ngIf="s.statut === 'Planifie'" 
+                          (click)="annuler(s.id)" 
+                          class="btn-action-cancel">
+                    ANNULER
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div *ngIf="sessions.length === 0" class="empty-msg">
+            <p>Aucune session planifiée pour ce cours.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="helper-col">
+        <div class="glass-card">
+          <div class="gc-top-stripe"></div>
+          <div class="gc-inner">
+            <div class="stat-item">
+              <span class="stat-label">Total Sessions</span>
+              <span class="stat-value">{{ sessions.length }}</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Actives</span>
+              <span class="stat-value" style="color: #00ff7f;">{{ sessionsActivesCount }}</span>
+            </div>
+            
+            <hr class="stat-divider">
+            
+            <a routerLink="/admin/sessions/planifier" class="btn-main-action">
+               PLANIFIER UNE SESSION
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="loading" class="loader">
+      Chargement...
+    </div>
+  </div>
+</div>

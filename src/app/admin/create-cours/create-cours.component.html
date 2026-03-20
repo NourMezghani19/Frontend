@@ -1,0 +1,74 @@
+<div class="gym-page">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="gym-content">
+    
+    <div class="page-hrow">
+      <h1 class="page-title">{{ isEditMode ? 'Modifier' : 'Nouveau' }} cours</h1>
+      <button class="btn-back" (click)="goBack()">Retour</button>
+    </div>
+
+    <div class="g-alert alert-err" *ngIf="error">{{ error }}</div>
+    <div class="g-alert alert-ok" *ngIf="message">{{ message }}</div>
+
+    <div class="create-grid">
+      <form [formGroup]="form" (ngSubmit)="submit()" class="glass-card">
+        <div class="gc-top-stripe"></div>
+        <div class="gc-inner">
+          
+         
+
+          <div class="f-row">
+            <div class="f-group">
+              <label class="f-label">Nom du cours *</label>
+              <input formControlName="nom" class="f-input" [class.f-input-err]="inv('nom')" placeholder="Ex: Musculation Intense" />
+              <span class="f-error" *ngIf="inv('nom')">Nom requis</span>
+            </div>
+
+            <div class="f-group">
+              <label class="f-label">Capacité max *</label>
+              <input formControlName="capaciteMax" type="number" class="f-input" />
+            </div>
+          </div>
+
+          <div class="gender-container">
+  <label class="f-label">
+    Genre cible <span class="required">*</span>
+  </label>
+
+  <div class="gender-options">
+    <label class="radio-card male">
+      <input type="radio" formControlName="genre" [value]="1">
+      <span class="radio-text">Homme</span>
+    </label>
+
+    <label class="radio-card female">
+      <input type="radio" formControlName="genre" [value]="2">
+      <span class="radio-text">Femme</span>
+    </label>
+    <label class="radio-card female">
+      <input type="radio" formControlName="genre" [value]="0">
+      <span class="radio-text">mixte</span>
+    </label>
+  </div>
+  <span class="gender-error" *ngIf="inv('genre')">Sélectionnez un genre</span>
+</div>
+
+          <div class="f-group">
+            <label class="f-label">Description</label>
+            <textarea formControlName="description" class="f-input" rows="4" placeholder="Décrivez le cours..."></textarea>
+          </div>
+
+          <div class="f-actions">
+            <button type="submit" class="btn-verify" [disabled]="loading || form.invalid">
+              <span *ngIf="loading" class="spinner"></span>
+              {{ loading ? '' : (isEditMode ? 'ENREGISTRER LES MODIFICATIONS' : 'CRÉER LE COURS') }}
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

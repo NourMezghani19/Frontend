@@ -1,0 +1,123 @@
+
+
+  <div class="gym-page">
+  <app-admin-navbar></app-admin-navbar>
+
+  <div class="toast toast-ok" *ngIf="toast === 'ok'">
+    ✅ Cours supprimé
+  </div>
+
+  <div class="toast toast-err" *ngIf="toast === 'err'">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <div class="gym-content">
+    <div class="page-hrow">
+      <h1 class="page-title">Gestion des Cours</h1>
+      <a routerLink="/admin/cours/create" class="btn-red">+ Nouveau cours</a>
+    </div>
+
+    <div class="glass-card search-card">
+      <div class="gc-inner search-inner">
+        <input [(ngModel)]="search" 
+               (keyup.enter)="charger()" 
+               class="search-input" 
+               placeholder="Nom du cours..." />
+
+    <select [(ngModel)]="filtreGenre" 
+        (change)="charger()" 
+        class="genre-select">
+  <option *ngFor="let o of genreOptions" [value]="o.value">
+    {{ o.label }}
+  </option>
+</select>
+
+        <button (click)="charger()" class="btn-red">Rechercher</button>
+      </div>
+    </div>
+
+    <div class="glass-card" *ngIf="!loading">
+      <div class="gc-inner">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Genre</th>
+              <th>Capacité</th>
+              <th>Sessions</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of cours">
+              <td>{{ c.nom }}</td>
+              <td>
+                <span class="genre-badge" [ngClass]="genreBadgeClass(c.genre)">
+                  {{ c.genreLabel }}
+                </span>
+              </td>
+              <td>{{ c.capaciteMax }} places</td>
+              <td>{{ c.nbSessions }}</td>
+              <td>
+                <span [class]="c.actif ? 'badge-green' : 'badge-red'">
+                  {{ c.actif ? "Actif" : "Inactif" }}
+                </span>
+              </td>
+              <td class="td-action">
+                <button class="btn-edit" [routerLink]="['/admin/cours/edit', c.id]" title="Modifier">
+                  ✏️
+                </button>
+                <button class="btn-delete" 
+                        (click)="coursASuppr = c" 
+                        [disabled]="deletingId === c.id" 
+                        title="Supprimer ce cours">
+                  <span *ngIf="deletingId !== c.id">🗑️</span>
+                  <span *ngIf="deletingId === c.id" class="spin">⏳</span>
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="cours.length === 0">
+              <td colspan="6" class="td-empty">Aucun cours trouvé</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="coursASuppr" (click)="annulerSuppression()"></div>
+
+<div class="modal-box" *ngIf="coursASuppr" (click)="$event.stopPropagation()">
+  <div class="modal-body">
+    <div class="modal-icon" [class.icon-err]="toast === 'err'">
+      {{ toast === 'err' ? '🚫' : '⚠️' }}
+    </div>
+    
+    <p class="modal-title">Confirmation</p>
+    <p class="modal-text">
+      Supprimer le cours <strong>{{ coursASuppr.nom }}</strong> ?
+    </p>
+
+    <div class="error-alert-box" *ngIf="toast === 'err'">
+      <p class="error-title">Action Impossible</p>
+      <p class="error-msg">{{ errorMessage }}</p>
+      <p class="error-hint">Veuillez d'abord supprimer les sessions liées à ce cours dans l'emploi du temps.</p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="annulerSuppression()" [disabled]="deletingId">
+        {{ toast === 'err' ? 'Fermer' : 'Annuler' }}
+      </button>
+      
+      <button class="btn-confirm-delete" 
+              *ngIf="toast !== 'err'"
+              (click)="supprimerCours()" 
+              [disabled]="deletingId">
+        <span *ngIf="!deletingId">🗑️ Confirmer la suppression</span>
+        <span *ngIf="deletingId" class="spin">⏳</span>
+      </button>
+    </div>
+  </div>
+</div>

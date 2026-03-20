@@ -59,55 +59,50 @@ export class CreateMembreComponent {
   }
 
   submit(): void {
-  if (!this.idValid)     { this.error = "Vérifiez d'abord l'ID salle"; return; }
-  if (this.form.invalid) { this.form.markAllAsTouched(); return; }
+  if (!this.idValid) { 
+    this.error = "Vérifiez d'abord l'ID salle"; 
+    return; 
+  }
+  if (this.form.invalid) { 
+    this.form.markAllAsTouched(); 
+    return; 
+  }
 
-  this.loading = true;
-  this.error   = '';
+  this.loading = true; // Utilisez bien loading ici
+  this.error = '';
   this.message = '';
 
-  const taille = +this.form.get('taille')!.value;
-  const poids  = +this.form.get('poids')!.value;
-
-  if (!taille || taille < 50 || taille > 250) {
-    this.error   = 'Taille invalide (entre 50 et 250 cm)';
-    this.loading = false;
-    return;
-  }
-  if (!poids || poids < 20 || poids > 300) {
-    this.error   = 'Poids invalide (entre 20 et 300 kg)';
-    this.loading = false;
-    return;
-  }
+  const formValues = this.form.value;
 
   const dto: CreateMembreDto = {
     idSalleSport: this.idForm.get('idSalleSport')!.value,
-    nom:          this.form.get('nom')!.value,
-    prenom:       this.form.get('prenom')!.value,
-    genre:        this.form.get('genre')!.value,
-    email:        this.form.get('email')!.value,
-    telephone:    this.form.get('telephone')!.value || '',
-    taille,  
-    poids
+    nom: formValues.nom!,
+    prenom: formValues.prenom!,
+    genre: formValues.genre!,
+    email: formValues.email!,
+    telephone: formValues.telephone || '',
+    taille: +formValues.taille!,
+    poids: +formValues.poids!
   };
 
   this.svc.creerMembre(dto).subscribe({
-    next: r => {
-      this.loading    = false;
-      this.message    = r.message ?? 'Membre créé avec succès !';
+    next: (r) => {
+      this.loading = false;
+      this.message = r.message ?? 'Membre créé avec succès !';
+      // Reset complet
       this.form.reset();
       this.idForm.reset();
-      this.idValid    = false;
+      this.idValid = false;
       this.idVerified = false;
-      this.idMsg      = '';
     },
-    error: e => {
+    error: (e) => {
       this.loading = false;
-      this.error   = e.error?.message ?? 'Erreur lors de la création';
+      // L'erreur 403 ne renvoie souvent pas de message JSON, d'où le fallback
+      this.error = e.error?.message || e.statusText || "Accès refusé (403)";
+      console.error("Détails de l'erreur:", e);
     }
   });
 }
-
 
   inv(f: string, g: FormGroup = this.form): boolean {
     const c = g.get(f);
