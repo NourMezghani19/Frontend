@@ -25,6 +25,8 @@ import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coa
 import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
 import { PlanifierSessionComponent } from './admin/planifier-session/planifier-session.component';
+import { CoursMembreComponent } from './membre/cours-membre/cours-membre.component';
+import { CoursDetailsComponent } from './membre/cours-details/cours-details.component';
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
@@ -42,7 +44,7 @@ const routes: Routes = [
       { path: 'admins/create', component: CreateAdminComponent },
       {path: 'coachs', component: ListeCoachsComponent},
       {path: 'coachs/create', component: CreateCoachComponent},
-      {path: 'coachs/update/:id', component: UpdateCoachComponent}
+      {path: 'coachs/update/:id', component: UpdateCoachComponent},
 
     ]
   },
@@ -71,7 +73,9 @@ const routes: Routes = [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
       { path: 'profil',         component: ProfilComponent },
       { path: 'edit',           component: EditProfilComponent },
-      { path: 'change-password', component: ChangePasswordComponent }
+      { path: 'change-password', component: ChangePasswordComponent },
+      { path: 'cours',    component: CoursMembreComponent },
+      { path: 'cours/:id', component: CoursDetailsComponent },
 
     ]
   },

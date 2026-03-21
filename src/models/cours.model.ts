@@ -57,3 +57,15 @@ export interface PlanifierSessionDto {
 export interface ModifierHoraireDto {
     nouvelleDate: string;
 }
+
+
+// Réponse après réservation
+export interface ReservationResponseDto {
+  id:              number;
+  membreId:        number;
+  sessionId:       number;
+  nomCours:        string;
+  dateReservation: string;
+  statut:          string;
+  placesRestantes: number;
+}

@@ -1,0 +1,88 @@
+<div class="cm-page">
+  <app-navbar></app-navbar>
+
+  <div class="cm-content">
+
+    <!-- HEADER -->
+    <div class="cm-header">
+      <h1 class="cm-title">Sessions disponibles</h1>
+      <p class="cm-sub">Réservez votre prochaine session</p>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="cm-search-bar">
+      <input
+        [(ngModel)]="search"
+        (input)="appliquerFiltre()"
+        class="cm-input"
+        placeholder="🔍  Rechercher un cours..." />
+      <button (click)="reset()" class="cm-btn-ghost">Réinitialiser</button>
+    </div>
+
+    <!-- LOADER -->
+    <div *ngIf="loading" class="cm-loader">
+      <div class="cm-spinner"></div>
+      <p>Chargement des sessions...</p>
+    </div>
+
+    <!-- GRILLE -->
+    <div *ngIf="!loading" class="cm-grid">
+
+      <div *ngFor="let s of filtered" class="cm-card">
+        <div class="cm-card-stripe"></div>
+
+        <div class="cm-card-body">
+
+          <!-- Titre cours -->
+          <div class="cm-card-top">
+            <h2 class="cm-card-title">{{ s.coursNom }}</h2>
+            <span class="cm-badge-genre">
+              {{ s.coursGenreLabel }}
+            </span>
+          </div>
+
+          <!-- Infos -->
+          <div class="cm-card-infos">
+            <div class="cm-info-item">
+              <span class="cm-info-icon">📅</span>
+              <span>{{ s.dateHeure | date:'dd/MM/yyyy à HH:mm' }}</span>
+            </div>
+            <div class="cm-info-item">
+              <span class="cm-info-icon">🏋️</span>
+              <span>{{ s.coachNomComplet }}</span>
+            </div>
+            <div class="cm-info-item">
+              <span class="cm-info-icon">⭐</span>
+              <span>{{ s.coachSpecialite }}</span>
+            </div>
+          </div>
+
+          <!-- Places -->
+          <div class="cm-places">
+            <span [class]="'cm-badge ' + placesClass(s.placesDisponibles)">
+              {{ placesLabel(s.placesDisponibles) }}
+            </span>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="cm-card-footer">
+          <button
+            class="cm-btn-detail"
+            [disabled]="s.placesDisponibles === 0"
+            (click)="voirDetail(s.id)">
+            {{ s.placesDisponibles === 0 ? 'Session complète' : 'Réserver →' }}
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Vide -->
+      <div *ngIf="filtered.length === 0" class="cm-empty">
+        😕 Aucune session disponible pour le moment.
+      </div>
+
+    </div>
+  </div>
+</div>

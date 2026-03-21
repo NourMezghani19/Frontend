@@ -41,7 +41,9 @@ import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
 import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
-
+import { CoursMembreComponent } from './membre/cours-membre/cours-membre.component';
+import { CoursDetailsComponent } from './membre/cours-details/cours-details.component';
+import { ClickOutsideDirective } from './directives/click-outside.directive';
 
 @NgModule({
   declarations: [
@@ -51,7 +53,7 @@ import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coa
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
     ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, PlanifierSessionComponent, ListeCoursComponent,
-    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent
+    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, CoursMembreComponent, CoursDetailsComponent,ClickOutsideDirective
   ],
   imports: [
     BrowserModule,
