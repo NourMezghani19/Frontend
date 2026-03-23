@@ -28,17 +28,11 @@ export class AdminNavbarComponent implements OnInit {
     }
   }
 
-  // ── AJOUTER CES 2 GETTERS ─────────────────────────────
-  get isCoachsActive(): boolean {
-    return this.router.url.startsWith('/admin/coachs');
-  }
-
+   // Actif quand on est sur /admin/cours/** ou /admin/sessions/**
   get isCoursActive(): boolean {
     return this.router.url.startsWith('/admin/cours')
         || this.router.url.startsWith('/admin/sessions');
   }
-  // ──────────────────────────────────────────────────────
-
   logout(): void {
     this.auth.logout();
   }

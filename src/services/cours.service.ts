@@ -1,67 +1,68 @@
-import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import { Observable } from "rxjs";
-import { environment } from "src/environments/environment";
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
 import { 
   Cours, 
   SessionCours, 
-  PlanifierSessionDto, 
-  ModifierHoraireDto, 
-  GenreCours 
-} from "@models/cours.model";
+  CreateCoursDto,
+  UpdateCoursDto, 
+  PlanifierSessionDto,
+  ModifierHoraireDto 
+} from '../models/cours.model'; // Ajuste le chemin si nécessaire
 
-@Injectable({ providedIn: "root" })
+@Injectable({ providedIn: 'root' })
 export class CoursService {
-    private readonly api = `${environment.apiUrl}/Cours`;
 
-    constructor(private http: HttpClient) {}
+  private readonly api = `${environment.apiUrl}/Cours`;
 
-    // --- PARTIE COURS ---
+  constructor(private http: HttpClient) {}
 
-    getCours(search?: string, genre?: GenreCours): Observable<Cours[]> {
-        const params: any = {};
-        if (search) params["search"] = search;
-        if (genre)  params["genre"]  = genre;
-        return this.http.get<Cours[]>(this.api, { params });
-    }
+  // ── Super Admin + Admin ───────────────────────────
+  getCours(search?: string, genre?: number): Observable<Cours[]> {
+    let params = new HttpParams();
+    if (search) params = params.set('search', search);
+    if (genre !== undefined && genre !== null) params = params.set('genre', genre.toString());
+    
+    return this.http.get<Cours[]>(this.api, { params });
+  }
 
-    getCoursById(id: number): Observable<Cours> {
-        return this.http.get<Cours>(`${this.api}/${id}`);
-    }
+  getCoursById(id: number): Observable<Cours> {
+    return this.http.get<Cours>(`${this.api}/${id}`);
+  }
 
-    createCours(dto: any): Observable<Cours> {
-        return this.http.post<Cours>(this.api, dto);
-    }
+  getSessionsByCours(coursId: number): Observable<SessionCours[]> {
+    return this.http.get<SessionCours[]>(`${this.api}/${coursId}/sessions`);
+  }
 
-    updateCours(id: number, dto: any): Observable<any> {
-        return this.http.put(`${this.api}/${id}`, dto);
-    }
+  // ── Super Admin ───────────────────────────────────
+  createCours(dto: CreateCoursDto): Observable<Cours> {
+    return this.http.post<Cours>(this.api, dto);
+  }
 
-    deleteCours(id: number): Observable<void> {
-        return this.http.delete<void>(`${this.api}/${id}`);
-    }
+  updateCours(id: number, dto: UpdateCoursDto): Observable<void> {
+    return this.http.put<void>(`${this.api}/${id}`, dto);
+  }
 
-    // --- PARTIE SESSIONS ---
+  deleteCours(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.api}/${id}`);
+  }
 
-    // Récupérer les sessions d'un cours spécifique
-    getSessionsByCours(coursId: number): Observable<SessionCours[]> {
-        return this.http.get<SessionCours[]>(`${this.api}/${coursId}/sessions`);
-    }
+  planifierSession(dto: PlanifierSessionDto): Observable<SessionCours> {
+    return this.http.post<SessionCours>(`${this.api}/sessions`, dto);
+  }
 
-    planifierSession(dto: PlanifierSessionDto): Observable<SessionCours> {
-        return this.http.post<SessionCours>(`${this.api}/sessions`, dto);
-    }
+  // ── Admin ─────────────────────────────────────────
+  annulerSession(id: number): Observable<void> {
+    return this.http.put<void>(`${this.api}/sessions/${id}/annuler`, {});
+  }
 
-    annulerSession(id: number): Observable<any> {
-        return this.http.put(`${this.api}/sessions/${id}/annuler`, {});
-    }
+  modifierHoraire(id: number, dto: ModifierHoraireDto): Observable<void> {
+    return this.http.put<void>(`${this.api}/sessions/${id}/horaire`, dto);
+  }
 
-    modifierHoraire(id: number, dto: ModifierHoraireDto): Observable<SessionCours> {
-        return this.http.put<SessionCours>(`${this.api}/sessions/${id}/horaire`, dto);
-    }
-
-    // Pour les membres
-    getDisponibles(): Observable<SessionCours[]> {
-        return this.http.get<SessionCours[]>(`${this.api}/disponibles`);
-    }
+  // ── Membre — filtre genre via JWT auto ────────────
+  getSessionsDisponibles(): Observable<SessionCours[]> {
+    return this.http.get<SessionCours[]>(`${this.api}/disponibles`);
+  }
 }

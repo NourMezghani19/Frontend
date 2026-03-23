@@ -1,51 +1,49 @@
-// liste-cours.component.ts
-
-import { Component, OnInit } from "@angular/core";
-import { CoursService } from "@services/cours.service";
-import { Cours, GenreCours } from "@models/cours.model";
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
+import { CoursService } from '../../../services/cours.service';
+import { Cours } from '../../../models/cours.model';
 
 @Component({
-  selector: "app-liste-cours",
-  templateUrl: "./liste-cours.component.html",
-  styleUrls: ["./liste-cours.component.css"]
+  selector:    'app-liste-cours',
+  templateUrl: './liste-cours.component.html',
+  styleUrls:   ['./liste-cours.component.css']
 })
 export class ListeCoursComponent implements OnInit {
 
-  cours: Cours[] = [];
-  loading = true;
-  search = "";
-  filtreGenre: GenreCours | "" = "";
-  toast: "ok" | "err" | null = null;
+  cours:       Cours[] = [];
+  loading      = true;
+  search       = '';
+  filtreGenre: string = ''; // Utilise string pour le binding du <select>
+  toast:       'ok' | 'err' | null = null;
+  toastMsg     = '';
   coursASuppr: Cours | null = null;
-  errorMessage: string = "";  
-  // ✅ Ajout de la variable pour traquer quel cours est en train d'être supprimé
-  deletingId: number | null = null; 
 
-  genreOptions = [
-    { value: "",      label: "Tous les genres" },
-    { value: "Mixte", label: "🟢 Mixte" },
-    { value: "Homme", label: "🔵 Hommes" },
-    { value: "Femme", label: "🔴 Femmes" }
-  ];
+  constructor(
+    private svc:    CoursService,
+    private router: Router
+  ) {}
 
-  constructor(private svc: CoursService) {}
-
-  ngOnInit(): void {
-    this.charger();
+  ngOnInit(): void { 
+    this.charger(); 
   }
 
   charger(): void {
     this.loading = true;
-    const genre = this.filtreGenre ? this.filtreGenre as GenreCours : undefined;
+    
+    // Conversion sécurisée du genre pour l'API
+    const genreParam = this.filtreGenre !== '' ? Number(this.filtreGenre) : undefined;
 
-    this.svc.getCours(this.search || undefined, genre)
-      .subscribe({
-        next: r => {
-          this.cours = r;
-          this.loading = false;
-        },
-        error: () => { this.loading = false; }
-      });
+    this.svc.getCours(this.search || undefined, genreParam).subscribe({
+      next:  (r: Cours[]) => { 
+        this.cours = r; 
+        this.loading = false; 
+      },
+      error: () => { 
+        this.loading = false;
+        this.showToast('err', 'Impossible de charger les cours');
+      }
+    });
   }
 
   genreBadgeClass(g: any): string {
@@ -54,32 +52,20 @@ export class ListeCoursComponent implements OnInit {
     return 'genre-m';
   }
 
- annulerSuppression(): void {
-  this.coursASuppr = null;
-  this.deletingId = null;
-  this.toast = null; // On reset le toast pour que la prochaine ouverture soit propre
-  this.errorMessage = "";
-}
+  genreText(g: any): string {
+    if (g === 1 || g === 'Homme') return 'Hommes';
+    if (g === 2 || g === 'Femme') return 'Femmes';
+    return 'Mixte';
+  }
 
-supprimerCours(): void {
-  if (!this.coursASuppr) return;
-  const idASupprimer = this.coursASuppr.id;
-  this.deletingId = idASupprimer;
+  voirSessions(c: Cours): void {
+    this.router.navigate(['/admin/cours', c.id, 'sessions']);
+  }
 
-  this.svc.deleteCours(idASupprimer).subscribe({
-    next: () => {
-      this.cours = this.cours.filter(c => c.id !== idASupprimer);
-      this.toast = "ok";
-      this.annulerSuppression();
-      setTimeout(() => this.toast = null, 3000);
-    },
-    error: (err) => {
-      // ✅ On met le message en valeur
-      this.errorMessage = err.error?.message || "Impossible de supprimer ce cours.";
-      this.toast = "err";
-      this.deletingId = null; 
-      // Note : On ne ferme pas la modal ici pour laisser l'utilisateur lire l'erreur
-    }
-  });
-}
+  
+  private showToast(t: 'ok'|'err', msg: string): void {
+    this.toast    = t;
+    this.toastMsg = msg;
+    setTimeout(() => this.toast = null, 3500);
+  }
 }

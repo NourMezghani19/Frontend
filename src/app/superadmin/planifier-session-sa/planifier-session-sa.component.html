@@ -1,0 +1,168 @@
+<!-- planifier-session.component.html (SuperAdmin) -->
+<div class="gym-page">
+
+  <div class="gym-content">
+
+    <!-- HEADER -->
+    <div class="page-hrow">
+      <div class="page-hrow-left">
+        <a routerLink="/superadmin/cours" class="btn-back">
+          ← Cours
+        </a>
+        <div>
+          <h1 class="page-title">Planifier une session</h1>
+         
+        </div>
+      </div>
+    </div>
+
+    <!-- SUCCÈS -->
+    <div class="g-alert alert-ok" *ngIf="success">
+      ✅ Session planifiée avec succès ! Redirection...
+    </div>
+
+    <!-- ERREUR -->
+    <div class="g-alert alert-err" *ngIf="error">
+      <span class="alert-dot"></span> {{ error }}
+    </div>
+
+    <div class="form-grid">
+
+      <!-- ── FORMULAIRE ──────────────────────────── -->
+      <div class="glass-card">
+        <div class="gc-stripe"></div>
+        <div class="gc-inner">
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
+
+            <!-- COURS -->
+            <div class="form-group">
+              <label class="form-label">
+                Cours <span class="req">*</span>
+              </label>
+              <select formControlName="coursId"
+                      class="form-input"
+                      [class.input-err]="inv('coursId')">
+                <option value="" disabled selected>
+                  -- Sélectionnez un cours --
+                </option>
+                <option *ngFor="let c of coursList"
+                        [value]="c.id">
+                  {{ c.nom }}
+                  — {{ genreLabel(c.genre) }}
+                  ({{ c.capaciteMax }} places)
+                </option>
+              </select>
+              <span class="field-err" *ngIf="inv('coursId')">
+                Sélectionnez un cours
+              </span>
+
+              <!-- Aperçu cours sélectionné -->
+              <div class="preview-box" *ngIf="coursSelectionne">
+                <span class="preview-item">
+                  📋 {{ coursSelectionne.nom }}
+                </span>
+                <span class="preview-item">
+                  👥 Max {{ coursSelectionne.capaciteMax }} membres
+                </span>
+                <span class="preview-item">
+                  {{ genreLabel(coursSelectionne.genre) }}
+                </span>
+              </div>
+            </div>
+
+            <!-- COACH -->
+            <div class="form-group">
+              <label class="form-label">
+                Coach <span class="req">*</span>
+              </label>
+              <select formControlName="coachId"
+                      class="form-input"
+                      [class.input-err]="inv('coachId')">
+                <option value="" disabled selected>
+                  -- Sélectionnez un coach --
+                </option>
+                <option *ngFor="let c of coachList"
+                        [value]="c.id">
+                  {{ c.prenom }} {{ c.nom }}
+                  — {{ c.specialite }}
+                </option>
+              </select>
+              <span class="field-err" *ngIf="inv('coachId')">
+                Sélectionnez un coach
+              </span>
+
+              <!-- Aperçu coach sélectionné -->
+              <div class="preview-box" *ngIf="coachSelectionne">
+                <span class="preview-item">
+                  👤 {{ coachSelectionne.prenom }} {{ coachSelectionne.nom }}
+                </span>
+                <span class="preview-item">
+                  🏋️ {{ coachSelectionne.specialite }}
+                </span>
+                <span class="preview-item preview-ok">
+                  ✅ Disponible
+                </span>
+              </div>
+            </div>
+
+            <!-- DATE & HEURE -->
+            <div class="form-group">
+              <label class="form-label">
+                Date & Heure <span class="req">*</span>
+              </label>
+              <input type="datetime-local"
+                     formControlName="dateHeure"
+                     class="form-input"
+                     [class.input-err]="inv('dateHeure')" />
+              <span class="field-err" *ngIf="inv('dateHeure')">
+                Date et heure requises
+              </span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="form-actions">
+              <button type="submit"
+                      class="btn-red"
+                      [disabled]="loading || form.invalid || success">
+                <span class="spinner" *ngIf="loading"></span>
+                <span>
+                  {{ loading ? 'Planification...' : 'Confirmer la planification' }}
+                </span>
+              </button>
+              <a routerLink="/superadmin/cours"
+                 class="btn-ghost">
+                Annuler
+              </a>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ── PANNEAU AIDE ─────────────────────────── -->
+      <div class="helper-col">
+
+        
+
+        <!-- Stats rapides -->
+        <div class="glass-card">
+          <div class="gc-stripe"></div>
+          <div class="gc-inner">
+            <div class="stat-row">
+              <span class="stat-lbl">COURS ACTIFS</span>
+              <span class="stat-val">{{ coursList.length }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-lbl">COACHS DISPO.</span>
+              <span class="stat-val stat-green">
+                {{ coachList.length }}
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
