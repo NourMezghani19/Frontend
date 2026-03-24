@@ -20,3 +20,18 @@ export interface CreateCoachDto {
     photoUrl?:  string | null;  // ← base64 ou null
 }
 export type UpdateCoachDto = Partial<CreateCoachDto> ;
+export interface CoachDisponible {
+  coachId:   number;
+  prenom:    string;
+  nom:       string;
+  photo?:    string | null;
+  specialite?: string;
+  creneaux:  PlageHoraire[];
+  estEnSession?: boolean;
+}
+ 
+export interface PlageHoraire {
+  heureDebut: string;   // "HH:mm"
+  heureFin:   string;
+  note?:      string;
+}

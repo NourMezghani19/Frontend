@@ -1,0 +1,121 @@
+<app-navbar></app-navbar>
+
+    <!-- PAGE COACHS – VUE MEMBRE -->
+    <div class="gym-page dark-gym">
+    <div class="gym-content">
+
+        <!-- HEADER -->
+    <div class="page-hrow">
+
+    <!-- LEFT -->
+    <div class="header-left">
+        <h1 class="page-title">Nos Coachs</h1>
+        <div class="time-box">
+        <span class="day">{{ jourActuel }}</span>
+        <span class="dot">•</span>
+        <span class="time">{{ heureActuelle }}</span>
+        </div>   
+    </div>
+
+    <!-- RIGHT -->
+    <div class="header-right">
+
+        <!-- FILTRES -->
+        <div class="filter-toggle">
+        <button 
+            class="filter-btn"
+            [class.active]="filtreActif === 'tous'"
+            (click)="setFiltre('tous')">
+            Tous
+        </button>
+
+        <button 
+            class="filter-btn"
+            [class.active]="filtreActif === 'dispo'"
+            (click)="setFiltre('dispo')">
+            En séance
+        </button>
+        </div>
+
+        <!-- SESSION INFO -->
+        <div class="session-pill" *ngIf="nbEnSession > 0">
+        <span class="pulse-dot"></span>
+        {{ nbEnSession }} coach{{ nbEnSession > 1 ? 's' : '' }}
+        </div>
+
+    </div>
+    </div>
+
+    <!-- ERREUR -->
+    <div class="g-alert alert-err" *ngIf="error">
+      {{ error }}
+    </div>
+
+    
+      
+      
+    <!-- LOADING -->
+    <div class="loading-wrap" *ngIf="loading">
+      <div class="spinner"></div>
+      <span>Chargement des coachs...</span>
+    </div>
+
+    <!-- GRILLE DES COACHS -->
+    <div class="coaches-grid" *ngIf="!loading && coachsFiltres.length > 0">
+
+      <div class="coach-card glass-card"
+           *ngFor="let c of coachsFiltres; trackBy: trackById"
+           [class.dispo]="estEnSession(c.id)">
+
+        <div class="card-top-stripe" [class.red-stripe]="estEnSession(c.id)"></div>
+
+        <div class="card-inner">
+          <!-- Avatar -->
+          <div class="avatar-wrap" [class.dispo-avatar]="estEnSession(c.id)">
+            <img *ngIf="photoUrl(c.photoUrl)"
+                 [src]="photoUrl(c.photoUrl)!"
+                 [alt]="c.prenom + ' ' + c.nom"
+                 (error)="onImgError($event)">
+            <span class="avatar-initials" *ngIf="!photoUrl(c.photoUrl)">
+              {{ initiales(c.prenom, c.nom) }}
+            </span>
+            <span class="online-dot" *ngIf="estEnSession(c.id)"></span>
+          </div>
+
+          <!-- Infos -->
+          <div class="card-info">
+            <div class="coach-name">{{ c.prenom }} {{ c.nom }}</div>
+            <div class="coach-spec">{{ c.specialite }}</div>
+            <span class="status-badge" 
+                  [class.badge-dispo]="estEnSession(c.id)" 
+                  [class.badge-absent]="!estEnSession(c.id)">
+              {{ estEnSession(c.id) ? 'En séance maintenant' : 'Planifié' }}
+            </span>
+          </div>
+
+          <!-- Créneaux -->
+          <div class="creneaux-list" *ngIf="creneauxDuJour(c.id).length > 0">
+            <div class="creneaux-title">Créneaux aujourd'hui</div>
+            <div class="creneau-row" 
+                 *ngFor="let cr of creneauxDuJour(c.id)"
+                 [class.active-creneau]="estEnSession(c.id)">
+              <span class="cr-time">{{ cr.heureDebut }} – {{ cr.heureFin }}</span>
+              <span class="cr-note" *ngIf="cr.note">{{ cr.note }}</span>
+            </div>
+          </div>
+
+          <div class="no-creneau" *ngIf="creneauxDuJour(c.id).length === 0">
+            Pas de créneau aujourd'hui
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Message si aucun coach -->
+    <div class="empty-state" *ngIf="!loading && coachsFiltres.length === 0">
+      <div class="empty-icon">🔍</div>
+      <p>Aucun coach trouvé</p>
+    </div>
+
+  </div>
+</div>

@@ -37,6 +37,8 @@ import { NavbarComponent } from './membre/navbar/navbar.component';
 import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
+import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
+import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 
 
 @NgModule({
@@ -46,7 +48,7 @@ import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coa
     UnauthorizedComponent,
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, EmploiDuTempsComponent, ListCoachComponent
   ],
   imports: [
     BrowserModule,

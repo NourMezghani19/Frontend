@@ -1,0 +1,269 @@
+<!-- emploi-du-temps.component.html -->
+<div class="page" (click)="modeEdition ? onDocClick() : null">
+
+  <!-- ── Header ─────────────────────────────────────────── -->
+  <div class="page-header">
+    <div>
+      <h2>Emploi du <span class="highlight">Temps</span></h2>
+      <p class="subtitle">Planning hebdomadaire des coachs</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="ouvrirGraphe($event)">
+        <mat-icon>bar_chart</mat-icon> Répartition
+      </button>
+      <button class="btn-primary" *ngIf="modeEdition" (click)="confirmerEmploi($event)">
+        <mat-icon>check_circle</mat-icon> Confirmer
+      </button>
+      <button class="btn-edit" *ngIf="!modeEdition" (click)="passerEnEdition($event)">
+        <mat-icon>edit</mat-icon> Modifier
+      </button>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <!-- ── Toast ──────────────────────────────────────────── -->
+  <div *ngIf="toast === 'ok'" class="alert alert-success">
+    <mat-icon>check_circle</mat-icon> {{ toastMsg }}
+  </div>
+  <div *ngIf="toast === 'err'" class="alert alert-error">
+    <mat-icon>error</mat-icon> {{ toastMsg }}
+  </div>
+
+  <!-- ══ MODAL GRAPHE ══════════════════════════════════════ -->
+  <div *ngIf="showGraphe" class="modal-overlay" (click)="showGraphe = false">
+    <div class="modal-graphe" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3>Répartition des heures par coach</h3>
+        <button class="panel-close" (click)="showGraphe = false">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="graphe-wrapper">
+        <div class="bar-row" *ngFor="let s of statsGraphe; let i = index">
+          <div class="bar-label">
+            <div class="bar-av" [style.background]="coachColor(i)">
+              {{ initiales(s.coachNom) }}
+            </div>
+            <span>{{ s.coachNom }}</span>
+          </div>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              [style.width.%]="pctHeures(s.heuresParSemaine)"
+              [style.background]="coachColor(i)">
+            </div>
+          </div>
+          <div class="bar-val">{{ s.heuresParSemaine }}h</div>
+        </div>
+
+        <div *ngIf="statsGraphe.length === 0" class="graphe-empty">
+          <mat-icon>bar_chart</mat-icon>
+          <p>Aucun créneau planifié</p>
+        </div>
+      </div>
+
+     
+
+    </div>
+  </div>
+
+  <!-- ── Loading ────────────────────────────────────────── -->
+  <div *ngIf="loading" class="loading">
+    <mat-icon class="spin">autorenew</mat-icon> Chargement…
+  </div>
+
+  <!-- ══ CALENDRIER ════════════════════════════════════════ -->
+  <div *ngIf="!loading" class="cal-wrapper">
+    <table class="cal-table">
+
+      <!-- En-tête heures -->
+      <thead>
+        <tr>
+          <th class="cal-head-jour"></th>
+          <th class="cal-head-heure" *ngFor="let h of HEURES">
+            {{ h === 24 ? '00' : (h < 10 ? '0'+h : h) }}h
+          </th>
+        </tr>
+      </thead>
+
+      <!-- Lignes jours -->
+      <tbody>
+        <tr *ngFor="let j of JOURS">
+          <td class="cal-jour-label">{{ j }}</td>
+
+          <td
+            class="cal-slot"
+            *ngFor="let h of HEURES"
+            (click)="modeEdition && ouvrirSlot(j, h, $event)"
+            [class.slot-actif]="slotActif?.jour === j && slotActif?.heure === h"
+            [class.slot-lock]="!modeEdition">
+
+            <!-- ── Chips créneaux existants (empilés) ─────── -->
+            <div class="chips-stack">
+              <ng-container *ngFor="let ev of eventsDebutSlot(j, h); let ci = index">
+                <div
+                  class="chip"
+                  [style.background]="ev.color"
+                  [style.width.px]="largeurChip(ev)"
+                  [style.top.px]="ci * 28">
+                  <span class="chip-name">{{ ev.title }}</span>
+                  <button class="chip-btn chip-add"
+                    *ngIf="modeEdition"
+                    (click)="ouvrirSlotDepuisChip(ev, $event)"
+                    title="Ajouter un coach">
+                    <mat-icon>add</mat-icon>
+                  </button>
+                  <button class="chip-btn chip-edit"
+                    *ngIf="modeEdition"
+                    (click)="ouvrirEdition(ev, $event)"
+                    title="Modifier">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  <button class="chip-btn chip-del"
+                    *ngIf="modeEdition"
+                    [disabled]="deletingId === ev.edtId"
+                    (click)="demanderSuppression(ev, $event)"
+                    title="Supprimer">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </ng-container>
+            </div>
+
+            <!-- ══ POPUP SLOT (cellule vide cliquée) ══════ -->
+            <div
+              class="popup"
+              *ngIf="slotActif?.jour === j && slotActif?.heure === h && !popupEdition"
+              (click)="$event.stopPropagation()">
+
+              <!-- Chaque ligne = un coach à ajouter -->
+              <div class="pop-ligne" *ngFor="let ligne of slotActif!.lignes">
+
+                <!-- Autocomplete -->
+                <div class="pop-ac">
+                  <input
+                    class="pop-input"
+                    type="text"
+                    placeholder="Nom du coach…"
+                    [(ngModel)]="ligne.inputVal"
+                    (input)="onInput(ligne)"
+                    (blur)="fermerAc(ligne)"
+                    autocomplete="off" />
+                  <div class="ac-list" *ngIf="ligne.showAc">
+                    <div
+                      class="ac-item"
+                      *ngFor="let c of ligne.suggestions; let ci = index"
+                      (mousedown)="choisirCoach(ligne, c)">
+                      <div class="ac-av" [style.background]="coachColor(ci)">
+                        <img *ngIf="c.photoUrl" [src]="c.photoUrl" alt="">
+                        <span *ngIf="!c.photoUrl">{{ initiales(c.nomComplet) }}</span>
+                      </div>
+                      <div>
+                        <div class="ac-nom">{{ c.nomComplet }}</div>
+                        <div class="ac-spec">{{ c.specialite }}</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Heures -->
+                <input class="pop-time" type="time" [(ngModel)]="ligne.heureDebut" />
+                <span class="pop-sep">→</span>
+                <input class="pop-time" type="time" [(ngModel)]="ligne.heureFin" />
+
+                <!-- Supprimer ligne (si > 1) -->
+                <button class="pop-del-ligne"
+                  *ngIf="slotActif!.lignes.length > 1"
+                  (click)="supprimerLigne(ligne.id)"
+                  title="Retirer">
+                  <mat-icon>remove</mat-icon>
+                </button>
+
+                <!-- Erreur -->
+                <div class="pop-err" *ngIf="ligne.erreur">{{ ligne.erreur }}</div>
+              </div>
+
+              <!-- Confirmer / Annuler -->
+              <div class="pop-actions">
+                <button class="btn-secondary btn-sm"
+                  (click)="slotActif = null; $event.stopPropagation()">
+                  <mat-icon>close</mat-icon> Annuler
+                </button>
+                <button class="btn-primary btn-sm"
+                  (click)="confirmerSlot(); $event.stopPropagation()"
+                  [disabled]="isSaving">
+                  <mat-icon>check</mat-icon> {{ isSaving ? '…' : 'Confirmer' }}
+                </button>
+              </div>
+
+            </div><!-- /popup slot -->
+
+            <!-- ══ POPUP ÉDITION (chip cliqué) ════════════ -->
+            <div
+              class="popup popup-edit"
+              *ngIf="popupEdition?.jour === j && popupEdition?.heure === h"
+              (click)="$event.stopPropagation()">
+
+              <!-- Nom coach (lecture seule) -->
+              <div class="edit-coach-nom">
+                <div class="edit-av" [style.background]="popupEdition!.color">
+                  {{ initiales(popupEdition!.title) }}
+                </div>
+                <span>{{ popupEdition!.title }}</span>
+              </div>
+
+              <!-- Modifier heures -->
+              <div class="edit-heures">
+                <input class="pop-time" type="time" [(ngModel)]="editDebut" />
+                <span class="pop-sep">→</span>
+                <input class="pop-time" type="time" [(ngModel)]="editFin" />
+              </div>
+
+              <div class="pop-err" *ngIf="editErreur">{{ editErreur }}</div>
+
+              <!-- Actions édition -->
+              <div class="pop-actions">
+                <button class="btn-danger btn-sm"
+                  (click)="demanderSuppression(popupEdition!, $event)">
+                  <mat-icon>delete</mat-icon> Supprimer
+                </button>
+                <button class="btn-secondary btn-sm"
+                  (click)="popupEdition = null; $event.stopPropagation()">
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+
+            </div><!-- /popup edition -->
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ MODAL SUPPRESSION ════════════════════════════════ -->
+  <div *ngIf="confirmSuppr" class="modal-overlay" (click)="confirmSuppr = null">
+    <div class="modal-suppr" (click)="$event.stopPropagation()">
+      <div class="suppr-icon">
+        <mat-icon>delete_forever</mat-icon>
+      </div>
+      <h3>Supprimer ce créneau ?</h3>
+      <p>
+        <strong>{{ confirmSuppr.title }}</strong><br>
+        {{ confirmSuppr.jour }} · {{ confirmSuppr.heureDebut }} – {{ confirmSuppr.heureFin }}
+      </p>
+      <div class="suppr-actions">
+        <button class="btn-secondary" (click)="confirmSuppr = null">
+          <mat-icon>close</mat-icon> Annuler
+        </button>
+        <button class="btn-danger" (click)="executerSuppression()" [disabled]="deletingId !== null">
+          <mat-icon>delete</mat-icon>
+          {{ deletingId !== null ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
