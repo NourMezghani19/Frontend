@@ -1,168 +1,128 @@
-<!-- planifier-session.component.html (SuperAdmin) -->
-<div class="gym-page">
-
-  <div class="gym-content">
-
-    <!-- HEADER -->
-    <div class="page-hrow">
-      <div class="page-hrow-left">
-        <a routerLink="/superadmin/cours" class="btn-back">
-          ← Cours
-        </a>
-        <div>
-          <h1 class="page-title">Planifier une session</h1>
-         
-        </div>
+<div class="page">
+  <header class="page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button routerLink="/superadmin/cours" class="btn-secondary btn-sm">
+          <mat-icon style="font-size: 18px;">arrow_back</mat-icon> Cours
+        </button>
+        <h2>Planifier une <span class="highlight">Session</span></h2>
       </div>
+      <p class="subtitle">Assignation des coachs et horaires</p>
     </div>
+  </header>
 
-    <!-- SUCCÈS -->
-    <div class="g-alert alert-ok" *ngIf="success">
-      ✅ Session planifiée avec succès ! Redirection...
-    </div>
+  <div class="divider"></div>
 
-    <!-- ERREUR -->
-    <div class="g-alert alert-err" *ngIf="error">
-      <span class="alert-dot"></span> {{ error }}
-    </div>
+  <div class="alert alert-success" *ngIf="success">
+    <mat-icon>check_circle</mat-icon>
+    <span>Session planifiée avec succès ! Redirection...</span>
+  </div>
 
-    <div class="form-grid">
+  <div class="alert alert-error" *ngIf="error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
 
-      <!-- ── FORMULAIRE ──────────────────────────── -->
-      <div class="glass-card">
-        <div class="gc-stripe"></div>
-        <div class="gc-inner">
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
 
-          <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="table-wrapper" style="flex: 2; min-width: 320px; padding: 28px; background: #111;">
+      
+      <form [formGroup]="form" (ngSubmit)="submit()">
 
-            <!-- COURS -->
-            <div class="form-group">
-              <label class="form-label">
-                Cours <span class="req">*</span>
-              </label>
-              <select formControlName="coursId"
-                      class="form-input"
-                      [class.input-err]="inv('coursId')">
-                <option value="" disabled selected>
-                  -- Sélectionnez un cours --
-                </option>
-                <option *ngFor="let c of coursList"
-                        [value]="c.id">
-                  {{ c.nom }}
-                  — {{ genreLabel(c.genre) }}
-                  ({{ c.capaciteMax }} places)
-                </option>
-              </select>
-              <span class="field-err" *ngIf="inv('coursId')">
-                Sélectionnez un cours
-              </span>
+        <div style="margin-bottom: 24px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Cours *</label>
+          <select formControlName="coursId"
+                  class="search-input"
+                  [style.border-color]="inv('coursId') ? '#e03030' : '#2a2a2a'"
+                  style="padding-left: 14px; appearance: auto;">
+            <option value="" disabled selected>-- Sélectionnez un cours --</option>
+            <option *ngFor="let c of coursList" [value]="c.id">
+              {{ c.nom }} — {{ genreLabel(c.genre) }} ({{ c.capaciteMax }} places)
+            </option>
+          </select>
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('coursId')">
+            Sélectionnez un cours
+          </small>
 
-              <!-- Aperçu cours sélectionné -->
-              <div class="preview-box" *ngIf="coursSelectionne">
-                <span class="preview-item">
-                  📋 {{ coursSelectionne.nom }}
-                </span>
-                <span class="preview-item">
-                  👥 Max {{ coursSelectionne.capaciteMax }} membres
-                </span>
-                <span class="preview-item">
-                  {{ genreLabel(coursSelectionne.genre) }}
-                </span>
-              </div>
-            </div>
-
-            <!-- COACH -->
-            <div class="form-group">
-              <label class="form-label">
-                Coach <span class="req">*</span>
-              </label>
-              <select formControlName="coachId"
-                      class="form-input"
-                      [class.input-err]="inv('coachId')">
-                <option value="" disabled selected>
-                  -- Sélectionnez un coach --
-                </option>
-                <option *ngFor="let c of coachList"
-                        [value]="c.id">
-                  {{ c.prenom }} {{ c.nom }}
-                  — {{ c.specialite }}
-                </option>
-              </select>
-              <span class="field-err" *ngIf="inv('coachId')">
-                Sélectionnez un coach
-              </span>
-
-              <!-- Aperçu coach sélectionné -->
-              <div class="preview-box" *ngIf="coachSelectionne">
-                <span class="preview-item">
-                  👤 {{ coachSelectionne.prenom }} {{ coachSelectionne.nom }}
-                </span>
-                <span class="preview-item">
-                  🏋️ {{ coachSelectionne.specialite }}
-                </span>
-                <span class="preview-item preview-ok">
-                  ✅ Disponible
-                </span>
-              </div>
-            </div>
-
-            <!-- DATE & HEURE -->
-            <div class="form-group">
-              <label class="form-label">
-                Date & Heure <span class="req">*</span>
-              </label>
-              <input type="datetime-local"
-                     formControlName="dateHeure"
-                     class="form-input"
-                     [class.input-err]="inv('dateHeure')" />
-              <span class="field-err" *ngIf="inv('dateHeure')">
-                Date et heure requises
-              </span>
-            </div>
-
-            <!-- ACTIONS -->
-            <div class="form-actions">
-              <button type="submit"
-                      class="btn-red"
-                      [disabled]="loading || form.invalid || success">
-                <span class="spinner" *ngIf="loading"></span>
-                <span>
-                  {{ loading ? 'Planification...' : 'Confirmer la planification' }}
-                </span>
-              </button>
-              <a routerLink="/superadmin/cours"
-                 class="btn-ghost">
-                Annuler
-              </a>
-            </div>
-
-          </form>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;" *ngIf="coursSelectionne">
+            <span class="badge badge-ok">📋 {{ coursSelectionne.nom }}</span>
+            <span class="badge badge-ok">👥 Max {{ coursSelectionne.capaciteMax }}</span>
+            <span class="badge badge-ok">{{ genreLabel(coursSelectionne.genre) }}</span>
+          </div>
         </div>
-      </div>
 
-      <!-- ── PANNEAU AIDE ─────────────────────────── -->
-      <div class="helper-col">
+        <div style="margin-bottom: 24px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Coach *</label>
+          <select formControlName="coachId"
+                  class="search-input"
+                  [style.border-color]="inv('coachId') ? '#e03030' : '#2a2a2a'"
+                  style="padding-left: 14px; appearance: auto;">
+            <option value="" disabled selected>-- Sélectionnez un coach --</option>
+            <option *ngFor="let c of coachList" [value]="c.id">
+              {{ c.prenom }} {{ c.nom }} — {{ c.specialite }}
+            </option>
+          </select>
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('coachId')">
+            Sélectionnez un coach
+          </small>
 
-        
-
-        <!-- Stats rapides -->
-        <div class="glass-card">
-          <div class="gc-stripe"></div>
-          <div class="gc-inner">
-            <div class="stat-row">
-              <span class="stat-lbl">COURS ACTIFS</span>
-              <span class="stat-val">{{ coursList.length }}</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-lbl">COACHS DISPO.</span>
-              <span class="stat-val stat-green">
-                {{ coachList.length }}
-              </span>
+          <div style="margin-top: 12px;" *ngIf="coachSelectionne">
+            <div class="coach-info">
+              <div class="avatar-placeholder">{{ coachSelectionne.prenom[0] }}{{ coachSelectionne.nom[0] }}</div>
+              <div>
+                <div class="coach-fullname">{{ coachSelectionne.prenom }} {{ coachSelectionne.nom }}</div>
+                <div class="coach-specialite">✅ Coach Disponible</div>
+              </div>
             </div>
           </div>
         </div>
 
+        <div style="margin-bottom: 32px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Date & Heure *</label>
+          <input type="datetime-local"
+                 formControlName="dateHeure"
+                 class="search-input"
+                 [style.border-color]="inv('dateHeure') ? '#e03030' : '#2a2a2a'"
+                 style="padding-left: 14px; color-scheme: dark;" />
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('dateHeure')">
+            Date et heure requises
+          </small>
+        </div>
+
+        <div class="divider" style="margin-bottom: 24px; opacity: 0.2;"></div>
+
+        <div class="actions-cell">
+          <button type="submit"
+                  class="btn-primary"
+                  [disabled]="loading || form.invalid || success">
+            <mat-icon *ngIf="loading" class="spin">sync</mat-icon>
+            {{ loading ? 'Planification...' : 'Confirmer la planification' }}
+          </button>
+          <button type="button" routerLink="/superadmin/cours" class="btn-secondary">
+            Annuler
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <div class="table-wrapper" style="padding: 24px; background: #161616;">
+        <h3 class="coach-fullname" style="margin-bottom: 20px; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px;">
+          Résumé Global
+        </h3>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <span class="subtitle">Cours Actifs</span>
+          <span class="coach-fullname" style="color: #e03030;">{{ coursList.length }}</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <span class="subtitle">Coachs Dispo.</span>
+          <span class="coach-fullname" style="color: #22c55e;">{{ coachList.length }}</span>
+        </div>
       </div>
     </div>
+
   </div>
 </div>

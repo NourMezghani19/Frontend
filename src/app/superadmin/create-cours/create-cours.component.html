@@ -1,100 +1,97 @@
-<div class="gym-page">
-  <div class="page-wrapper">
-    <div class="gym-content">
-      
-      <div class="page-hrow">
-        <div class="page-hrow-left">
-          <a routerLink="/superadmin/cours" class="btn-back">
-            <i class="fas fa-arrow-left"></i> Retour
-          </a>
-          <div>
-            <h1 class="page-title">Nouveau Cours</h1>
-          </div>
-        </div>
+<div class="page">
+  <header class="page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button routerLink="/superadmin/cours" class="btn-secondary btn-sm">
+          <mat-icon style="font-size: 18px;">arrow_back</mat-icon> Retour
+        </button>
+        <h2>Nouveau <span class="highlight">Cours</span></h2>
       </div>
-
-      <div *ngIf="error" class="g-alert alert-err">
-        <div class="alert-dot"></div>
-        <span>{{ error }}</span>
-      </div>
-
-      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
-        
-        <div class="glass-card">
-          <div class="gc-stripe"></div>
-          <div class="gc-inner">
-            
-            <div class="form-group">
-              <label class="form-label">Nom du cours <span class="req">*</span></label>
-              <input 
-                type="text" 
-                formControlName="nom" 
-                class="form-input" 
-                [class.input-err]="inv('nom')"
-                placeholder="ex: Crossfit Advanced, Yoga Flow...">
-              <small class="field-err" *ngIf="inv('nom')">
-                Le nom est requis (min. 3 caractères).
-              </small>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Description sur le cours</label>
-              <textarea 
-                formControlName="description" 
-                class="form-input" 
-                placeholder="Décrivez les objectifs du cours..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Public cible <span class="req">*</span></label>
-              <div class="genre-toggle">
-                <div 
-                  *ngFor="let opt of genreOptions" 
-                  (click)="form.get('genre')?.setValue(opt.value)"
-                  class="genre-opt"
-                  [class.active]="form.get('genre')?.value === opt.value">
-                  {{ opt.label }}
-                </div>
-              </div>
-              <p class="genre-preview">{{ genrePreview }}</p>
-            </div>
-
-            <hr class="help-sep">
-
-            <div class="form-actions">
-              <button type="submit" class="btn-red" [disabled]="loading">
-                <span *ngIf="loading" class="spinner"></span>
-                <span *ngIf="!loading">Créer le cours</span>
-              </button>
-              <a routerLink="/superadmin/cours" class="btn-ghost">Annuler</a>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="helper-col">
-          <div class="glass-card">
-            <div class="gc-inner">
-              <h3 class="help-title">Capacités</h3>
-              
-              <div class="help-item">
-                <label class="form-label">Capacité Max <span class="req">*</span></label>
-                <input 
-                  type="number" 
-                  formControlName="capaciteMax" 
-                  class="form-input"
-                  [class.input-err]="inv('capaciteMax')">
-                <small class="field-err" *ngIf="inv('capaciteMax')">
-                  Max: 30 personnes.
-                </small>
-              </div>
-
-             
-            </div>
-          </div>
-        </div>
-
-      </form>
+      <p class="subtitle">Configuration du catalogue</p>
     </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <div *ngIf="error" class="alert alert-error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
   </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+      
+      <div class="table-wrapper" style="flex: 2; min-width: 300px; padding: 24px; background: #111;">
+        
+        <div style="margin-bottom: 20px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Nom du cours *</label>
+          <input 
+            type="text" 
+            formControlName="nom" 
+            class="search-input" 
+            [style.border-color]="inv('nom') ? '#e03030' : '#2a2a2a'"
+            style="padding-left: 14px;"
+            placeholder="ex: Crossfit Advanced, Yoga Flow...">
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('nom')">
+            Le nom est requis (min. 3 caractères).
+          </small>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Description</label>
+          <textarea 
+            formControlName="description" 
+            class="search-input" 
+            style="padding-left: 14px; min-height: 100px; resize: vertical;"
+            placeholder="Décrivez les objectifs du cours..."></textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Public cible *</label>
+          <div style="display: flex; gap: 10px;">
+            <button 
+              type="button"
+              *ngFor="let opt of genreOptions" 
+              (click)="form.get('genre')?.setValue(opt.value)"
+              [class]="form.get('genre')?.value === opt.value ? 'btn-primary btn-sm' : 'btn-secondary btn-sm'">
+              {{ opt.label }}
+            </button>
+          </div>
+          <p class="subtitle" style="margin-top: 10px;">{{ genrePreview }}</p>
+        </div>
+
+        <div class="divider" style="margin: 24px 0; opacity: 0.3;"></div>
+
+        <div class="actions-cell">
+          <button type="submit" class="btn-primary" [disabled]="loading">
+            <mat-icon *ngIf="loading" class="spin">sync</mat-icon>
+            {{ loading ? 'Création...' : 'Créer le cours' }}
+          </button>
+          <button type="button" routerLink="/superadmin/cours" class="btn-secondary">Annuler</button>
+        </div>
+      </div>
+
+      <div style="flex: 1; min-width: 250px;">
+        <div class="table-wrapper" style="padding: 24px; background: #161616;">
+          <h3 class="coach-fullname" style="margin-bottom: 16px;">Capacités</h3>
+          
+          <div>
+            <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Capacité Max *</label>
+            <input 
+              type="number" 
+              formControlName="capaciteMax" 
+              class="search-input"
+              [style.border-color]="inv('capaciteMax') ? '#e03030' : '#2a2a2a'"
+              style="padding-left: 14px;">
+            <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('capaciteMax')">
+              Max: 30 personnes.
+            </small>
+          </div>
+
+          
+        </div>
+      </div>
+
+    </div>
+  </form>
 </div>

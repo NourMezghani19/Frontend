@@ -1,87 +1,105 @@
-<div class="membre-page">
-  <div class="membre-content">
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
     
-    <div *ngIf="toast" class="toast" [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'">
-      {{ toastMsg }}
+    <div class="g-alert alert-ok" *ngIf="toast === 'ok'">
+      <div class="g-dot"></div> {{ toastMsg }}
+    </div>
+    <div class="g-alert alert-err" *ngIf="toast === 'err' || error">
+      <div class="g-dot"></div> {{ toastMsg || error }}
     </div>
 
-    <div class="page-hrow">
+    <div class="page-hrow" style="margin-bottom: 30px;">
       <div>
-        <h1 class="page-title">Sessions Disponibles</h1>
-        <p class="page-sub">Réservez votre prochaine séance d'entraînement</p>
+        <h1 class="page-title">Sessions <span style="color: var(--primary);">Disponibles</span></h1>
       </div>
-    </div>
-
-    <div class="search-bar">
-      <div class="search-wrap">
-        <i class="fas fa-search" style="color: #475569; font-size: 0.8rem;"></i>
-        <input 
-          type="text" 
-          [(ngModel)]="search" 
-          class="search-input" 
-          placeholder="Rechercher un cours ou un coach...">
-      </div>
-    </div>
-
-    <div *ngIf="loading" class="loader">
-      <span class="spinner"></span>
-      <span>Recherche des sessions en cours...</span>
-    </div>
-
-    <div *ngIf="!loading" class="sessions-grid">
       
-      <div *ngFor="let s of sessionsFiltrees" 
-           class="session-card" 
-           [class.complet]="s.placesDisponibles === 0">
-        
-        <div class="sc-top">
-          <span class="genre-badge" [ngClass]="genreBadgeClass(s.genre)">
-  {{ s.genre === 0 ? 'Mixte' : s.genre === 1 ? 'Hommes' : 'Femmes' }}
-</span>
+     <div class="search-bar" style="margin-top: 0; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; padding: 0 15px; border-radius: 8px; height: 45px;">
+  
+  <mat-icon style="color: #a1a1aa; font-size: 20px; width: 20px; height: 20px; margin-right: 12px;">search</mat-icon>
+  
+  <input 
+    type="text" 
+    [(ngModel)]="search" 
+    class="search-input" 
+    placeholder="Rechercher un sport ou un coach..."
+    style="background: transparent; border: none; outline: none; color: white; width: 100%; font-size: 0.9rem; padding: 0;">
 
-<div class="sc-sub">
-  {{ s.dateHeure | date:'HH:mm' }} — {{ s.dureeMinutes }} min
+  <button *ngIf="search" 
+          (click)="search = ''" 
+          style="background: transparent; border: none; color: #a1a1aa; cursor: pointer; display: flex; align-items: center;">
+    <mat-icon style="font-size: 18px; width: 18px; height: 18px;">close</mat-icon>
+  </button>
 </div>
-        </div>
+    </div>
 
-        <h3 class="sc-titre">{{ s.coursNom }}</h3>
-
-        <div class="sc-infos">
-          <div class="sc-info">
-            <i class="far fa-calendar-alt" style="color: #dc2626; margin-top: 3px;"></i>
-            <div>
-              <div class="sc-main">{{ s.dateHeure | date:'EEEE d MMMM' : '' : 'fr' | titlecase }}</div>
-              <div class="sc-sub">{{ s.dateHeure | date:'HH:mm' }} — {{ s.dureeMinutes }} min</div>
-            </div>
-          </div>
-
-          <div class="sc-info">
-            <i class="far fa-user" style="color: #475569; margin-top: 3px;"></i>
-            <div>
-              <div class="sc-main">{{ s.coachNomComplet }}</div>
-              <div class="sc-sub">Coach expert</div>
-            </div>
-          </div>
-        </div>
-
-        <button 
-          (click)="reserver(s)"
-          class="btn-reserver"
-          [disabled]="reserving === s.id || s.placesDisponibles === 0"
-          [class.btn-complet]="s.placesDisponibles === 0">
-          
-          <span *ngIf="reserving === s.id" class="spinner-sm"></span>
-          
-          <ng-container *ngIf="reserving !== s.id">
-            <span *ngIf="s.placesDisponibles > 0">Réserver ma place</span>
-            <span *ngIf="s.placesDisponibles === 0">Session Complète</span>
-          </ng-container>
-        </button>
+    <div class="glass-card" *ngIf="loading">
+      <div class="gc-top-stripe"></div>
+      <div class="gc-inner" style="text-align:center; padding:60px">
+        <span class="spinner"></span>
+        <p style="margin-top:16px; color:#a1a1aa">Recherche des meilleures sessions...</p>
       </div>
+    </div>
 
-      <div *ngIf="sessionsFiltrees.length === 0" class="empty-state">
-        <div class="empty-icon">👟</div>
-        <p>Aucune session disponible pour le moment.</p>
+    <div class="glass-card" *ngIf="!loading && sessionsFiltrees.length === 0">
+      <div class="gc-top-stripe"></div>
+      <div class="gc-inner" style="text-align:center; padding:40px">
+        <p class="section-label">Aucune session disponible pour le moment.</p>
+      </div>
+    </div>
+
+    <div class="profil-grid" *ngIf="!loading" style="grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;">
+      
+      <div class="glass-card" *ngFor="let s of sessionsFiltrees">
+        <div class="gc-top-stripe" [class.red-stripe]="s.placesDisponibles < 5"></div>
+        
+        <div class="gc-inner" style="padding: 20px;">
+          
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+            <div class="avatar-badge" style="margin: 0;">{{ s.coursGenreLabel }}</div>
+            <span [class]="s.placesDisponibles < 5 ? 'imc-cat imc-3' : 'imc-cat imc-1'">
+              {{ s.placesDisponibles }} places restantes
+            </span>
+          </div>
+
+          <h2 class="step-title" style="font-size: 1.4rem; margin-bottom: 15px; color: white;">
+            {{ s.coursNom }}
+          </h2>
+
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-lbl">Coach</span>
+            <span class="info-val" style="color: var(--primary);">
+            {{ s.coachPrenom }} {{ s.coachNom }}
+            </span>        
+            </div>
+            <div class="info-row">
+              <span class="info-lbl">Date</span>
+              <span class="info-val">{{ s.dateHeure | date:'EEEE dd MMMM' | titlecase }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-lbl">Heure</span>
+              <span class="info-val" style="font-weight: 800; color: white;">{{ s.dateHeure | date:'HH:mm' }}</span>
+            </div>
+          </div>
+
+          <div class="f-actions" style="margin-top: 20px;">
+            <button 
+              class="btn-verify" 
+              style="width: 100%; border: none; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;"
+              [disabled]="s.placesDisponibles <= 0 || reservingId === s.id"
+              (click)="reserver(s)">
+              
+              <span *ngIf="reservingId === s.id" class="spinner" style="width: 14px; height: 14px; border-width: 2px;"></span>
+              
+              <span style="text-transform: uppercase; letter-spacing: 1px; font-weight: 700;">
+                {{ reservingId === s.id ? 'Réservation...' : (s.placesDisponibles > 0 ? 'Réserver ma place' : 'Complet') }}
+              </span>
+            </button>
+          </div>
+
+        </div>
       </div>
 
     </div>

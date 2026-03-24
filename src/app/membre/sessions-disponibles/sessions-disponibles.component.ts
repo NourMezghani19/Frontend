@@ -1,106 +1,82 @@
-import { Component, OnInit } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
-import { CoursService } from '../../../services/cours.service';
-//import { ReservationService } from '../../../services/reservation.service';
-import { SessionCours } from '../../../models/cours.model';
+import { Component, OnInit } from "@angular/core";
+import { CoursService } from "@services/cours.service";
+import { SessionCours } from "@models/cours.model";
+//import { ReservationService } from "@services/reservation.service";
 
 @Component({
-  selector:    'app-sessions-disponibles',
-  templateUrl: './sessions-disponibles.component.html',
-  styleUrls:   ['./sessions-disponibles.component.css']
+    selector:    "app-sessions-disponibles",
+    templateUrl: "./sessions-disponibles.component.html",
+    styleUrls:   ["./sessions-disponibles.component.css"]
 })
 export class SessionsDisponiblesComponent implements OnInit {
 
-  sessions:   SessionCours[] = [];
-  loading     = true;
-  reserving:  number | null  = null;
-  toast:      'ok' | 'err' | null = null;
-  toastMsg    = '';
-  search      = '';
+    sessions:     SessionCours[] = [];
+    loading      = true;
+    reservingId:  number | null = null; // Renommé pour clarté
+    toast:        "ok" | "err" | null = null;
+    toastMsg     = "";
+    error:        string | null = null; 
 
-  constructor(
-    private coursSvc: CoursService,
-    //private resaSvc:  ReservationService
-  ) {}
+    search       = "";
 
-  ngOnInit(): void { 
-    this.charger(); 
-  }
+    constructor(
+        private coursSvc: CoursService,
+       // private resaSvc:  ReservationService
+    ) {}
 
-  charger(): void {
-    this.loading = true;
-    // Le backend filtre automatiquement selon le genre de l'utilisateur (via le token JWT)
-    this.coursSvc.getSessionsDisponibles().subscribe({
-      next:  (data: SessionCours[]) => { 
-        this.sessions = data; 
-        this.loading = false; 
-      },
-      error: () => { 
-        this.loading = false;
-        this.showToast('err', 'Impossible de charger le planning');
-      }
-    });
-  }
-
-  // Getter pour filtrer la liste affichée
-  get sessionsFiltrees(): SessionCours[] {
-    if (!this.search.trim()) return this.sessions;
-    
-    const query = this.search.toLowerCase();
-    return this.sessions.filter(s =>
-      s.coursNom.toLowerCase().includes(query) ||
-      s.coachNomComplet.toLowerCase().includes(query)
-    );
-  }
-
-  reserver(session: SessionCours): void {
-    // Sécurité supplémentaire
-    if (session.placesDisponibles <= 0 || this.reserving !== null) return;
-
-    const dateStr = new Date(session.dateHeure).toLocaleDateString('fr-FR', {
-      weekday: 'long', 
-      day: 'numeric', 
-      month: 'long'
-    });
-
-    if (!confirm(`Confirmer la réservation pour le cours de ${session.coursNom} (${dateStr}) ?`)) {
-      return;
+    ngOnInit(): void { 
+        this.charger(); 
     }
 
-    this.reserving = session.id;
-    
-    // On suppose que l'API attend un objet { sessionId: number }
-    /*this.resaSvc.reserver({ sessionId: session.id }).subscribe({
-      next: () => {
-        // Mise à jour locale immédiate pour le retour visuel
-        session.placesDisponibles--;
-        this.reserving = null;
-        this.showToast('ok', `Réservation validée ! À bientôt pour votre séance de ${session.coursNom}.`);
-      },
-      error: (e: HttpErrorResponse) => {
-        this.reserving = null;
-        const msg = e.error?.message || 'Une erreur est survenue lors de la réservation.';
-        this.showToast('err', msg);
-      }
-    });*/
-  }
+    charger(): void {
+        this.loading = true;
+        this.coursSvc.getSessionsDisponibles().subscribe({
+            next:  r  => { 
+                this.sessions = r; 
+                this.loading = false; 
+            },
+            error: () => { 
+                this.loading = false; 
+                this.showToast("err", "Impossible de charger les sessions");
+            }
+        });
+    }
 
-  // Helpers pour le template
-  genreBadgeClass(g: any): string {
-    if (g === 1 || g === 'Homme') return 'genre-h';
-    if (g === 2 || g === 'Femme') return 'genre-f';
-    return 'genre-m';
-  }
+    // Utilisation d'un getter pour le filtrage temps réel
+    get sessionsFiltrees(): SessionCours[] {
+        if (!this.search.trim()) return this.sessions;
+        const s = this.search.toLowerCase();
+        return this.sessions.filter(sess => 
+            sess.coursNom.toLowerCase().includes(s) || 
+            sess.coachNom.toLowerCase().includes(s) ||
+             sess.coachPrenom.toLowerCase().includes(s) 
 
-  placesClass(n: number): string {
-    if (n === 0) return 'places-zero';
-    if (n <= 3) return 'places-low';
-    return 'places-ok';
-  }
+        );
+    }
 
-  private showToast(t: 'ok'|'err', msg: string): void {
-    this.toast    = t;
-    this.toastMsg = msg;
-    setTimeout(() => this.toast = null, 4000);
-  }
+    reserver(session: SessionCours): void {
+        if (this.reservingId) return; // Empêche le double clic
+
+        this.reservingId = session.id;
+        /*this.resaSvc.reserver({ sessionId: session.id }).subscribe({
+            next: () => {
+                session.placesDisponibles--;
+                this.reservingId = null;
+                this.showToast("ok", `Réservation confirmée pour ${session.coursNom}`);
+                // Optionnel: rafraîchir la liste si vous voulez masquer les sessions pleines
+                // this.charger(); 
+            },
+            error: e => {
+                this.reservingId = null;
+                const msg = e.error?.message || "Erreur lors de la réservation";
+                this.showToast("err", msg);
+            }
+        });*/
+    }
+
+    private showToast(type: "ok" | "err", msg: string) {
+        this.toast = type;
+        this.toastMsg = msg;
+        setTimeout(() => this.toast = null, 4000);
+    }
 }

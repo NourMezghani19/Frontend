@@ -28,6 +28,7 @@ import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-sessions-sa.component';
+import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -91,7 +92,8 @@ const routes: Routes = [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
       { path: 'profil',         component: ProfilComponent },
       { path: 'edit',           component: EditProfilComponent },
-      { path: 'change-password', component: ChangePasswordComponent }
+      { path: 'change-password', component: ChangePasswordComponent },
+      { path: 'sessions-disponibles', component: SessionsDisponiblesComponent },
 
     ]
   },
