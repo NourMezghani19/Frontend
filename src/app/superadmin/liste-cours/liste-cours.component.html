@@ -1,119 +1,112 @@
 <div class="page">
-  <div *ngIf="toast" class="alert" [ngClass]="toast === 'ok' ? 'alert-success' : 'alert-error'">
-    <mat-icon>{{ toast === 'ok' ? 'check_circle' : 'error' }}</mat-icon>
-    {{ toastMsg }}
-  </div>
-
-  <header class="page-header">
-    <div>
-      <h2>Liste des <span class="highlight">Cours</span></h2>
-      <p class="subtitle">Gestion du catalogue de sport</p>
-    </div>
+  <div class="page-content">
     
-  </header>
-
-  <div class="divider"></div>
-
-  <div class="filters-wrapper">
-    <div class="search-wrapper">
-      <mat-icon class="search-icon">search</mat-icon>
-      <input 
-        type="text" 
-        [(ngModel)]="search" 
-        (input)="charger()"
-        class="search-input" 
-        placeholder="Rechercher un cours...">
+    <div *ngIf="toast" class="alert" [ngClass]="toast === 'ok' ? 'alert-success' : 'alert-error'">
+      {{ toastMsg }}
     </div>
 
-    <div class="search-wrapper" style="max-width: 200px;">
-      <select [(ngModel)]="filtreGenre" (change)="charger()" class="search-input" style="padding-left: 14px;">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title">Liste des <span class="highlight">Cours</span></h2>
+        <div class="subtitle">Gestion du catalogue</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filters-wrapper">
+      <div class="search-wrapper">
+        <i class="fas fa-search search-icon"></i>
+        <input
+          type="text"
+          [(ngModel)]="search"
+          (input)="charger()"
+          class="search-input"
+          placeholder="Rechercher un cours...">
+      </div>
+
+      <select [(ngModel)]="filtreGenre" (change)="charger()" class="search-input" style="width: auto; padding-left: 14px;">
         <option *ngFor="let opt of genreOptions" [value]="opt.value">
           {{ opt.label }}
         </option>
       </select>
+
+      <button (click)="charger()" class="btn-secondary btn-sm">
+        <i class="fas fa-sync-alt"></i> Actualiser
+      </button>
     </div>
 
-    <button (click)="charger()" class="btn-secondary">
-      <mat-icon [class.spin]="loading">sync</mat-icon> Actualiser
-    </button>
-  </div>
+    <div class="table-wrapper">
+      
+      <div *ngIf="loading" class="loading">
+        <span class="spinner spin"></span> Chargement des cours...
+      </div>
 
-  <div class="table-wrapper">
-    
-    <div *ngIf="loading" class="loading" style="justify-content: center;">
-      <mat-icon class="spin">sync</mat-icon> Chargement des cours...
-    </div>
+      <table *ngIf="!loading && cours.length > 0" class="mat-table">
+        <thead>
+          <tr class="mat-header-row">
+            <th class="mat-header-cell">Discipline</th>
+            <th class="mat-header-cell">Public</th>
+            <th class="mat-header-cell">Capacité</th>
+            <th class="mat-header-cell">Status</th>
+            <th class="mat-header-cell">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of cours" class="mat-row">
+            <td class="mat-cell">
+              <div class="coach-fullname">{{ c.nom }}</div>
+              <div class="coach-specialite">{{ c.description || 'Aucune description' }}</div>
+            </td>
+            <td class="mat-cell">
+              <span class="badge" [ngClass]="genreBadgeClass(c.genre)">
+                {{ genreText(c.genre) }}
+              </span>
+            </td>
+            <td class="mat-cell" style="font-weight: 700;">{{ c.capaciteMax }} pers.</td>
+            <td class="mat-cell">
+              <span class="badge" [ngClass]="c.actif ? 'badge-ok' : 'badge-off'">
+                {{ c.actif ? 'Actif' : 'Inactif' }}
+              </span>
+            </td>
+            <td class="mat-cell">
+              <div class="actions-cell">
+                <button [routerLink]="['/superadmin/cours', c.id, 'sessions']" class="btn-secondary btn-sm">
+                   <mat-icon>calendar_month</mat-icon>
+                </button>
+                <button mat-icon-button [routerLink]="['/superadmin/cours/edit', c.id]" class="btn-secondary btn-sm">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button (click)="ouvrirModal(c)" class="btn-danger btn-sm">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
-    <table *ngIf="!loading && cours.length > 0" class="mat-table">
-      <thead>
-        <tr class="mat-header-row">
-          <th class="mat-header-cell">Discipline</th>
-          <th class="mat-header-cell">Public</th>
-          <th class="mat-header-cell">Capacité</th>
-          <th class="mat-header-cell">Status</th>
-          <th class="mat-header-cell" >Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let c of cours" class="mat-row">
-          <td class="mat-cell">
-            <div class="coach-fullname">{{ c.nom }}</div>
-            <div class="coach-specialite">
-               <mat-icon>description</mat-icon> {{ c.description || 'Aucune description' }}
-            </div>
-          </td>
-          <td class="mat-cell">
-           <span class="badge" [ngClass]="c.genre === 2 ? 'badge-off' : 'badge-ok'">
-                 {{ genreText(c.genre) }}
-          </span>
-          </td>
-          <td class="mat-cell" style="font-weight: 700;">
-            {{ c.capaciteMax }} pers.
-          </td>
-          <td class="mat-cell">
-            <span class="badge" [ngClass]="c.actif ? 'badge-ok' : 'badge-off'">
-              {{ c.actif ? 'Actif' : 'Inactif' }}
-            </span>
-          </td>
-          <td class="mat-cell">
-            <div class="actions-cell" style="justify-content: flex-end;">
-              <button [routerLink]="['/superadmin/cours', c.id, 'sessions']" class="btn-secondary btn-sm">
-                📅 Sessions
-              </button>
-              
-              <button class="btn-secondary btn-sm" [routerLink]="['/superadmin/cours/edit', c.id]" class="btn-secondary btn-sm">
-              <mat-icon>edit</mat-icon> Modifier
-              </button>
-
-              <button (click)="ouvrirModal(c)" class="btn-danger btn-sm">
-                <mat-icon style="font-size: 18px;">delete</mat-icon>Supprimer
-              </button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div *ngIf="!loading && cours.length === 0" class="empty-state">
-      <mat-icon>folder_open</mat-icon>
-      <p>Aucun cours ne correspond à votre recherche.</p>
+      <div *ngIf="!loading && cours.length === 0" class="empty-state">
+        <mat-icon>inventory_2</mat-icon>
+        <p>Aucun cours ne correspond à votre recherche.</p>
+      </div>
     </div>
   </div>
 </div>
 
-<div *ngIf="coursASuppr" class="modal-overlay">
-  <div class="modal">
+<div *ngIf="coursASuppr" class="modal-overlay" (click)="fermerModal()">
+  <div class="modal" (click)="$event.stopPropagation()">
     <div class="modal-icon">
       <mat-icon>warning</mat-icon>
     </div>
-    <h3>Confirmation</h3>
+    <h3>Supprimer le cours</h3>
     <p>
-      Êtes-vous sûr de vouloir supprimer le cours <strong>{{ coursASuppr.nom }}</strong> ?<br>
-      <small style="color: #555;">Cette action supprimera également les sessions liées.</small>
+      Êtes-vous sûr de vouloir supprimer <strong>{{ coursASuppr.nom }}</strong> ?<br>
+      <small>Cette action supprimera également les sessions liées.</small>
     </p>
     <div class="modal-actions">
       <button (click)="fermerModal()" class="btn-secondary">Annuler</button>
-      <button (click)="supprimerCours()" class="btn-primary">Supprimer</button>
+      <button (click)="supprimerCours()" class="btn-primary">Supprimer définitivement</button>
     </div>
   </div>
 </div>

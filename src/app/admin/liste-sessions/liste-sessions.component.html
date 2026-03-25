@@ -48,14 +48,14 @@
             <tr *ngFor="let s of sessions"
                 [class.row-annulee]="s.statut === 'Annule'">
 
-              <td>
-                <div class="td-main">
-                  {{ s.dateHeure | date:'dd/MM/yyyy' }}
-                </div>
-                <div class="td-sub">
-                  {{ s.dateHeure | date:'HH:mm' }}
-                </div>
-              </td>
+                        <td>
+              <div class="td-main">
+                {{ s.jourSemaine }}
+              </div>
+              <div class="td-sub">
+                {{ s.heure }}
+              </div>
+            </td>
 
               <td>
                 <div class="td-main">{{ s.coachNomComplet }}</div>
@@ -136,19 +136,24 @@
   <div class="modal-body">
     <div class="modal-icon">🕐</div>
     <h3 class="modal-title">Modifier l'horaire</h3>
-    <p class="modal-text">Sélectionnez une nouvelle date et heure</p>
+    <p class="modal-text">Sélectionnez le nouveau créneau</p>
 
-    <input type="datetime-local"
-           [(ngModel)]="nouvelleDate"
-           class="modal-input" />
+    <select [(ngModel)]="nouveauJour" class="modal-input" style="margin-bottom: 10px; appearance: auto;">
+      <option value="" disabled>-- Choisir un jour --</option>
+      <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+    </select>
+
+    <input type="time"
+           [(ngModel)]="nouvelleHeure"
+           class="modal-input" 
+           style="color-scheme: dark;" />
 
     <div class="modal-actions">
-      <button class="btn-cancel"
-              (click)="fermerModif()">
+      <button class="btn-cancel" (click)="fermerModif()">
         Annuler
       </button>
       <button class="btn-confirm"
-              [disabled]="!nouvelleDate"
+              [disabled]="!nouveauJour || !nouvelleHeure"
               (click)="confirmerModif()">
         ✅ Confirmer
       </button>

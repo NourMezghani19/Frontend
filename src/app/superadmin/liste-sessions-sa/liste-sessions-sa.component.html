@@ -39,14 +39,16 @@
             <tr *ngFor="let s of sessions"
                 [class.row-annulee]="s.statut === 'Annule'">
 
-              <td>
-                <div class="td-main">
-                  {{ s.dateHeure | date:'dd/MM/yyyy' }}
-                </div>
-                <div class="td-sub">
-                  {{ s.dateHeure | date:'HH:mm' }}
-                </div>
-              </td>
+                        <td>
+              <div class="td-main">
+                {{ s.jourSemaine }}
+              </div>
+             <div class="td-sub">
+  <span class="time-start">{{ s.heureDebut }}</span>
+  <span class="time-separator">—</span>
+  <span class="time-end">{{ s.heureFin }}</span>
+</div>
+            </td>
 
               <td>
                 <div class="td-main">{{ s.coachNomComplet }}</div>

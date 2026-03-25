@@ -44,6 +44,7 @@ import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coa
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
 import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-sessions-sa.component';
 import { PlanifierSessionSaComponent } from './superadmin/planifier-session-sa/planifier-session-sa.component';
+import { PlanningMembreComponent } from './membre/planning/planning.component';
 
 
 @NgModule({
@@ -54,7 +55,7 @@ import { PlanifierSessionSaComponent } from './superadmin/planifier-session-sa/p
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
     ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, ListeCoursComponent,
-    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, SessionsDisponiblesComponent ,ListeCoursComponentsuper, ListeSessionsSaComponent, PlanifierSessionSaComponent
+    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, SessionsDisponiblesComponent ,ListeCoursComponentsuper, ListeSessionsSaComponent, PlanifierSessionSaComponent, PlanningMembreComponent
   ],
   imports: [
     BrowserModule,

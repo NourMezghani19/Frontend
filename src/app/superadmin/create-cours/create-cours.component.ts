@@ -34,7 +34,8 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
     description: [''],
     capaciteMax: [20, [Validators.required,
                        Validators.min(1),
-                       Validators.max(30)]],
+                      Validators.pattern("^[0-9]*$") // Optionnel : Force les nombres entiers uniquement
+  ]],
     genre:       [0,   Validators.required]
   });
 
@@ -93,7 +94,7 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
 
     const dto: CreateCoursDto = {
       nom:         this.form.value.nom!,
-      capaciteMax: this.form.value.capaciteMax!,
+      capaciteMax: Number(this.form.value.capaciteMax!),
       genre:       Number(this.form.value.genre),
       description: this.form.value.description || undefined
     };
@@ -113,10 +114,20 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
         this.loading = false;
         this.router.navigate(['/superadmin/cours']);
       },
-      error: (e: HttpErrorResponse) => {
-        this.loading = false;
-        this.error = e.error?.message || 'Une erreur est survenue.';
-      }
+     error: (e: HttpErrorResponse) => {
+  this.loading = false;
+  console.error("Détails complets de l'erreur:", e);
+
+  // Si .NET renvoie des erreurs de validation (BadRequest 400)
+  if (e.status === 400 && e.error?.errors) {
+    const validationErrors = e.error.errors;
+    const messages = Object.keys(validationErrors).map(key => `${key}: ${validationErrors[key].join(', ')}`);
+    this.error = "Erreur de validation : " + messages.join(" | ");
+  } else {
+    // Sinon, affiche le message d'erreur de l'API ou un message générique
+    this.error = e.error?.message || e.message || 'Une erreur est survenue.';
+  }
+}
     });
   }
 

@@ -1,0 +1,49 @@
+<app-navbar></app-navbar>
+
+<div class="cm-page mimers-wrapper">
+  <div class="cm-content">
+    
+    <header class="cm-header">
+      <h1 class="cm-title">
+        Programme <span style="color: #cc0000; -webkit-text-fill-color: initial;">Entraînement</span>
+      </h1>
+    </header>
+
+    <div class="cm-loader" *ngIf="loading">
+      <div class="cm-spinner"></div>
+      <p>Chargement du planning...</p>
+    </div>
+
+    <div class="cm-table-container" *ngIf="!loading">
+      <table class="cm-planning-table">
+        <thead>
+          <tr>
+            <th class="cm-time-header">
+              <span class="material-icons">schedule</span>
+            </th>
+            <th *ngFor="let jour of jours">{{ jour | uppercase }}</th>
+          </tr>
+        </thead>
+        
+        <tbody>
+  <tr *ngFor="let row of timeGrid; let i = index" 
+      [ngClass]="i % 2 === 0 ? 'cm-row-alt' : 'cm-row-dark'">
+    
+    <td class="cm-time-cell">
+      <div class="cm-time-start">{{ row.time.split('-')[0] }}</div>
+      <div class="cm-time-end">{{ row.time.split('-')[1] }}</div>
+    </td>
+    
+    <td *ngFor="let jour of jours">
+      <div class="cm-session-box" *ngIf="row[jour] as s">
+        <div class="cm-course-name">{{ s.coursNom | uppercase }}</div>
+        <div class="cm-coach-name">{{ s.coachNomComplet || (s.coachPrenom + ' ' + s.coachNom) }}</div>
+      </div>
+    </td>
+  </tr>
+</tbody>
+      </table>
+    </div>
+
+  </div>
+</div>

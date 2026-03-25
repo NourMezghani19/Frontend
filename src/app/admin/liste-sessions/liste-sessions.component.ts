@@ -21,10 +21,11 @@ export class ListeSessionsComponent implements OnInit {
   nomCours   = '';
   toast:     'ok' | 'err' | null = null;
   toastMsg   = '';
-
+jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
   // Modifier horaire
   modifId:      number | null = null;
-  nouvelleDate  = '';
+  nouveauJour = '';    // Remplace nouvelleDate
+  nouvelleHeure = '';  // Remplace nouvelleDate
 
   constructor(
     private route:    ActivatedRoute,
@@ -95,24 +96,29 @@ ngOnInit(): void {
   }
 
   // ── Admin + SuperAdmin : modifier horaire ─────────
-  ouvrirModif(id: number): void {
-    this.modifId     = id;
-    this.nouvelleDate = '';
+ ouvrirModif(id: number): void {
+    this.modifId      = id;
+    this.nouveauJour  = '';
+    this.nouvelleHeure = '';
   }
 
   fermerModif(): void {
-    this.modifId     = null;
-    this.nouvelleDate = '';
+    this.modifId      = null;
+    this.nouveauJour  = '';
+    this.nouvelleHeure = '';
   }
 
-  confirmerModif(): void {
-    if (!this.modifId || !this.nouvelleDate) return;
+ confirmerModif(): void {
+    if (!this.modifId || !this.nouveauJour || !this.nouvelleHeure) return;
+    
+    // On envoie les deux champs au service
     this.svc.modifierHoraire(this.modifId, {
-      nouvelleDate: this.nouvelleDate
+      nouveauJour: this.nouveauJour,
+nouvelleHeureDebut: this.nouvelleHeure
     }).subscribe({
-      next: () => {                    // ← ne pas utiliser r
+      next: () => {
         this.fermerModif();
-        this.charger();               // ← recharger toute la liste
+        this.charger(); 
         this.showToast('ok', 'Horaire modifié');
       },
       error: e => this.showToast('err', e.error?.message || 'Erreur')

@@ -77,17 +77,37 @@
           </div>
         </div>
 
-        <div style="margin-bottom: 32px;">
-          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Date & Heure *</label>
-          <input type="datetime-local"
-                 formControlName="dateHeure"
-                 class="search-input"
-                 [style.border-color]="inv('dateHeure') ? '#e03030' : '#2a2a2a'"
-                 style="padding-left: 14px; color-scheme: dark;" />
-          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('dateHeure')">
-            Date et heure requises
-          </small>
-        </div>
+        <div style="display: flex; gap: 20px; margin-bottom: 32px;">
+  <div style="flex: 1;">
+    <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Jour *</label>
+    <select formControlName="jourSemaine" 
+            class="search-input"
+            [style.border-color]="inv('jourSemaine') ? '#e03030' : '#2a2a2a'"
+            style="padding-left: 14px; appearance: auto;">
+      <option value="" disabled selected>-- Choisir un jour --</option>
+      <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
+    </select>
+    <small class="coach-specialite" style="color: #e03030;" *ngIf="inv('jourSemaine')">
+      Sélectionnez un jour
+    </small>
+  </div>
+
+ <div style="display: flex; gap: 20px; margin-bottom: 32px;">
+  <div style="flex: 1;">
+    <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Heure Début *</label>
+    <input type="time" formControlName="heureDebut" class="search-input"
+           [style.border-color]="inv('heureDebut') ? '#e03030' : '#2a2a2a'"
+           style="padding-left: 14px; color-scheme: dark;" />
+  </div>
+
+  <div style="flex: 1;">
+    <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Heure Fin *</label>
+    <input type="time" formControlName="heureFin" class="search-input"
+           [style.border-color]="inv('heureFin') ? '#e03030' : '#2a2a2a'"
+           style="padding-left: 14px; color-scheme: dark;" />
+  </div>
+</div>
+</div>
 
         <div class="divider" style="margin-bottom: 24px; opacity: 0.2;"></div>
 

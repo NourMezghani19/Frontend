@@ -19,11 +19,14 @@ export class PlanifierSessionSaComponent implements OnInit {
   error      = '';
   coursList: Cours[]  = [];
   coachList: Coach[]  = [];
+  jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
   form = this.fb.group({
-    coursId:   ['', Validators.required],
-    coachId:   ['', Validators.required],
-    dateHeure: ['', Validators.required]
+    coursId: ['', Validators.required],
+    coachId: ['', Validators.required],
+    jourSemaine: ['', Validators.required],
+    heureDebut: ['10:00', [Validators.required]],
+    heureFin: ['11:00', [Validators.required]]
   });
 
   constructor(
@@ -79,11 +82,14 @@ export class PlanifierSessionSaComponent implements OnInit {
     this.loading = true;
     this.error   = '';
 
-    const dto: PlanifierSessionDto = {
-      coursId:   Number(this.form.value.coursId),
-      coachId:   Number(this.form.value.coachId),
-      dateHeure: this.form.value.dateHeure!
-    };
+   const dto: PlanifierSessionDto = {
+  coursId: Number(this.form.value.coursId),
+  coachId: Number(this.form.value.coachId),
+  jourSemaine: this.form.value.jourSemaine!,
+  heureDebut: this.form.value.heureDebut!,
+  heureFin: this.form.value.heureFin!
+  // On remplit 'heure' avec 'heureDebut' pour ne pas casser le modèle
+};
 
     this.coursSvc.planifierSession(dto).subscribe({
       next: s => {

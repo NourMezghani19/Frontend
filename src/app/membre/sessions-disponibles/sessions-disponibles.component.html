@@ -62,13 +62,14 @@
             </div>
             <div class="cm-info-item">
               <span class="cm-info-icon">📅</span>
-              <span>{{ s.dateHeure | date:'EEEE dd MMMM' | titlecase }}</span>
+<span>{{ s.jourSemaine }}</span>
             </div>
-            <div class="cm-info-item">
-              <span class="cm-info-icon">⏰</span>
-              <span style="color: #fff; font-weight: 600;">{{ s.dateHeure | date:'HH:mm' }}</span>
-            </div>
-          </div>
+           <div class="cm-info-item">
+  <span class="cm-info-icon">⏰</span>
+  <span style="color: #fff; font-weight: 600;">
+    {{ s.heureDebut }} — {{ s.heureFin }}
+  </span>
+</div>
         </div>
 
         <div class="cm-card-footer">

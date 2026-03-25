@@ -10,8 +10,8 @@ id: number;
   genreLabel:   string;
   actif:        boolean;
   nbSessions:   number;
-  dateCreation: string;
-}
+  jourSemaine: string;  
+ }
 
 export interface SessionCours {
   id:                number;
@@ -24,7 +24,10 @@ export interface SessionCours {
   coachPrenom:       string;
   coachNomComplet:   string;
   coachSpecialite:   string;
-  dateHeure:         string;
+  jourSemaine: string; 
+  heure: string;           // <--- CETTE LIGNE EST MANQUANTE OU MAL ORTHOGRAPHIÉE
+  heureDebut: string; // Ajouté pour le suivi
+  heureFin: string;
   placesDisponibles: number;
   dureeMinutes: number; // Ajouté
   capaciteMax: number;   // Ajouté
@@ -37,6 +40,8 @@ export interface CreateCoursDto {
   capaciteMax:  number;
   genre:        number;   // 0=Mixte 1=Homme 2=Femme
   description?: string;
+  jourSemaine?: string;
+  
 }
 
 export interface UpdateCoursDto {
@@ -45,14 +50,18 @@ export interface UpdateCoursDto {
   genre?:       number;
   description?: string;
   actif?:       boolean;
+  jourSemaine?: string;
 }
 
 export interface PlanifierSessionDto {
   coursId:   number;
   coachId:   number;
-  dateHeure: string;
+  jourSemaine: string; 
+  heureDebut: string; // Format YYYY-MM-DD
+  heureFin: string;   // Format YYYY-MM-DD
 }
 
 export interface ModifierHoraireDto {
-  nouvelleDate: string;
-}
+  nouveauJour: string;
+  nouvelleHeureDebut:string ;
+  }
