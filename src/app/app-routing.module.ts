@@ -31,9 +31,12 @@ import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-s
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
 import { PlanningMembreComponent } from './membre/planning/planning.component';
 
+import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
+import { ListCoachComponent } from './membre/list-coach/list-coach.component';
+import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
 const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
+  { path: '',      canActivate: [HomeRedirectGuard], component: LoginComponent },
+  { path: 'login', canActivate: [HomeRedirectGuard], component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
   {
@@ -62,6 +65,7 @@ const routes: Routes = [
 { path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },   
    { path: 'sessions/planifier',      component: PlanifierSessionSaComponent },
 
+      { path: 'emploi-du-temps',  component: EmploiDuTempsComponent }
     ]
   },
 
@@ -97,6 +101,7 @@ const routes: Routes = [
       { path: 'sessions-disponibles', component: SessionsDisponiblesComponent },
       { path: 'planning', component: PlanningMembreComponent },
 
+      { path: 'list-coach', component: ListCoachComponent }
 
     ]
   },
