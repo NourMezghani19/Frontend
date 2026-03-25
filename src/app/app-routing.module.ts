@@ -21,9 +21,10 @@ import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-co
 import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
 import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
 import { ListCoachComponent } from './membre/list-coach/list-coach.component';
+import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
 const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent },
+  { path: '',      canActivate: [HomeRedirectGuard], component: LoginComponent },
+  { path: 'login', canActivate: [HomeRedirectGuard], component: LoginComponent },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
   {
