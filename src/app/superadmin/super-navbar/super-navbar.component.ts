@@ -22,6 +22,11 @@ export class SuperNavbarComponent implements OnInit {
         this.currentUser = this.auth.getCurrentUser();
       });
   }
+  get isCoursActive(): boolean {
+    return this.router.url.startsWith('/superadmin/cours')
+        || this.router.url.startsWith('/superadmin/sessions');
+  }
+ 
 
   logout(): void { this.auth.logout(); }
 }

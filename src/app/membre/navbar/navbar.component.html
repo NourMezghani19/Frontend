@@ -8,12 +8,12 @@
   <!-- CENTER : Liens -->
   <ul class="cpf-links">
     <li>
-      <a routerLink="/membre/accueil"
+      <a routerLink="/membre/acceuil"
          routerLinkActive="cpf-active"
          class="cpf-link">Accueil</a>
     </li>
     <li>
-      <a routerLink="/membre/cours"
+      <a routerLink="/membre/sessions-disponibles"
          routerLinkActive="cpf-active"
          class="cpf-link">Cours</a>
     </li>
@@ -78,11 +78,12 @@
             Aucune notification
           </div>
 
+          <!-- ✅ CLIC sur la notification → navigue vers détail réservation -->
           <div
             *ngFor="let n of notifications"
-            class="cpf-notif-item"
+            class="cpf-notif-item cpf-notif-item--clickable"
             [class.cpf-notif-unread]="!n.lue"
-            (click)="marquerLue(n, $event)">
+            (click)="ouvrirDetailNotification(n, $event)">
 
             <!-- Icône selon type -->
             <span class="cpf-notif-ico">

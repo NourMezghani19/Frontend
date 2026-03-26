@@ -32,33 +32,11 @@
          class="nav-link nav-link-new">
         + Nouveau membre
       </a>
-
-      
-
-      <!-- ── Sprint 2 — Cours ── -->
-      <div class="nav-dropdown">
-        <button class="nav-link nav-dropdown-btn"
-                [class.nav-active]="isCoursActive">
-          Cours ▾
-        </button>
-        <div class="nav-dropdown-menu">
-          <a routerLink="/admin/cours"
-             routerLinkActive="dropdown-active"
-             class="dropdown-item">
+       <a routerLink="/admin/cours"
+             routerLinkActive="nav-active"
+             class="nav-link">
             Liste des cours
           </a>
-          <a routerLink="/admin/cours/create"
-             routerLinkActive="dropdown-active"
-             class="dropdown-item">
-            + Nouveau cours
-          </a>
-          <a routerLink="/admin/sessions"
-             routerLinkActive="dropdown-active"
-             class="dropdown-item">
-            Sessions planifiées
-          </a>
-        </div>
-      </div>
 
     </nav>
   </div>

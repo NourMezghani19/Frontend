@@ -6,6 +6,7 @@ import { ProfilePhotoService } from '@services/profil-photo.service';
 import { NotificationService } from '@services/notification.service';
 import { Notification } from '@models/reservation.model';
 import { filter, Subscription } from 'rxjs';
+import { SignalRService } from '@services/signalr.service';
 
 @Component({
   selector: 'app-navbar',
@@ -17,26 +18,24 @@ export class NavbarComponent implements OnInit, OnDestroy {
   currentUser: any = null;
   photoUrl: string | null = null;
 
-  // ── NOTIFICATIONS ──
-  notifications:    Notification[] = [];
-  showNotifPanel  = false;
-  private subs    = new Subscription();
+  notifications:   Notification[] = [];
+  showNotifPanel = false;
+  private subs   = new Subscription();
 
   constructor(
     private auth:         AuthService,
     private router:       Router,
     private membreSvc:    MembreService,
     private photoService: ProfilePhotoService,
-    private notifSvc:     NotificationService
+    private notifSvc:     NotificationService,
+    private signalRSvc:   SignalRService
   ) {}
 
   ngOnInit(): void {
     this.loadUser();
 
     this.subs.add(
-      this.photoService.photo$.subscribe(url => {
-        this.photoUrl = url;
-      })
+      this.photoService.photo$.subscribe(url => { this.photoUrl = url; })
     );
 
     this.subs.add(
@@ -44,14 +43,19 @@ export class NavbarComponent implements OnInit, OnDestroy {
         .pipe(filter(e => e instanceof NavigationEnd))
         .subscribe(() => {
           this.loadUser();
-          this.loadNotifications();  // recharger à chaque navigation
+          this.loadNotifications();
         })
+    );
+
+    // ✅ Recharge les notifs en temps réel via SignalR
+    this.subs.add(
+      this.signalRSvc.notification$.subscribe(() => {
+        this.loadNotifications();
+      })
     );
   }
 
-  ngOnDestroy(): void {
-    this.subs.unsubscribe();
-  }
+  ngOnDestroy(): void { this.subs.unsubscribe(); }
 
   private loadUser(): void {
     this.currentUser = this.auth.getCurrentUser();
@@ -66,14 +70,11 @@ export class NavbarComponent implements OnInit, OnDestroy {
         },
         error: () => this.photoService.setPhoto(null)
       });
-
       this.loadNotifications();
     } else {
       this.photoService.setPhoto(null);
     }
   }
-
-  // ── NOTIFICATIONS ──
 
   loadNotifications(): void {
     if (!this.currentUser?.userId) return;
@@ -87,18 +88,19 @@ export class NavbarComponent implements OnInit, OnDestroy {
     return this.notifications.filter(n => !n.lue).length;
   }
 
-  toggleNotifPanel(): void {
-    this.showNotifPanel = !this.showNotifPanel;
-    // Fermer en cliquant ailleurs géré dans le template
-  }
+  toggleNotifPanel(): void { this.showNotifPanel = !this.showNotifPanel; }
 
-  marquerLue(notif: Notification, event: Event): void {
+  // ✅ Clic sur une notification → marquer lue + naviguer vers détail
+  ouvrirDetailNotification(notif: Notification, event: Event): void {
     event.stopPropagation();
-    if (notif.lue) return;
-    this.notifSvc.marquerLue(notif.id).subscribe({
-      next: () => notif.lue = true,
-      error: () => {}
-    });
+    if (!notif.lue) {
+      this.notifSvc.marquerLue(notif.id).subscribe({
+        next: () => notif.lue = true,
+        error: () => {}
+      });
+    }
+    this.fermerPanel();
+    this.router.navigate(['/membre/detail-reservation', notif.id]);
   }
 
   toutMarquerLu(): void {
@@ -109,14 +111,9 @@ export class NavbarComponent implements OnInit, OnDestroy {
     });
   }
 
-  fermerPanel(): void {
-    this.showNotifPanel = false;
-  }
+  fermerPanel(): void { this.showNotifPanel = false; }
 
-  // ── EXISTANT ──
-  get role(): string | null {
-    return this.currentUser?.role ?? null;
-  }
+  get role(): string | null { return this.currentUser?.role ?? null; }
 
   get initiales(): string {
     if (!this.currentUser) return '';
@@ -124,9 +121,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
          + (this.currentUser.nom?.[0]   ?? '').toUpperCase();
   }
 
-  onPhotoError(): void {
-    this.photoService.setPhoto(null);
-  }
-
+  onPhotoError(): void { this.photoService.setPhoto(null); }
   logout(): void { this.auth.logout(); }
 }

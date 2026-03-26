@@ -16,10 +16,12 @@ export interface CreateReservationDto {
 }
 
 export interface Notification {
-  id:        number;
-  titre:     string;
-  contenu:   string;
-  type:      string;
-  dateEnvoi: string;
-  lue:       boolean;
+  id:          number;
+  titre:       string;
+  contenu:     string;
+  type:        string;          // 'RESERVATION' | 'ANNULATION'
+  dateEnvoi:   string;
+  lue:         boolean;
+  sessionId?:  number;          // ✅ NOUVEAU — lié à la session concernée
+  reservationId?: number;       // ✅ NOUVEAU — lié à la réservation (pour annulation)
 }

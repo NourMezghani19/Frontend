@@ -1,0 +1,128 @@
+<div class="page">
+  <header class="page-header">
+    <div>
+      <div style="display: flex; align-items: center; gap: 15px;">
+        <button routerLink="/superadmin/cours" class="btn-secondary btn-sm">
+          <mat-icon style="font-size: 18px;">arrow_back</mat-icon> Cours
+        </button>
+        <h2>Planifier une <span class="highlight">Session</span></h2>
+      </div>
+      <p class="subtitle">Assignation des coachs et horaires</p>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <div class="alert alert-success" *ngIf="success">
+    <mat-icon>check_circle</mat-icon>
+    <span>Session planifiée avec succès ! Redirection...</span>
+  </div>
+
+  <div class="alert alert-error" *ngIf="error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
+
+    <div class="table-wrapper" style="flex: 2; min-width: 320px; padding: 28px; background: #111;">
+      
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <div style="margin-bottom: 24px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Cours *</label>
+          <select formControlName="coursId"
+                  class="search-input"
+                  [style.border-color]="inv('coursId') ? '#e03030' : '#2a2a2a'"
+                  style="padding-left: 14px; appearance: auto;">
+            <option value="" disabled selected>-- Sélectionnez un cours --</option>
+            <option *ngFor="let c of coursList" [value]="c.id">
+              {{ c.nom }} — {{ genreLabel(c.genre) }} ({{ c.capaciteMax }} places)
+            </option>
+          </select>
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('coursId')">
+            Sélectionnez un cours
+          </small>
+
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;" *ngIf="coursSelectionne">
+            <span class="badge badge-ok">📋 {{ coursSelectionne.nom }}</span>
+            <span class="badge badge-ok">👥 Max {{ coursSelectionne.capaciteMax }}</span>
+            <span class="badge badge-ok">{{ genreLabel(coursSelectionne.genre) }}</span>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 24px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Coach *</label>
+          <select formControlName="coachId"
+                  class="search-input"
+                  [style.border-color]="inv('coachId') ? '#e03030' : '#2a2a2a'"
+                  style="padding-left: 14px; appearance: auto;">
+            <option value="" disabled selected>-- Sélectionnez un coach --</option>
+            <option *ngFor="let c of coachList" [value]="c.id">
+              {{ c.prenom }} {{ c.nom }} — {{ c.specialite }}
+            </option>
+          </select>
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('coachId')">
+            Sélectionnez un coach
+          </small>
+
+          <div style="margin-top: 12px;" *ngIf="coachSelectionne">
+            <div class="coach-info">
+              <div class="avatar-placeholder">{{ coachSelectionne.prenom[0] }}{{ coachSelectionne.nom[0] }}</div>
+              <div>
+                <div class="coach-fullname">{{ coachSelectionne.prenom }} {{ coachSelectionne.nom }}</div>
+                <div class="coach-specialite">✅ Coach Disponible</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 32px;">
+          <label class="coach-specialite" style="margin-bottom: 8px; display: block;">Date & Heure *</label>
+          <input type="datetime-local"
+                 formControlName="dateHeure"
+                 class="search-input"
+                 [style.border-color]="inv('dateHeure') ? '#e03030' : '#2a2a2a'"
+                 style="padding-left: 14px; color-scheme: dark;" />
+          <small class="coach-specialite" style="color: #e03030; text-transform: none;" *ngIf="inv('dateHeure')">
+            Date et heure requises
+          </small>
+        </div>
+
+        <div class="divider" style="margin-bottom: 24px; opacity: 0.2;"></div>
+
+        <div class="actions-cell">
+          <button type="submit"
+                  class="btn-primary"
+                  [disabled]="loading || form.invalid || success">
+            <mat-icon *ngIf="loading" class="spin">sync</mat-icon>
+            {{ loading ? 'Planification...' : 'Confirmer la planification' }}
+          </button>
+          <button type="button" routerLink="/superadmin/cours" class="btn-secondary">
+            Annuler
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <div style="flex: 1; min-width: 250px;">
+      <div class="table-wrapper" style="padding: 24px; background: #161616;">
+        <h3 class="coach-fullname" style="margin-bottom: 20px; border-bottom: 1px solid #2a2a2a; padding-bottom: 10px;">
+          Résumé Global
+        </h3>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <span class="subtitle">Cours Actifs</span>
+          <span class="coach-fullname" style="color: #e03030;">{{ coursList.length }}</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+          <span class="subtitle">Coachs Dispo.</span>
+          <span class="coach-fullname" style="color: #22c55e;">{{ coachList.length }}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

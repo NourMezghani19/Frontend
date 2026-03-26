@@ -50,13 +50,13 @@
             <div class="dl-item">
               <div class="dl-dot dl-blue"></div>
               <span class="dl-label">Hommes</span>
-              <span class="dl-val">{{ genderChartData.datasets[0].data[0] }}</span>
+              <span class="dl-val"> : {{ genderChartData.datasets[0].data[0] }}</span>
             </div>
             <div class="dl-sep"></div>
             <div class="dl-item">
               <div class="dl-dot dl-pink"></div>
               <span class="dl-label">Femmes</span>
-              <span class="dl-val">{{ genderChartData.datasets[0].data[1] }}</span>
+              <span class="dl-val"> : {{ genderChartData.datasets[0].data[1] }}</span>
             </div>
           </div>
 
@@ -103,6 +103,14 @@
         <div>
           <p class="ac-title">Liste des membres</p>
           <p class="ac-sub">{{ totalMembres }} adhérents enregistrés</p>
+        </div>
+        <div class="ac-arrow">→</div>
+      </a>
+       <a routerLink="/admin/cours" class="action-card action-pink">
+        <div class="ac-icon">☰</div>
+        <div>
+          <p class="ac-title">Liste des cours</p>
+          <p class="ac-sub">les cours disponibles</p>
         </div>
         <div class="ac-arrow">→</div>
       </a>
