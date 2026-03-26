@@ -1,0 +1,117 @@
+<!-- liste-sessions-sa.component.html (SuperAdmin — lecture seule) -->
+<div class="gym-page">
+
+  <div class="gym-content">
+
+    <!-- HEADER -->
+    <div class="page-hrow">
+      <div class="page-hrow-left">
+        <a routerLink="/superadmin/cours" class="btn-back">← Cours</a>
+        <div>
+          <h1 class="page-title">{{ nomCours || 'Sessions' }}</h1>
+          <p class="page-sub">Consultation des sessions</p>
+        </div>
+      </div>
+      <!-- Super Admin peut planifier -->
+      
+    </div>
+
+    <!-- LOADER -->
+    <div class="loader" *ngIf="loading">
+      <span class="spinner"></span> Chargement...
+    </div>
+
+    <div class="page-grid" *ngIf="!loading">
+
+      <!-- TABLE — lecture seule -->
+      <div class="glass-card">
+        <div class="gc-stripe"></div>
+
+        <table class="gym-table" *ngIf="sessions.length > 0">
+          <thead><tr>
+            <th>DATE & HEURE</th>
+            <th>COACH</th>
+            <th>SPÉCIALITÉ</th>
+            <th>PLACES</th>
+            <th>STATUT</th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let s of sessions"
+                [class.row-annulee]="s.statut === 'Annule'">
+
+                        <td>
+              <div class="td-main">
+                {{ s.jourSemaine }}
+              </div>
+             <div class="td-sub">
+  <span class="time-start">{{ s.heureDebut }}</span>
+  <span class="time-separator">—</span>
+  <span class="time-end">{{ s.heureFin }}</span>
+</div>
+            </td>
+
+              <td>
+                <div class="td-main">{{ s.coachNomComplet }}</div>
+              </td>
+
+              <td>
+                <div class="td-sub">{{ s.coachSpecialite }}</div>
+              </td>
+
+              <td>
+                <div class="td-main">{{ s.placesDisponibles }}</div>
+                 <div class="td-sub">disponibles / {{ s.capaciteMax }}</div>
+              </td>
+
+              <td>
+                <span class="badge"
+                      [ngClass]="statusClass(s.statut)">
+                  {{ statusLabel(s.statut) }}
+                </span>
+              </td>
+
+              <!-- Pas de colonne Actions — lecture seule -->
+
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Aucune session -->
+        <div class="empty-state" *ngIf="sessions.length === 0">
+          <div class="empty-icon">📅</div>
+          <p>Aucune session planifiée pour ce cours</p>
+          <a routerLink="/superadmin/sessions/planifier"
+             class="btn-red" style="margin-top:14px;display:inline-flex">
+            + Planifier maintenant
+          </a>
+        </div>
+
+      </div>
+
+      <!-- STATS -->
+      <div class="stats-col">
+        <div class="glass-card">
+          <div class="gc-stripe"></div>
+          <div class="gc-inner">
+            <div class="stat-row">
+              <span class="stat-lbl">TOTAL</span>
+              <span class="stat-val">{{ sessions.length }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-lbl">PLANIFIÉES</span>
+              <span class="stat-val stat-green">{{ sessionsActives }}</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-lbl">ANNULÉES</span>
+              <span class="stat-val stat-red">
+                {{ sessions.length - sessionsActives }}
+              </span>
+            </div>
+           
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

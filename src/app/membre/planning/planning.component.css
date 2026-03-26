@@ -1,0 +1,147 @@
+/* ── PAGE & WRAPPER ── */
+.cm-page.mimers-wrapper {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  /* On garde ton image de musculation en fond */
+  background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('/assets/gym-dark-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+}
+
+.cm-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+/* ── HEADER ── */
+.cm-header {
+  margin-bottom: 36px;
+  border-left: 5px solid #cc0000;
+  padding-left: 20px;
+}
+
+.cm-title {
+  font-size: 42px;
+  font-weight: 800;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ffffff, #888);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 0 0 6px;
+}
+
+.cm-sub {
+  color: #666;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* ── TABLEAU STYLE CM ── */
+.cm-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+}
+
+.cm-planning-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+/* En-tête */
+.cm-planning-table thead th {
+  padding: 20px;
+  color: #fff;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: rgba(0, 0, 0, 0.4);
+  border-bottom: 2px solid #cc0000;
+}
+
+/* Lignes alternées */
+.cm-row-alt td {
+  background-color: rgba(129, 0, 0, 0.25); /* Rouge très subtil pour PC */
+}
+
+.cm-row-dark td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Colonne Heures */
+.cm-time-cell {
+  padding: 18px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100px;
+}
+
+.cm-time-start {
+  color: #ffffff; /* On garde le jaune pour l'heure de début */
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.cm-time-end {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.cm-session-box {
+  border-bottom: 2px solid rgba(204, 0, 0, 0.3); /* Séparation rouge subtile entre les cours */
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+.cm-session-box:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.cm-session-box:hover {
+  background: rgba(204, 0, 0, 0.1);
+  transform: scale(1.02);
+}
+
+.cm-course-name {
+  color: #ffffff; /* Jaune pour le nom du cours */
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.cm-coach-name {
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+/* ── LOADER CM ── */
+.cm-loader {
+  text-align: center;
+  padding: 80px 0;
+  color: #555;
+}
+
+.cm-spinner {
+  width: 40px; height: 40px;
+  border: 3px solid rgba(255,255,255,0.08);
+  border-top-color: #cc0000;
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Scrollbar Style CM */
+.cm-table-container::-webkit-scrollbar { height: 6px; }
+.cm-table-container::-webkit-scrollbar-thumb {
+  background: #cc0000;
+  border-radius: 10px;
+}

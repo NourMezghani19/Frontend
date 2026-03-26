@@ -33,12 +33,20 @@ import { AdminNavbarComponent } from '@shared/navbar/navbar.component';
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { NavbarComponent } from './membre/navbar/navbar.component';
+import { CreateCoursComponent } from './superadmin/create-cours/create-cours.component';
+import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.component';
+import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
+import { ListeCoursComponentsuper } from './superadmin/liste-cours/liste-cours.component';
 
 import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
 import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
 import { ListCoachComponent } from './membre/list-coach/list-coach.component';
+import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
+import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-sessions-sa.component';
+import { PlanifierSessionSaComponent } from './superadmin/planifier-session-sa/planifier-session-sa.component';
+import { PlanningMembreComponent } from './membre/planning/planning.component';
 
 
 @NgModule({
@@ -48,7 +56,9 @@ import { ListCoachComponent } from './membre/list-coach/list-coach.component';
     UnauthorizedComponent,
     SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
     AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, EmploiDuTempsComponent, ListCoachComponent
+    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, ListeCoursComponent,
+    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, SessionsDisponiblesComponent ,ListeCoursComponentsuper, ListeSessionsSaComponent, PlanifierSessionSaComponent, PlanningMembreComponent,
+    EmploiDuTempsComponent, ListCoachComponent
   ],
   imports: [
     BrowserModule,

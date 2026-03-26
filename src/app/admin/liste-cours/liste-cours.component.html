@@ -1,0 +1,98 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="gym-page">
+  
+  <div class="gym-content">
+    
+    
+    <div *ngIf="toast" class="toast" [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'">
+      {{ toastMsg }}
+    </div>
+
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">Liste des Cours</h1>
+        <p class="td-sub">Configurez les disciplines disponibles au club</p>
+      </div>
+      
+    </div>
+
+    <div class="search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="search" 
+        (input)="charger()"
+        class="search-input" 
+        placeholder="Rechercher par nom...">
+      
+      <select [(ngModel)]="filtreGenre" (change)="charger()" class="genre-select">
+        <option value="">Tous les genres</option>
+        <option value="0">🟢 Mixte</option>
+        <option value="1">🔵 Hommes</option>
+        <option value="2">🔴 Femmes</option>
+      </select>
+    </div>
+
+    <div class="glass-card">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner" style="padding: 0;">
+        
+        <div *ngIf="loading" class="loader">
+          <span class="spinner"></span>
+          <span>Chargement du catalogue...</span>
+        </div>
+
+        <table *ngIf="!loading && cours.length > 0" class="gym-table">
+          <thead>
+            <tr>
+              <th>Discipline</th>
+              <th>Genre</th>
+              <th>Capacité</th>
+              <th>Statut</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of cours">
+              <td>
+                <div class="td-main">{{ c.nom }}</div>
+            <div class="td-sub">
+              {{ c.description | slice:0:50 }}
+              {{ (c.description?.length ?? 0) > 50 ? '...' : '' }}
+            </div>        
+                </td>
+              <td>
+                <span class="genre-badge" [ngClass]="genreBadgeClass(c.genre)">
+                  {{ genreText(c.genre) }}
+                </span>
+              </td>
+              <td>
+                <div class="td-main">{{ c.capaciteMax }} pers.</div>
+                <div class="td-sub">{{ c.dureeMinutes }} minutes</div>
+              </td>
+              <td>
+                <span [class]="c.actif ? 'badge-active' : 'badge-inactive'">
+                  {{ c.actif ? 'Actif' : 'Inactif' }}
+                </span>
+              </td>
+              <td style="text-align: right; white-space: nowrap;">
+                <button (click)="voirSessions(c)" class="btn-sessions">
+                  <i class="far fa-calendar-alt"></i> Sessions
+                </button>
+              
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!loading && cours.length === 0" class="empty-state">
+          <div class="empty-icon">🏋️‍♂️</div>
+          <p>Aucun cours ne correspond à votre recherche.</p>
+          <button (click)="search=''; filtreGenre=''; charger()" class="btn-ghost">Réinitialiser</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+

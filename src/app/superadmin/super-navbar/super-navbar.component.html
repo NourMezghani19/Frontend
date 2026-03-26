@@ -37,6 +37,27 @@
     
   </div>
 
+    <a routerLink="/superadmin/cours"
+       routerLinkActive="dropdown-active"
+       [routerLinkActiveOptions]="{exact:true}"
+       class="dropdown-item">
+      <mat-icon>list</mat-icon>
+      <span class="link-text">Liste des cours</span>   
+    </a>
+    <a routerLink="/superadmin/cours/create"
+       routerLinkActive="dropdown-active"
+       class="dropdown-item">
+      <mat-icon>add_circle_outline</mat-icon>
+      <span class="link-text">Nouveau cours</span>   
+    </a>
+    <a routerLink="/superadmin/sessions/planifier"
+       routerLinkActive="dropdown-active"
+       class="dropdown-item">
+      <mat-icon>event</mat-icon>
+      <span class="link-text">Planifier une session</span>   
+    </a>
+ 
+    
   <div class="nav-right">
     <span class="current-user">
       <mat-icon>account_circle</mat-icon>
@@ -47,5 +68,6 @@
       <span class="logout-text">Déconnexion</span>
     </button>
   </div>
+
 
 </nav>

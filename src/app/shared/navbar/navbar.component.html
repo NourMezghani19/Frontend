@@ -1,3 +1,4 @@
+<!-- navbar.component.html -->
 <header class="topbar">
 
   <div class="topbar-left">
@@ -12,6 +13,7 @@
 
     <nav class="topbar-nav">
 
+      <!-- ── Sprint 1 ── -->
       <a routerLink="/admin/dashboard"
          routerLinkActive="nav-active"
          [routerLinkActiveOptions]="{ exact: true }"
@@ -28,8 +30,13 @@
       <a routerLink="/admin/membres/create"
          routerLinkActive="nav-active"
          class="nav-link nav-link-new">
-        + Nouveau membre 
+        + Nouveau membre
       </a>
+       <a routerLink="/admin/cours"
+             routerLinkActive="nav-active"
+             class="nav-link">
+            Liste des cours
+          </a>
 
     </nav>
   </div>

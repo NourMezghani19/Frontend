@@ -1,0 +1,91 @@
+<app-navbar></app-navbar>
+
+<div class="cm-page">
+  <div class="cm-content">
+    
+    <div class="g-alert alert-ok" *ngIf="toast === 'ok'" style="margin-bottom: 20px;">
+      <div class="g-dot"></div> {{ toastMsg }}
+    </div>
+    <div class="g-alert alert-err" *ngIf="toast === 'err' || error" style="margin-bottom: 20px;">
+      <div class="g-dot"></div> {{ toastMsg || error }}
+    </div>
+
+    <header class="cm-header">
+      <h1 class="cm-title">Sessions <span style="color: #cc0000; -webkit-text-fill-color: initial;">Disponibles</span></h1>
+      <p class="cm-sub">Réservez votre prochain entraînement en un clic</p>
+    </header>
+
+    <div class="cm-search-bar">
+      <input 
+        type="text" 
+        [(ngModel)]="search" 
+        class="cm-input" 
+        placeholder="Rechercher un sport ou un coach...">
+      
+      <button class="cm-btn-red" (click)="$event.preventDefault()">
+        Rechercher
+      </button>
+      
+      <button *ngIf="search" (click)="search = ''" class="cm-btn-ghost">
+        Réinitialiser
+      </button>
+    </div>
+
+    <div class="cm-loader" *ngIf="loading">
+      <div class="cm-spinner"></div>
+      <p>Recherche des meilleures sessions...</p>
+    </div>
+
+    <div class="cm-empty" *ngIf="!loading && sessionsFiltrees.length === 0">
+      <p>Aucune session disponible pour le moment.</p>
+    </div>
+
+    <div class="cm-grid" *ngIf="!loading">
+      
+      <div class="cm-card" *ngFor="let s of sessionsFiltrees">
+        <div class="cm-card-stripe"></div>
+        
+        <div class="cm-card-body">
+          <div class="cm-card-top">
+            <h2 class="cm-card-title">{{ s.coursNom }}</h2>
+            <span class="cm-badge-genre">{{ s.coursGenreLabel }}</span>
+          </div>
+
+          <p class="cm-card-desc" [style.color]="s.placesDisponibles < 5 ? '#cc0000' : '#666'">
+            {{ s.placesDisponibles }} places restantes
+          </p>
+
+          <div class="cm-card-infos">
+            <div class="cm-info-item">
+              <span class="cm-info-icon">👤</span>
+              <span>Coach: <strong>{{ s.coachPrenom }} {{ s.coachNom }}</strong></span>
+            </div>
+            <div class="cm-info-item">
+              <span class="cm-info-icon">📅</span>
+<span>{{ s.jourSemaine }}</span>
+            </div>
+           <div class="cm-info-item">
+  <span class="cm-info-icon">⏰</span>
+  <span style="color: #fff; font-weight: 600;">
+    {{ s.heureDebut }} — {{ s.heureFin }}
+  </span>
+</div>
+        </div>
+
+        <div class="cm-card-footer">
+          <button 
+            class="cm-btn-detail" 
+            [disabled]="s.placesDisponibles <= 0 || reservingId === s.id"
+            (click)="reserver(s)">
+            
+            <span *ngIf="reservingId === s.id" class="cm-spinner" style="width: 14px; height: 14px; margin: 0 8px 0 0; display: inline-block; vertical-align: middle;"></span>
+            
+            {{ reservingId === s.id ? 'RÉSERVATION...' : (s.placesDisponibles > 0 ? 'RÉSERVER MA PLACE' : 'SESSION COMPLÈTE') }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
