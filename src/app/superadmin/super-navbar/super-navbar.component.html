@@ -44,17 +44,17 @@
       <mat-icon>list</mat-icon>
       <span class="link-text">Liste des cours</span>   
     </a>
-    <a routerLink="/superadmin/cours/create"
-       routerLinkActive="dropdown-active"
-       class="dropdown-item">
-      <mat-icon>add_circle_outline</mat-icon>
-      <span class="link-text">Nouveau cours</span>   
-    </a>
     <a routerLink="/superadmin/sessions/planifier"
        routerLinkActive="dropdown-active"
        class="dropdown-item">
       <mat-icon>event</mat-icon>
       <span class="link-text">Planifier une session</span>   
+    </a>    
+    <a routerLink="/superadmin/emploi-du-temps"
+      routerLinkActive="dropdown-active"
+      [routerLinkActiveOptions]="{exact:true}">
+      <mat-icon>calendar_month</mat-icon>
+      <span class="link-text">Emploi du Temps</span>
     </a>
  
     

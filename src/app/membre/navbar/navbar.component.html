@@ -1,6 +1,6 @@
 <nav class="cpf-nav" *ngIf="role === 'Membre'">
 
-  <!-- LEFT : Logo CPF Gym -->
+  <!-- LEFT : Logo -->
   <div class="cpf-logo">
     <img src="assets/logo.jpeg" alt="CPF Gym" class="cpf-logo-img" />
   </div>
@@ -49,28 +49,83 @@
     </li>
   </ul>
 
-  <!-- RIGHT : Avatar/Photo + Déconnexion -->
+  <!-- RIGHT -->
   <div class="cpf-right">
 
-    <!-- Avatar cliquable → profil -->
+    <!-- 🔔 CLOCHE NOTIFICATIONS -->
+    <div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
+
+      <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
+        🔔
+        <span class="cpf-badge" *ngIf="nonLuesCount > 0">
+          {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
+        </span>
+      </button>
+
+      <!-- PANEL -->
+      <div class="cpf-notif-panel" *ngIf="showNotifPanel">
+
+        <!-- Header panel -->
+        <div class="cpf-notif-header">
+          <span class="cpf-notif-title">Notifications</span>
+          <button
+            class="cpf-notif-tout-lire"
+            *ngIf="nonLuesCount > 0"
+            (click)="toutMarquerLu()">
+            Tout marquer lu
+          </button>
+        </div>
+
+        <!-- Liste -->
+        <div class="cpf-notif-list">
+
+          <div *ngIf="notifications.length === 0" class="cpf-notif-empty">
+            Aucune notification
+          </div>
+
+          <!-- ✅ CLIC sur la notification → navigue vers détail réservation -->
+          <div
+            *ngFor="let n of notifications"
+            class="cpf-notif-item cpf-notif-item--clickable"
+            [class.cpf-notif-unread]="!n.lue"
+            (click)="ouvrirDetailNotification(n, $event)">
+
+            <!-- Icône selon type -->
+            <span class="cpf-notif-ico">
+              {{ n.type === 'RESERVATION' ? '✅' : '❌' }}
+            </span>
+
+            <div class="cpf-notif-body">
+              <div class="cpf-notif-item-title">{{ n.titre }}</div>
+              <div class="cpf-notif-item-contenu">{{ n.contenu }}</div>
+              <div class="cpf-notif-item-date">
+                {{ n.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
+              </div>
+            </div>
+
+            <!-- Point non lue -->
+            <span class="cpf-notif-dot" *ngIf="!n.lue"></span>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Avatar -->
     <div class="cpf-avatar"
          routerLink="/membre/profil"
          routerLinkActive="cpf-avatar--active"
          title="Mon Profil">
-
-      <!-- ✅ Photo de profil si elle existe -->
       <img *ngIf="photoUrl"
            [src]="photoUrl"
            alt="Photo de profil"
            class="cpf-avatar-img"
            (error)="onPhotoError()" />
-
-      <!-- ✅ Initiales si pas de photo -->
       <span *ngIf="!photoUrl">{{ initiales }}</span>
-
     </div>
 
-    <!-- Bouton Déconnexion -->
+    <!-- Déconnexion -->
     <button (click)="logout()" class="cpf-btn-logout">Déconnexion</button>
 
   </div>

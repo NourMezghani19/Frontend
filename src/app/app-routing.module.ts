@@ -4,6 +4,7 @@ import { AuthGuard } from '../guards/auth.guard';
 import { RoleGuard } from '../guards/role.guard';
 import { LoginComponent } from './login/login.component';
 import { UnauthorizedComponent } from './shared/unauthorized/unauthorized.component';
+
 //////-----super admin------/////////
 import { CreateAdminComponent } from './superadmin/create-admin/create-admin.component';
 import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
@@ -12,12 +13,11 @@ import { SuperListComponent } from './superadmin/super-list/super-list.component
 import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
-import { CreateCoursComponent } from './superadmin/create-cours/create-cours.component';
-import { ListeCoursComponentsuper } from './superadmin/liste-cours/liste-cours.component';
-import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
+import { CreateCoursComponent } from './superadmin/cours/create-cours/create-cours.component';
+import { ListeCoursComponentsuper } from './superadmin/cours/liste-cours/liste-cours.component';
+import { PlanifierSessionSaComponent } from './superadmin/sessions_cours/planifier-session-sa/planifier-session-sa.component';
+import { ListeSessionsSaComponent } from './superadmin/sessions_cours/planifier-session-sa/liste-sessions-sa/liste-sessions-sa.component';
 
-//////-----admin------/////////
-import { HomeRedirectGuard } from '../guards/home-redirect.guard';
 
 /////////---admin----/////////////////
 
@@ -26,15 +26,21 @@ import { MembresListComponent } from './admin/membres-list/membres-list.componen
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
 import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
 import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.component';
-import { PlanifierSessionSaComponent } from './superadmin/planifier-session-sa/planifier-session-sa.component';
+
 /////-----membre---////////////////
+
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
-import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-sessions-sa.component';
-import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
-import { PlanningMembreComponent } from './membre/planning/planning.component';
 
+
+import { PlanningMembreComponent } from './membre/planning/planning.component';
+import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
+import { ReservationDetailComponent } from './membre/reservation-detail/reservation-detail.component';
+
+import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
+import { ListCoachComponent } from './membre/list-coach/list-coach.component';
+import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
 const routes: Routes = [
   { path: '',      canActivate: [HomeRedirectGuard], component: LoginComponent },
   { path: 'login', canActivate: [HomeRedirectGuard], component: LoginComponent },
@@ -98,11 +104,13 @@ const routes: Routes = [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
       { path: 'profil',         component: ProfilComponent },
       { path: 'edit',           component: EditProfilComponent },
-      { path: 'change-password', component: ChangePasswordComponent },
+      { path: 'change-password', component: ChangePasswordComponent },      
       { path: 'sessions-disponibles', component: SessionsDisponiblesComponent },
       { path: 'planning', component: PlanningMembreComponent },
 
+      { path: 'list-coach', component: ListCoachComponent },
 
+      { path: 'detail-reservation/:id', component: ReservationDetailComponent }
     ]
   },
   

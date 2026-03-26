@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ListeCoursComponentsuper } from './liste-cours.component';
 
-describe('ListeCoursComponent', () => {
+describe('ListeCoursComponentsuper', () => {
   let component: ListeCoursComponentsuper;
   let fixture: ComponentFixture<ListeCoursComponentsuper>;
 

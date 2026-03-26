@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http'; // Ajouté
-import { CoursService } from '../../../services/cours.service';
-import { Cours } from '../../../models/cours.model';
+import { CoursService } from '../../../../services/cours.service';
+import { Cours } from '../../../../models/cours.model';
 
 @Component({
   selector:    'app-liste-cours',
