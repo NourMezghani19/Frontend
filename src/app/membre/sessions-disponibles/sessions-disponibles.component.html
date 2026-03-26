@@ -12,7 +12,6 @@
 
     <header class="cm-header">
       <h1 class="cm-title">Sessions <span style="color: #cc0000; -webkit-text-fill-color: initial;">Disponibles</span></h1>
-      <p class="cm-sub">Réservez votre prochain entraînement en un clic</p>
     </header>
 
     <div class="cm-search-bar">
@@ -56,19 +55,24 @@
           </p>
 
           <div class="cm-card-infos">
-            <div class="cm-info-item">
-              <span class="cm-info-icon">👤</span>
-              <span>Coach: <strong>{{ s.coachPrenom }} {{ s.coachNom }}</strong></span>
-            </div>
-            <div class="cm-info-item">
-              <span class="cm-info-icon">📅</span>
-<span>{{ s.jourSemaine }}</span>
-            </div>
-           <div class="cm-info-item">
-  <span class="cm-info-icon">⏰</span>
-  <span style="color: #fff; font-weight: 600;">
-    {{ s.heureDebut }} — {{ s.heureFin }}
-  </span>
+  
+  <div class="cm-info-item">
+    <mat-icon class="cm-info-icon">person</mat-icon>
+    <span>Coach: <strong>{{ s.coachPrenom }} {{ s.coachNom }}</strong></span>
+  </div>
+
+  <div class="cm-info-item">
+    <mat-icon class="cm-info-icon">event</mat-icon>
+    <span>{{ s.jourSemaine }}</span>
+  </div>
+
+  <div class="cm-info-item">
+    <mat-icon class="cm-info-icon">schedule</mat-icon>
+    <span class="cm-time-range">
+      {{ s.heureDebut }} — {{ s.heureFin }}
+    </span>
+  </div>
+
 </div>
         </div>
 

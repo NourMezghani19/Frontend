@@ -12,8 +12,8 @@ import { SuperListComponent } from './superadmin/super-list/super-list.component
 import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coachs.component';
 import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
 import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
-import { CreateCoursComponent } from './superadmin/create-cours/create-cours.component';
-import { ListeCoursComponentsuper } from './superadmin/liste-cours/liste-cours.component';
+import { CreateCoursComponent } from './superadmin/cours/create-cours/create-cours.component';
+import { ListeCoursComponentsuper } from './superadmin/cours/liste-cours/liste-cours.component';
 
 /////////---admin----/////////////////
 
@@ -22,12 +22,12 @@ import { MembresListComponent } from './admin/membres-list/membres-list.componen
 import { CreateMembreComponent } from './admin/create-membre/create-membre.component';
 import { ListeCoursComponent } from './admin/liste-cours/liste-cours.component';
 import { ListeSessionsComponent } from './admin/liste-sessions/liste-sessions.component';
-import { PlanifierSessionSaComponent } from './superadmin/planifier-session-sa/planifier-session-sa.component';
+import { PlanifierSessionSaComponent } from './superadmin/sessions_cours/planifier-session-sa/planifier-session-sa.component';
 /////-----membre---////////////////
 import { ProfilComponent } from './membre/profil/profil.component';
 import { EditProfilComponent } from './membre/edit-profil/edit-profil.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
-import { ListeSessionsSaComponent } from './superadmin/liste-sessions-sa/liste-sessions-sa.component';
+import { ListeSessionsSaComponent } from './superadmin/sessions_cours/planifier-session-sa/liste-sessions-sa/liste-sessions-sa.component';
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
 import { PlanningMembreComponent } from './membre/planning/planning.component';
 

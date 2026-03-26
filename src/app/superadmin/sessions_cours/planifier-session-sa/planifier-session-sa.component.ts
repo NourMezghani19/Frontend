@@ -2,10 +2,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { CoursService } from '../../../services/cours.service';
-import { CoachService } from '../../../services/coach.service';
-import { Cours, PlanifierSessionDto } from '../../../models/cours.model';
-import { Coach } from '../../../models/coach.model';
+import { CoursService } from '../../../../services/cours.service';
+import { CoachService } from '../../../../services/coach.service';
+import { Cours, PlanifierSessionDto } from '../../../../models/cours.model';
+import { Coach } from '../../../../models/coach.model';
 
 @Component({
   selector:    'app-planifier-session-sa',
