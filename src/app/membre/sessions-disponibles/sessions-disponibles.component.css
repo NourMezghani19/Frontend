@@ -236,3 +236,84 @@
   color: #444;
   font-size: 18px;
 }
+
+/* Styles pour la modale de confirmation */
+.cd-modal-backdrop {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+.cd-modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: #1a1a1a;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px;
+  width: 90%; max-width: 400px;
+  z-index: 1001;
+  text-align: center;
+}
+
+.cd-modal-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.cd-btn-confirm {
+  background: #cc0000;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.cd-btn-cancel {
+  background: transparent;
+  color: #888;
+  border: none;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+/* ── BOUTON RÉSERVÉ (BLOCKED) ── */
+.cm-btn-detail:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: grayscale(80%);
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: #888 !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Style spécifique pour renforcer l'aspect "Déjà réservé" */
+.btn-reserve-bloque {
+  pointer-events: none; /* Empêche le clic même si le disabled bugge */
+  background: rgba(0, 255, 0, 0.05) !important;
+  color: #4caf50 !important;
+  border-color: rgba(76, 175, 80, 0.3) !important;
+}
+
+/* Animation fluide pour le changement d'état */
+.cm-btn-detail {
+  transition: all 0.3s ease;
+}
+
+/* Loader spécifique dans le bouton */
+.cm-spinner-small {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  display: inline-block;
+}

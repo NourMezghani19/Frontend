@@ -1,7 +1,9 @@
 import { Component, OnInit } from "@angular/core";
 import { CoursService } from "@services/cours.service";
+import { ReservationService } from "@services/reservation.service";
+import { AuthService } from "@services/auth.service";
 import { SessionCours } from "@models/cours.model";
-//import { ReservationService } from "@services/reservation.service";
+import { CreateReservationDto } from "@models/reservation.model";
 
 @Component({
     selector:    "app-sessions-disponibles",
@@ -10,72 +12,125 @@ import { SessionCours } from "@models/cours.model";
 })
 export class SessionsDisponiblesComponent implements OnInit {
 
-    sessions:     SessionCours[] = [];
-    loading      = true;
-    reservingId:  number | null = null; // Renommé pour clarté
-    toast:        "ok" | "err" | null = null;
-    toastMsg     = "";
-    error:        string | null = null; 
-
-    search       = "";
+    sessions:           SessionCours[] = [];
+    mesReservationsIds: number[] = []; // Stocke les IDs des sessions déjà réservées
+    loading             = true;
+    reserving           = false; 
+    showModal           = false;
+    selectedSession:    SessionCours | null = null;
+    
+    toast:              "ok" | "err" | null = null;
+    toastMsg            = "";
+    error:              string | null = null;
+    search              = "";
 
     constructor(
         private coursSvc: CoursService,
-       // private resaSvc:  ReservationService
+        private resaSvc:  ReservationService,
+        private authSvc:  AuthService
     ) {}
 
-    ngOnInit(): void { 
-        this.charger(); 
+    ngOnInit(): void {
+        this.charger();
+        this.chargerMesReservations(); // Charger l'historique au démarrage
     }
 
     charger(): void {
         this.loading = true;
         this.coursSvc.getSessionsDisponibles().subscribe({
-            next:  r  => { 
-                this.sessions = r; 
-                this.loading = false; 
+            next: r => {
+                this.sessions = r.filter(
+                    s => s.statut === 'Planifié' || s.statut === 'Planifie'
+                );
+                this.loading  = false;
             },
-            error: () => { 
-                this.loading = false; 
+            error: err => {
+                this.loading = false;
                 this.showToast("err", "Impossible de charger les sessions");
             }
         });
     }
 
-    // Utilisation d'un getter pour le filtrage temps réel
+    // Récupère les sessions déjà réservées par l'utilisateur pour bloquer les boutons
+    chargerMesReservations(): void {
+        this.resaSvc.getMesReservations().subscribe({
+            next: (resas) => {
+                this.mesReservationsIds = resas.map(r => r.sessionId);
+            },
+            error: () => console.error("Erreur lors de la vérification des réservations")
+        });
+    }
+
+    // Vérifie si une session est déjà réservée
+    estDejaReserve(sessionId: number): boolean {
+        return this.mesReservationsIds.includes(sessionId);
+    }
+
     get sessionsFiltrees(): SessionCours[] {
         if (!this.search.trim()) return this.sessions;
         const s = this.search.toLowerCase();
-        return this.sessions.filter(sess => 
-            sess.coursNom.toLowerCase().includes(s) || 
-            sess.coachNom.toLowerCase().includes(s) ||
-             sess.coachPrenom.toLowerCase().includes(s) 
-
+        return this.sessions.filter(sess =>
+            sess.coursNom.toLowerCase().includes(s)    ||
+            sess.coachNom.toLowerCase().includes(s)    ||
+            sess.coachPrenom.toLowerCase().includes(s)
         );
     }
 
-    reserver(session: SessionCours): void {
-        if (this.reservingId) return; // Empêche le double clic
-
-        this.reservingId = session.id;
-        /*this.resaSvc.reserver({ sessionId: session.id }).subscribe({
-            next: () => {
-                session.placesDisponibles--;
-                this.reservingId = null;
-                this.showToast("ok", `Réservation confirmée pour ${session.coursNom}`);
-                // Optionnel: rafraîchir la liste si vous voulez masquer les sessions pleines
-                // this.charger(); 
-            },
-            error: e => {
-                this.reservingId = null;
-                const msg = e.error?.message || "Erreur lors de la réservation";
-                this.showToast("err", msg);
-            }
-        });*/
+    // --- LOGIQUE MODALE ---
+    ouvrirModal(session: SessionCours): void {
+        if (this.estDejaReserve(session.id)) return; // Sécurité supplémentaire
+        this.selectedSession = session;
+        this.showModal = true;
     }
 
-    private showToast(type: "ok" | "err", msg: string) {
-        this.toast = type;
+    fermerModal(): void {
+        this.showModal = false;
+        this.selectedSession = null;
+    }
+
+    // --- LOGIQUE RÉSERVATION ---
+    reserver(): void {
+        if (!this.selectedSession) return;
+
+        const user = this.authSvc.getCurrentUser();
+        if (!user) {
+            this.showToast("err", "Utilisateur non connecté");
+            this.fermerModal();
+            return;
+        }
+
+        const sessionId = this.selectedSession.id;
+        const sessionNom = this.selectedSession.coursNom;
+
+        this.reserving = true;
+        this.fermerModal(); 
+
+        const dto: CreateReservationDto = {
+            sessionId: sessionId,
+            membreId:  user.userId
+        };
+
+        this.resaSvc.effectuer(dto).subscribe({
+            next: () => {
+                // 1. Mise à jour locale des places
+                const s = this.sessions.find(x => x.id === sessionId);
+                if (s) s.placesDisponibles--;
+
+                // 2. Bloquer le bouton instantanément
+                this.mesReservationsIds.push(sessionId);
+
+                this.reserving = false;
+                this.showToast("ok", `✅ Réservation confirmée pour ${sessionNom}`);
+            },
+            error: e => {
+                this.reserving = false;
+                this.showToast("err", e.error?.message || "❌ Erreur lors de la réservation");
+            }
+        });
+    }
+
+    private showToast(type: "ok" | "err", msg: string): void {
+        this.toast    = type;
         this.toastMsg = msg;
         setTimeout(() => this.toast = null, 4000);
     }

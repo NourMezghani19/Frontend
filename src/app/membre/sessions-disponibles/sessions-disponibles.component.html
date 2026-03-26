@@ -76,20 +76,43 @@
 </div>
         </div>
 
-        <div class="cm-card-footer">
-          <button 
-            class="cm-btn-detail" 
-            [disabled]="s.placesDisponibles <= 0 || reservingId === s.id"
-            (click)="reserver(s)">
-            
-            <span *ngIf="reservingId === s.id" class="cm-spinner" style="width: 14px; height: 14px; margin: 0 8px 0 0; display: inline-block; vertical-align: middle;"></span>
-            
-            {{ reservingId === s.id ? 'RÉSERVATION...' : (s.placesDisponibles > 0 ? 'RÉSERVER MA PLACE' : 'SESSION COMPLÈTE') }}
-          </button>
-        </div>
+          <div class="cm-card-footer">
+            <button 
+              class="cm-btn-detail" 
+              [disabled]="s.placesDisponibles <= 0 || reserving || estDejaReserve(s.id)"
+              [class.btn-reserve-bloque]="estDejaReserve(s.id)"
+              (click)="ouvrirModal(s)">
+              
+              <span *ngIf="!reserving">
+                <ng-container *ngIf="estDejaReserve(s.id)">✅ Déjà réservé</ng-container>
+                <ng-container *ngIf="!estDejaReserve(s.id)">
+                    {{ s.placesDisponibles === 0 ? 'Session complète' : 'Réserver cette session' }}
+                </ng-container>
+              </span>
 
+              <span *ngIf="reserving" class="cm-spinner-small"></span>
+            </button>
+          </div>
       </div>
     </div>
 
+  </div>
+</div>
+
+
+<div class="cd-modal-backdrop" *ngIf="showModal" (click)="fermerModal()"></div>
+
+<div class="cd-modal" *ngIf="showModal" (click)="$event.stopPropagation()">
+  <div class="cd-modal-icon">🎯</div>
+  <h2 class="cd-modal-title">Confirmer la réservation</h2>
+
+  <div class="cd-modal-infos" *ngIf="selectedSession">
+
+  <div class="cd-modal-actions">
+    <button class="cd-btn-cancel" (click)="fermerModal()">Annuler</button>
+    <button class="cd-btn-confirm" (click)="reserver()" [disabled]="reserving">
+       <span *ngIf="!reserving">✅ Confirmer</span>
+       <span *ngIf="reserving" class="cm-spinner" style="width:14px; height:14px; margin:0;"></span>
+    </button>
   </div>
 </div>
