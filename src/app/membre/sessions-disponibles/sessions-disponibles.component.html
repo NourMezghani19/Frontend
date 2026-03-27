@@ -2,114 +2,130 @@
 
 <div class="cm-page">
   <div class="cm-content">
-    
-    <div class="g-alert alert-ok" *ngIf="toast === 'ok'" style="margin-bottom: 20px;">
-      <div class="g-dot"></div> {{ toastMsg }}
+    <div class="g-alert alert-ok" *ngIf="toast === 'ok'">
+      <div class="g-dot"></div>
+      {{ toastMsg }}
     </div>
-    <div class="g-alert alert-err" *ngIf="toast === 'err'" style="margin-bottom: 20px;">
-      <div class="g-dot"></div> {{ toastMsg }}
+    <div class="g-alert alert-err" *ngIf="toast === 'err'">
+      <div class="g-dot"></div>
+      {{ toastMsg }}
     </div>
 
     <header class="cm-header">
-      <h1 class="cm-title">Sessions <span style="color: #cc0000; -webkit-text-fill-color: initial;">Disponibles</span></h1>
+      <h1 class="cm-title">
+        Sessions <span style="color: #cc0000">Disponibles</span>
+      </h1>
     </header>
 
     <div class="cm-search-bar">
-      <input 
-        type="text" 
-        [(ngModel)]="ngModelSearch" 
-        (input)="search = ngModelSearch"
-        class="cm-input" 
-        placeholder="Rechercher un sport ou un coach...">
-      
+      <input
+        type="text"
+        [(ngModel)]="search"
+        class="cm-input"
+        placeholder="Rechercher..."
+      />
       <button class="cm-btn-red">Rechercher</button>
-      
-      <button *ngIf="search" (click)="search = ''; ngModelSearch = ''" class="cm-btn-ghost">
-        Réinitialiser
-      </button>
-    </div>
-
-    <div class="cm-loader" *ngIf="loading">
-      <div class="cm-spinner"></div>
-      <p>Recherche des meilleures sessions...</p>
-    </div>
-
-    <div class="cm-empty" *ngIf="!loading && sessionsFiltrees.length === 0">
-      <p>Aucune session disponible pour le moment.</p>
     </div>
 
     <div class="cm-grid" *ngIf="!loading">
       <div class="cm-card" *ngFor="let s of sessionsFiltrees">
         <div class="cm-card-stripe"></div>
-        
         <div class="cm-card-body">
           <div class="cm-card-top">
             <h2 class="cm-card-title">{{ s.coursNom }}</h2>
             <span class="cm-badge-genre">{{ s.coursGenreLabel }}</span>
           </div>
 
-          <p class="cm-card-desc" [style.color]="s.placesDisponibles < 5 ? '#cc0000' : '#666'">
+          <p
+            class="cm-card-desc"
+            [style.color]="s.placesDisponibles < 5 ? '#cc0000' : '#666'"
+          >
             {{ s.placesDisponibles }} places restantes
           </p>
 
           <div class="cm-card-infos">
             <div class="cm-info-item">
-              <mat-icon class="cm-info-icon">person</mat-icon>
-              <span>Coach: <strong>{{ s.coachPrenom }} {{ s.coachNom }}</strong></span>
+              <mat-icon>person</mat-icon> Coach:
+              <strong>{{ s.coachPrenom }} {{ s.coachNom }}</strong>
             </div>
-
             <div class="cm-info-item">
-              <mat-icon class="cm-info-icon">event</mat-icon>
-              <span>{{ s.jourSemaine }}</span>
+              <mat-icon>event</mat-icon> {{ s.jourSemaine }}
             </div>
-
             <div class="cm-info-item">
-              <mat-icon class="cm-info-icon">schedule</mat-icon>
-              <span class="cm-time-range">
-                {{ s.heureDebut }} — {{ s.heureFin }}
-              </span>
+              <mat-icon>schedule</mat-icon> {{ s.heureDebut }} —
+              {{ s.heureFin }}
             </div>
           </div>
-        </div>
 
-        <div class="cm-card-footer">
-          <button 
-            class="cm-btn-detail" 
-            [disabled]="s.placesDisponibles <= 0 || reserving || estDejaReserve(s.id)"
-            [class.btn-reserve-bloque]="estDejaReserve(s.id)"
-            (click)="ouvrirModal(s)">
-            
-            <span *ngIf="!reserving">
-              <ng-container *ngIf="estDejaReserve(s.id)">✅ Réservé</ng-container>
-              <ng-container *ngIf="!estDejaReserve(s.id)">
-                {{ s.placesDisponibles === 0 ? 'Complet' : 'Réserver' }}
-              </ng-container>
-            </span>
+          <div class="cm-card-footer">
+            <ng-container *ngIf="!estDejaReserve(s.id)">
+              <button
+                class="btn-reserver"
+                [disabled]="s.placesDisponibles === 0 || reserving"
+                (click)="demanderReservation(s)"
+              >
+                {{ s.placesDisponibles === 0 ? "Complet" : "Réserver" }}
+              </button>
+            </ng-container>
 
-            <span *ngIf="reserving && selectedSession?.id === s.id" class="cm-spinner-small"></span>
-          </button>
+            <ng-container *ngIf="estDejaReserve(s.id)">
+              <div
+                style="
+                  display: flex;
+                  gap: 8px;
+                  align-items: center;
+                  width: 100%;
+                "
+              >
+                <ng-container
+                  *ngIf="getStatutReservation(s.id) === 'confirmee'"
+                >
+                  <span class="btn-reserve-confirme" style="flex: 1"
+                    > Confirmée</span
+                  >
+                  <button
+                    class="cm-btn-annuler-confirme"
+                    (click)="annulerRapide(s.id)"
+                    title="Se désister"
+                  >
+                    <mat-icon>logout</mat-icon>
+                  </button>
+                </ng-container>
+
+                <ng-container
+                  *ngIf="getStatutReservation(s.id) === 'en_attente'"
+                >
+                  <span class="btn-reserve-bloque" style="flex: 1"
+                    > En Attente</span
+                  >
+                  <button
+                    class="cm-btn-annuler-quick"
+                    (click)="annulerRapide(s.id)"
+                    title="Annuler"
+                  >
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </ng-container>
+
+                <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
+                  <span
+                    class="status-pill rejetee"
+                    style="
+                      color: #dc2626;
+                      font-weight: bold;
+                      font-size: 0.9em;
+                      flex: 1;
+                    "
+                  >
+                    Refusée par l'admin
+                  </span>
+                 
+                </ng-container>
+              </div>
+            </ng-container>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="cd-modal-backdrop" *ngIf="showModal" (click)="fermerModal()"></div>
-
-<div class="cd-modal" *ngIf="showModal" (click)="$event.stopPropagation()">
-  <div class="cd-modal-icon">🎯</div>
-  <h2 class="cd-modal-title">Confirmer la réservation</h2>
-
-  <div class="cd-modal-content" *ngIf="selectedSession">
-    <p>Voulez-vous réserver votre place pour le cours de <strong>{{ selectedSession.coursNom }}</strong> ?</p>
-    <p class="cd-modal-subtext">Prévu le {{ selectedSession.jourSemaine }} à {{ selectedSession.heureDebut }}.</p>
-  </div>
-
-  <div class="cd-modal-actions">
-    <button class="cd-btn-cancel" (click)="fermerModal()" [disabled]="reserving">Annuler</button>
-    <button class="cd-btn-confirm" (click)="reserver()" [disabled]="reserving">
-       <span *ngIf="!reserving">✅ Confirmer</span>
-       <span *ngIf="reserving" class="cm-spinner-small" style="border-color: white; border-top-color: transparent;"></span>
-    </button>
   </div>
 </div>

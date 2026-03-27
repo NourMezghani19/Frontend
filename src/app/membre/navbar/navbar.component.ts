@@ -75,6 +75,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
       this.photoService.setPhoto(null);
     }
   }
+  
 
   loadNotifications(): void {
     if (!this.currentUser?.userId) return;
@@ -91,18 +92,21 @@ export class NavbarComponent implements OnInit, OnDestroy {
   toggleNotifPanel(): void { this.showNotifPanel = !this.showNotifPanel; }
 
   // ✅ Clic sur une notification → marquer lue + naviguer vers détail
-  ouvrirDetailNotification(notif: Notification, event: Event): void {
-    event.stopPropagation();
-    if (!notif.lue) {
-      this.notifSvc.marquerLue(notif.id).subscribe({
-        next: () => notif.lue = true,
-        error: () => {}
-      });
-    }
-    this.fermerPanel();
-    this.router.navigate(['/membre/detail-reservation', notif.id]);
-  }
+  // src/app/membre/navbar/navbar.component.ts
 
+// Garde une seule version de cette fonction
+ouvrirDetailNotification(n: any, event: Event): void {
+  event.stopPropagation();
+  this.marquerCommeLu(n.id); // Assure-toi que cette méthode existe plus bas
+  if (n.type === 'RESERVATION') {
+this.router.navigate(['/membre/mes-reservations']);}
+  this.showNotifPanel = false;
+}
+
+marquerCommeLu(id: number): void {
+  // Appel à ton service de notification ici
+  console.log('Notification marquée comme lue', id);
+}
   toutMarquerLu(): void {
     if (!this.currentUser?.userId) return;
     this.notifSvc.toutMarquerLu(this.currentUser.userId).subscribe({

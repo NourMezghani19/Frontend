@@ -1,12 +1,21 @@
-export type StatutReservation = 'Confirmee' | 'Annulee' | 'EnAttente';
-
+export enum StatutReservation {
+  EnAttente = 'EnAttente',
+  Confirmee = 'Confirmee',
+  Annulee = 'Annulee',
+  Rejetee = 'Rejetee' // <-- Assure-toi que cette ligne existe
+}
 export interface Reservation {
-  id:              number;
-  membreId:        number;
-  sessionId:       number;
-  nomCours:        string;
+  id: number;
+  membreId: number;
+  membreNom?: string;    // Ajouté
+  membrePrenom?: string; // Ajouté
+  sessionId: number;
+  nomCours: string;
+  jourSemaine?: string;  // Ajouté
+  heureDebut?: string; 
+  heureFin?: string; 
   dateReservation: string;
-  statut:          StatutReservation;
+  statut: StatutReservation;
   placesRestantes: number;
 }
 

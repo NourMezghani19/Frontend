@@ -1,137 +1,159 @@
-import { Component, OnInit } from "@angular/core";
-import { CoursService } from "@services/cours.service";
-import { SessionCours } from "@models/cours.model";
-import { ReservationService } from "@services/reservation.service";
-import { AuthService } from "@services/auth.service";
-import { CreateReservationDto } from "@models/reservation.model";
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { CoursService } from '@services/cours.service';
+import { SessionCours } from '@models/cours.model';
+import { ReservationService } from '@services/reservation.service';
+import { AuthService } from '@services/auth.service';
+import { CreateReservationDto, Reservation } from '@models/reservation.model';
 
 @Component({
-    selector:    "app-sessions-disponibles",
-    templateUrl: "./sessions-disponibles.component.html",
-    styleUrls:   ["./sessions-disponibles.component.css"]
+  selector: 'app-sessions-disponibles',
+  templateUrl: './sessions-disponibles.component.html',
+  styleUrls: ['./sessions-disponibles.component.css'],
 })
 export class SessionsDisponiblesComponent implements OnInit {
+  sessions: SessionCours[] = [];
+  loading = true;
+  mesReservations: Reservation[] = [];
+  reserving = false;
+  toast: 'ok' | 'err' | null = null;
+  toastMsg = '';
+  search = '';
 
-    sessions:           SessionCours[] = [];
-    loading             = true;
-    mesReservationsIds: number[] = []; 
-    reserving           = false; 
-    showModal           = false; 
-    toast:              "ok" | "err" | null = null;
-    toastMsg            = "";
-    error:              string | null = null;
-    selectedSession:    SessionCours | null = null; 
+  constructor(
+    private coursSvc: CoursService,
+    private resaSvc: ReservationService,
+    private authSvc: AuthService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
-    search              = "";
-    ngModelSearch       = ""; 
+  ngOnInit(): void {
+    this.chargerToutesLesSessions();
+    this.chargerMesReservations();
+  }
 
-    constructor(
-        private coursSvc: CoursService,
-        private resaSvc:  ReservationService,
-        private authSvc:  AuthService
-    ) {}
+  // sessions-disponibles.component.ts
+// 1. Amélioration de la détection du statut
+getStatutReservation(sessionId: number): string {
+  const resa = this.mesReservations.find((r) => Number(r.sessionId) === Number(sessionId));
+  if (!resa) return '';
 
-    ngOnInit(): void { 
-        this.chargerToutesLesSessions(); // On appelle la méthode globale
-        this.chargerMesReservations(); 
-    }
+  const statutRaw = resa.statut ? resa.statut.toLowerCase().trim() : '';
+  
+  // Debug pour voir ce que le serveur envoie exactement après le rejet
+  console.log(`Session ${sessionId} - Statut Brut:`, statutRaw);
 
-    /**
-     * Force le chargement de TOUTES les sessions sans filtre de genre
-     */
-    chargerToutesLesSessions(): void {
-        this.loading = true;
-        // On utilise la méthode du service. 
-        // Note: Si ton API filtre par défaut, vérifie si getSessionsDisponibles() 
-        // peut accepter un paramètre comme (null) ou ('tous')
-        this.coursSvc.getSessionsDisponibles().subscribe({
-            next: (res) => { 
-                // Ici on stocke tout ce que le serveur renvoie
-                this.sessions = res; 
-                this.loading = false; 
-            },
-            error: (err) => { 
-                this.loading = false; 
-                console.error("Erreur chargement:", err);
-                this.showToast("err", "Impossible de charger les sessions");
-            }
-        });
-    }
+  if (statutRaw.includes('confirm') || statutRaw.includes('valid')) return 'confirmee';
+  
+  // On capture toutes les variantes de rejet/annulation
+  if (statutRaw.includes('rejet') || 
+      statutRaw.includes('refus') || 
+      statutRaw.includes('reject') || 
+      statutRaw.includes('annule')) {
+    return 'rejetee';
+  }
+  
+  return 'en_attente';
+}
 
-    chargerMesReservations(): void {
-        this.resaSvc.getMesReservations().subscribe({
-            next: (resas) => {
-                this.mesReservationsIds = resas.map(r => r.sessionId);
-            },
-            error: () => console.error("Erreur lors de la vérification des réservations")
-        });
-    }
 
-    estDejaReserve(sessionId: number): boolean {
-        return this.mesReservationsIds.includes(sessionId);
-    }
+  chargerToutesLesSessions(): void {
+    this.loading = true;
+    this.coursSvc.getSessionsDisponibles().subscribe({
+      next: (res) => {
+        this.sessions = res;
+        this.loading = false;
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.loading = false;
+        this.showToast('err', 'Impossible de charger les sessions');
+      },
+    });
+  }
 
-    // Le getter s'occupe uniquement du filtrage par texte (recherche)
-    get sessionsFiltrees(): SessionCours[] {
-        if (!this.search.trim()) return this.sessions;
-        const s = this.search.toLowerCase();
-        return this.sessions.filter(sess => 
-            sess.coursNom.toLowerCase().includes(s) || 
-            sess.coachNom.toLowerCase().includes(s) ||
-            sess.coachPrenom.toLowerCase().includes(s) 
-        );
-    }
+chargerMesReservations(): void {
+  this.resaSvc.getMesReservations().subscribe({
+    next: (resas) => {
+      // ✅ On garde tout, y compris les statuts 'rejetee'
+      this.mesReservations = resas; 
+      this.cdr.detectChanges();
+    },
+    error: () => console.error('Erreur chargement réservations'),
+  });
+}
+  estDejaReserve(sessionId: number): boolean {
+    return this.mesReservations.some((r) => Number(r.sessionId) === Number(sessionId));
+  }
 
-    fermerModal(): void {
-        this.showModal = false;
-        this.selectedSession = null;
-    }
+  get sessionsFiltrees(): SessionCours[] {
+    if (!this.search.trim()) return this.sessions;
+    const s = this.search.toLowerCase();
+    return this.sessions.filter(
+      (sess) =>
+        sess.coursNom.toLowerCase().includes(s) ||
+        sess.coachNom.toLowerCase().includes(s) ||
+        sess.coachPrenom.toLowerCase().includes(s)
+    );
+  }
 
-    ouvrirModal(session: SessionCours): void {
-        if (this.estDejaReserve(session.id)) return; 
-        this.selectedSession = session;
-        this.showModal = true;
-    }
+  demanderReservation(session: SessionCours): void {
+    const user = this.authSvc.getCurrentUser();
+    if (!user) return;
 
-    reserver(): void {
-        if (!this.selectedSession) return;
+    this.reserving = true;
+    const dto: CreateReservationDto = { sessionId: session.id, membreId: user.userId };
 
-        const user = this.authSvc.getCurrentUser();
-        if (!user) {
-            this.showToast("err", "Utilisateur non connecté");
-            this.fermerModal();
-            return;
+    this.resaSvc.effectuer(dto).subscribe({
+      next: (nouvelleResa: Reservation) => {
+        this.reserving = false;
+        if (!nouvelleResa.sessionId) nouvelleResa.sessionId = session.id;
+        this.mesReservations = [...this.mesReservations, nouvelleResa];
+        if (session.placesDisponibles > 0) session.placesDisponibles--;
+        this.showToast('ok', ' Demande envoyée !');
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.reserving = false;
+        this.showToast('err', 'Erreur lors de la réservation');
+      },
+    });
+  }
+
+  annulerRapide(sessionId: number): void {
+    const res = this.mesReservations.find((r) => Number(r.sessionId) === Number(sessionId));
+    if (!res) return;
+
+    const statut = this.getStatutReservation(sessionId);
+    let msg = "Voulez-vous annuler votre demande ?";
+    
+    if (statut === 'confirmee') msg = "Votre place est confirmée. Se désister ?";
+    if (statut === 'rejetee') msg = "Effacer cette notification de refus ?";
+
+    if (confirm(msg)) {
+      this.reserving = true;
+      this.resaSvc.annulerReservation(res.id).subscribe({
+        next: () => {
+          this.reserving = false;
+          this.showToast('ok', 'Action effectuée');
+          this.mesReservations = this.mesReservations.filter(r => r.id !== res.id);
+          
+          // On ne rend une place que si c'était confirmé
+          const session = this.sessions.find(s => s.id === sessionId);
+          if (session && statut === 'confirmee') session.placesDisponibles++;
+
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          this.reserving = false;
+          this.showToast('err', "Erreur lors de l'annulation");
         }
-
-        const sessionId = this.selectedSession.id;
-        const sessionNom = this.selectedSession.coursNom;
-
-        this.reserving = true;
-        this.fermerModal(); 
-
-        const dto: CreateReservationDto = {
-            sessionId: sessionId,
-            membreId:  user.userId
-        };
-
-        this.resaSvc.effectuer(dto).subscribe({
-            next: () => {
-                const s = this.sessions.find(x => x.id === sessionId);
-                if (s) s.placesDisponibles--;
-                this.mesReservationsIds.push(sessionId);
-                this.reserving = false;
-                this.showToast("ok", `✅ Réservation confirmée pour ${sessionNom}`);
-            },
-            error: e => {
-                this.reserving = false;
-                this.showToast("err", e.error?.message || "❌ Erreur lors de la réservation");
-            }
-        });
+      });
     }
+  }
 
-    private showToast(type: "ok" | "err", msg: string) {
-        this.toast = type;
-        this.toastMsg = msg;
-        setTimeout(() => this.toast = null, 4000);
-    }
+  private showToast(type: 'ok' | 'err', msg: string) {
+    this.toast = type;
+    this.toastMsg = msg;
+    setTimeout(() => (this.toast = null), 4000);
+  }
 }
