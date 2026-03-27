@@ -1,0 +1,93 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+    <div
+      *ngIf="toast"
+      class="toast"
+      [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'"
+    >
+      {{ toastMsg }}
+    </div>
+
+    <header class="page-hrow">
+      <div>
+        <h1 class="page-title">
+          Gestion des <span style="color: #dc2626">Réservations</span>
+        </h1>
+        <p class="td-sub">
+          Validez ou refusez les demandes d'inscription des membres
+        </p>
+      </div>
+    </header>
+
+    <div class="glass-card">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner" style="padding: 0">
+        <div class="loader" *ngIf="loading">
+          <div class="spinner"></div>
+          <span>Chargement des demandes...</span>
+        </div>
+
+        <div class="empty-state" *ngIf="!loading && reservations.length === 0">
+        </div>
+        <table
+          class="gym-table"
+          *ngIf="!loading && reservationsEnAttente.length > 0"
+        >
+          <thead>
+            <tr>
+              <th>Membre</th>
+              <th>Cours / Session</th>
+              <th>Heure</th>
+              <th>STATUT</th>
+              <th style="text-align: right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reservationsEnAttente">
+              <td>
+                <div class="td-main">
+                  {{ r.membreNom }} {{ r.membrePrenom }}
+                </div>
+                <div class="td-sub">ID Membre: #{{ r.membreId }}</div>
+              </td>
+
+              <td>
+                <span class="genre-badge genre-m">{{ r.nomCours }}</span>
+              </td>
+
+              <td>
+                {{ r.dateReservation | date: "dd/MM/yyyy" }}
+                à {{ r.heureDebut }} — {{ r.heureFin }}
+              </td>
+              <span class="status-pill" [ngClass]="r.statut">
+                {{ r.statut }}
+              </span>
+
+              <td style="text-align: right; white-space: nowrap">
+                <button
+                  (click)="confirmer(r.id)"
+                  class="btn-approve"
+                  style="margin-right: 8px"
+                >
+                   Accepter
+                </button>
+                <button (click)="refuser(r.id)" class="btn-reject">
+                   Rejeter
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div
+          class="empty-state"
+          *ngIf="!loading && reservationsEnAttente.length === 0"
+        >
+          <p>Aucune nouvelle demande de réservation pour le moment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

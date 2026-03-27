@@ -56,7 +56,7 @@
     <div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
 
       <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
-        🔔
+        <mat-icon>notifications</mat-icon>
         <span class="cpf-badge" *ngIf="nonLuesCount > 0">
           {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
         </span>
@@ -92,7 +92,7 @@
 
             <!-- Icône selon type -->
             <span class="cpf-notif-ico">
-              {{ n.type === 'RESERVATION' ? '✅' : '❌' }}
+              {{ n.type === 'RESERVATION' ? '' : '' }}
             </span>
 
             <div class="cpf-notif-body">

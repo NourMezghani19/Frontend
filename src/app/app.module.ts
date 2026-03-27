@@ -7,12 +7,12 @@ import { AppComponent } from './app.component';
 import { NgChartsModule } from 'ng2-charts';
 import { RouterModule } from '@angular/router';
 
-import{MatIconModule} from '@angular/material/icon';
-import {MatTableModule} from '@angular/material/table';
-import{MatInputModule} from '@angular/material/input';
-import { MatFormFieldModule }  from '@angular/material/form-field';
-import { MatSelectModule }     from '@angular/material/select';
-import { MatButtonModule }     from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AuthInterceptor } from '../interceptors/auth.interceptor';
 import { LoginComponent } from './login/login.component';
@@ -50,25 +50,45 @@ import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-t
 import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
-import { ReservationDetailComponent } from './membre/reservation-detail/reservation-detail.component';
-
+import { ListeReservationsComponent } from './admin/liste-reservations/liste-reservations.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     LoginComponent,
     UnauthorizedComponent,
-    SaDashboardComponent, AdminsListComponent, CreateAdminComponent,SuperListComponent, SuperNavbarComponent,
-    AdminDashboardComponent, MembresListComponent, CreateMembreComponent,AdminNavbarComponent,
-    ProfilComponent, EditProfilComponent, ChangePasswordComponent, NavbarComponent, CreateCoursComponent, ListeSessionsComponent, ListeCoursComponent,
-    ListeCoachsComponent, CreateCoachComponent, UpdateCoachComponent, SessionsDisponiblesComponent ,
-    ListeCoursComponentsuper, ListeSessionsSaComponent, PlanifierSessionSaComponent, PlanningMembreComponent , EmploiDuTempsComponent, ListCoachComponent
-    ,ReservationDetailComponent
+    SaDashboardComponent,
+    AdminsListComponent,
+    CreateAdminComponent,
+    SuperListComponent,
+    SuperNavbarComponent,
+    AdminDashboardComponent,
+    MembresListComponent,
+    CreateMembreComponent,
+    AdminNavbarComponent,
+    ProfilComponent,
+    EditProfilComponent,
+    ChangePasswordComponent,
+    NavbarComponent,
+    CreateCoursComponent,
+    ListeSessionsComponent,
+    ListeCoursComponent,
+    ListeCoachsComponent,
+    CreateCoachComponent,
+    UpdateCoachComponent,
+    SessionsDisponiblesComponent,
+    ListeCoursComponentsuper,
+    ListeSessionsSaComponent,
+    PlanifierSessionSaComponent,
+    PlanningMembreComponent,
+    EmploiDuTempsComponent,
+    ListCoachComponent,
+    ListeReservationsComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    RouterModule, 
+    RouterModule,
     HttpClientModule,
     ReactiveFormsModule,
     FormsModule,
@@ -79,16 +99,15 @@ import { ReservationDetailComponent } from './membre/reservation-detail/reservat
     MatInputModule,
     MatFormFieldModule,
     MatSelectModule,
-    MatButtonModule
-   
+    MatButtonModule,
   ],
   providers: [
     {
       provide: HTTP_INTERCEPTORS,
       useClass: AuthInterceptor,
-      multi: true
-    }
+      multi: true,
+    },
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
 export class AppModule {}

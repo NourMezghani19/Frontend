@@ -10,14 +10,13 @@ import { CreateAdminComponent } from './superadmin/create-admin/create-admin.com
 import { SaDashboardComponent } from './superadmin/sa-dashboard/sa-dashboard.component';
 import { AdminsListComponent } from './superadmin/admins-list/admins-list.component';
 import { SuperListComponent } from './superadmin/super-list/super-list.component';
-import { ListeCoachsComponent }  from './superadmin/coach/liste-coachs/liste-coachs.component';
-import { CreateCoachComponent }  from './superadmin/coach/create-coach/create-coach.component';
-import { UpdateCoachComponent }  from './superadmin/coach/update-coach/update-coach.component';
+import { ListeCoachsComponent } from './superadmin/coach/liste-coachs/liste-coachs.component';
+import { CreateCoachComponent } from './superadmin/coach/create-coach/create-coach.component';
+import { UpdateCoachComponent } from './superadmin/coach/update-coach/update-coach.component';
 import { CreateCoursComponent } from './superadmin/cours/create-cours/create-cours.component';
 import { ListeCoursComponentsuper } from './superadmin/cours/liste-cours/liste-cours.component';
 import { PlanifierSessionSaComponent } from './superadmin/sessions_cours/planifier-session-sa/planifier-session-sa.component';
 import { ListeSessionsSaComponent } from './superadmin/sessions_cours/planifier-session-sa/liste-sessions-sa/liste-sessions-sa.component';
-
 
 /////////---admin----/////////////////
 
@@ -34,14 +33,18 @@ import { EditProfilComponent } from './membre/edit-profil/edit-profil.component'
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 import { PlanningMembreComponent } from './membre/planning/planning.component';
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
-import { ReservationDetailComponent } from './membre/reservation-detail/reservation-detail.component';
 
 import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-temps.component';
 import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
+import { ListeReservationsComponent } from './admin/liste-reservations/liste-reservations.component';
 const routes: Routes = [
-  { path: '',      canActivate: [HomeRedirectGuard], component: LoginComponent },
-  { path: 'login', canActivate: [HomeRedirectGuard], component: LoginComponent },
+  { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
+  {
+    path: 'login',
+    canActivate: [HomeRedirectGuard],
+    component: LoginComponent,
+  },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
   {
@@ -50,48 +53,47 @@ const routes: Routes = [
     data: { roles: ['SuperAdministrateur'] },
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard',     component: SaDashboardComponent },
-      { path: 'admins',        component: AdminsListComponent },
-      { path: 'super-list',   component: SuperListComponent },
+      { path: 'dashboard', component: SaDashboardComponent },
+      { path: 'admins', component: AdminsListComponent },
+      { path: 'super-list', component: SuperListComponent },
       { path: 'admins/create', component: CreateAdminComponent },
       // Coachs
 
-      {path: 'coachs', component: ListeCoachsComponent},
-      {path: 'coachs/create', component: CreateCoachComponent},
-      {path: 'coachs/update/:id', component: UpdateCoachComponent},
-
+      { path: 'coachs', component: ListeCoachsComponent },
+      { path: 'coachs/create', component: CreateCoachComponent },
+      { path: 'coachs/update/:id', component: UpdateCoachComponent },
 
       // Cours Sprint 2 — SuperAdmin crée les cours
 
-      { path: 'cours',                   component: ListeCoursComponentsuper      },
-      { path: 'cours/create',            component: CreateCoursComponent     },
-      { path: 'cours/edit/:id',          component: CreateCoursComponent     },
-// ✅ APRÈS — composant SuperAdmin dédié (lecture seule)
-{ path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },   
-   { path: 'sessions/planifier',      component: PlanifierSessionSaComponent },
+      { path: 'cours', component: ListeCoursComponentsuper },
+      { path: 'cours/create', component: CreateCoursComponent },
+      { path: 'cours/edit/:id', component: CreateCoursComponent },
+      // ✅ APRÈS — composant SuperAdmin dédié (lecture seule)
+      { path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },
+      { path: 'sessions/planifier', component: PlanifierSessionSaComponent },
 
-      { path: 'emploi-du-temps',  component: EmploiDuTempsComponent }
-    ]
+      { path: 'emploi-du-temps', component: EmploiDuTempsComponent },
+    ],
   },
 
- {
-    path:        'admin',
+  {
+    path: 'admin',
     canActivate: [AuthGuard, RoleGuard],
-    data:        { roles: ['Administrateur'] },
+    data: { roles: ['Administrateur'] },
     children: [
-      { path: '',               redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard',      component: AdminDashboardComponent },
-      { path: 'membres',        component: MembresListComponent   },
-      { path: 'membres/create', component: CreateMembreComponent  },
- 
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: AdminDashboardComponent },
+      { path: 'membres', component: MembresListComponent },
+      { path: 'membres/create', component: CreateMembreComponent },
+
       // Cours Sprint 2 — Admin gère les sessions
-      { path: 'cours',                   component: ListeCoursComponent      },
-      { path: 'cours/:coursId/sessions', component: ListeSessionsComponent   },
- 
-    // ✅ Page sessions générales (depuis navbar)
-      { path: 'sessions',component: ListeSessionsComponent },
- 
-     ]
+      { path: 'cours', component: ListeCoursComponent },
+      { path: 'cours/:coursId/sessions', component: ListeSessionsComponent },
+
+      // ✅ Page sessions générales (depuis navbar)
+      { path: 'sessions', component: ListeSessionsComponent },
+      { path: 'listereservation', component: ListeReservationsComponent },
+    ],
   },
 
   {
@@ -100,22 +102,20 @@ const routes: Routes = [
     data: { roles: ['Membre'] },
     children: [
       { path: '', redirectTo: 'profil', pathMatch: 'full' },
-      { path: 'profil',         component: ProfilComponent },
-      { path: 'edit',           component: EditProfilComponent },
-      { path: 'change-password', component: ChangePasswordComponent },      
+      { path: 'profil', component: ProfilComponent },
+      { path: 'edit', component: EditProfilComponent },
+      { path: 'change-password', component: ChangePasswordComponent },
       { path: 'sessions-disponibles', component: SessionsDisponiblesComponent },
       { path: 'planning', component: PlanningMembreComponent },
 
       { path: 'list-coach', component: ListCoachComponent },
 
-      { path: 'detail-reservation/:id', component: ReservationDetailComponent }
-    ]
+    ],
   },
-  
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule {} 
+export class AppRoutingModule {}
