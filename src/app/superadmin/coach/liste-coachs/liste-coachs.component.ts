@@ -17,7 +17,7 @@ export class ListeCoachsComponent implements OnInit {
     toast:           'ok' | 'err' | null = null;
     coachASupprimer: Coach | null = null;
     deletingId:      number | null = null;
-
+    togglingId: number | null = null; 
     constructor(
         private svc:    CoachService,
         private router: Router
@@ -39,7 +39,7 @@ export class ListeCoachsComponent implements OnInit {
     }
 
     // ── Filtre local ──────────────────────────────
-    // liste-coachs.component.ts
+   
 filtrer(): void {
     const nom        = this.searchNom.toLowerCase().trim();
     const specialite = this.searchSpecialite.toLowerCase().trim();
@@ -57,7 +57,25 @@ filtrer(): void {
         return matchNom && matchSpecialite;
     });
 }
+// ── Toggle disponibilité ───────────────────────
+toggleStatut(coach: Coach): void {
+    this.togglingId = coach.id;
 
+    this.svc.toggleDisponibilite(coach.id).subscribe({
+        next: (updated) => {
+            // Mettre à jour localement sans recharger toute la liste
+            const index = this.coachs.findIndex(c => c.id === coach.id);
+            if (index !== -1) this.coachs[index].disponible = updated.disponible;
+            this.filtrer(); // Rafraîchir la vue filtrée
+            this.togglingId = null;
+        },
+        error: (e) => {
+            this.togglingId = null;
+            this.toast = 'err';
+            setTimeout(() => this.toast = null, 3000);  // null ✓
+        }
+            });
+}
     // ── Reset ─────────────────────────────────────
     resetFiltres(): void {
         this.searchNom        = '';

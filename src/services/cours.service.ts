@@ -65,4 +65,8 @@ export class CoursService {
   getSessionsDisponibles(): Observable<SessionCours[]> {
     return this.http.get<SessionCours[]>(`${this.api}/disponibles`);
   }
+  // modifier statut
+  toggleActif(id: number): Observable<Cours> {
+    return this.http.patch<Cours>(`${this.api}/${id}/actif`, {});
+}
 }

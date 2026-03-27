@@ -18,6 +18,8 @@ export class ListeCoursComponentsuper implements OnInit {
   toast:       'ok' | 'err' | null = null;
   toastMsg     = '';
   coursASuppr: Cours | null = null;
+  togglingId: number | null = null;
+
 
   genreOptions = [
     { value: '' as any, label: 'Tous les genres' },
@@ -48,7 +50,24 @@ export class ListeCoursComponentsuper implements OnInit {
       error: () => { this.loading = false; }
     });
   }
+  //modifier statut
+  toggleActif(cours: Cours): void {
+    this.togglingId = cours.id;
 
+    this.svc.toggleActif(cours.id).subscribe({
+        next: (updated) => {
+            const index = this.cours.findIndex(c => c.id === cours.id);
+            if (index !== -1) this.cours[index].actif = updated.actif;
+            this.togglingId = null;
+        },
+        error: () => {
+            this.togglingId = null;
+            this.toast = 'err';
+            this.toastMsg = 'Erreur lors du changement de statut';
+            setTimeout(() => this.toast = null, 3000);
+        }
+    });
+}
   // ... (genreBadgeClass et genreText restent identiques) ...
   genreBadgeClass(g: any): string {
     if (g === 1 || g === 'Homme') return 'genre-h';

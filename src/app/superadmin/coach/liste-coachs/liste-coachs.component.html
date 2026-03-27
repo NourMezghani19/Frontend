@@ -103,14 +103,18 @@
       </ng-container>
 
       <!-- Disponibilité -->
-      <ng-container matColumnDef="disponible">
-        <th mat-header-cell *matHeaderCellDef>Statut</th>
-        <td mat-cell *matCellDef="let c">
-          <span [class]="c.disponible ? 'badge badge-ok' : 'badge badge-off'">
-            {{ c.disponible ? 'Disponible' : 'Indisponible' }}
-          </span>
-        </td>
-      </ng-container>
+   
+         <ng-container matColumnDef="disponible">
+          <th mat-header-cell *matHeaderCellDef>Statut</th>
+          <td mat-cell *matCellDef="let c">
+            <button class="btn-toggle"
+                    [class.on]="c.disponible"
+                    (click)="toggleStatut(c)"
+                    [disabled]="togglingId === c.id">
+              {{ togglingId === c.id ? '...' : (c.disponible ? 'Disponible' : 'Indisponible') }}
+            </button>
+          </td>
+        </ng-container>
 
       <!-- Date -->
       <ng-container matColumnDef="dateCreation">

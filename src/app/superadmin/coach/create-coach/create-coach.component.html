@@ -28,10 +28,8 @@
         <label>Nom <span class="required">*</span></label>
         <input formControlName="nom"
                [class.input-error]="inv('nom')"
-               placeholder="Ex: Ben Ali" />
-        <span *ngIf="inv('nom')" class="error-msg">
-          Nom requis (min. 2 caractères)
-        </span>
+               placeholder="Enter le nom du coach" />
+        <span *ngIf="inv('nom')" class="error-msg">Merci d’indiquer le nom . Ce champ est obligatoire.        </span>
       </div>
 
       <!-- Prénom -->
@@ -39,9 +37,9 @@
         <label>Prénom <span class="required">*</span></label>
         <input formControlName="prenom"
                [class.input-error]="inv('prenom')"
-               placeholder="Ex: Mohamed" />
+               placeholder="Enter le prénom du coach" />
         <span *ngIf="inv('prenom')" class="error-msg">
-          Prénom requis (min. 2 caractères)
+          Merci d’indiquer le prénom . Ce champ est obligatoire.
         </span>
       </div>
     </div>
@@ -52,9 +50,9 @@
         <label>Email <span class="required">*</span></label>
         <input formControlName="email" type="email"
                [class.input-error]="inv('email')"
-               placeholder="Ex: coach@gmail.com" />
+               placeholder="coach@gmail.com" />
         <span *ngIf="inv('email')" class="error-msg">
-          Email valide requis
+          Merci d’indiquer une adresse email valide. Ce champ est obligatoire.
         </span>
       </div>
 
@@ -63,9 +61,9 @@
         <label>Téléphone</label>
         <input formControlName="telephone"
                [class.input-error]="inv('telephone')"
-               placeholder="Ex: 22334455" />
+               placeholder="12345678" />
         <span *ngIf="inv('telephone')" class="error-msg">
-          8 chiffres exactement
+          Merci d’indiquer un numéro de téléphone valide (8 chiffres). Ce champ est obligatoire.
         </span>
       </div>
     </div>
@@ -81,7 +79,7 @@
           <option *ngFor="let s of specialites" [value]="s">{{ s }}</option>
         </select>
         <span *ngIf="inv('specialite')" class="error-msg">
-          Spécialité requise
+          Merci de choisir une spécialité. Ce champ est obligatoire.
         </span>
       </div>
 
@@ -108,8 +106,12 @@
             </div>
 
             <!-- Input file -->
-            <label class="btn-secondary upload-btn" for="photoInput">
+         <!--  <label class="btn-secondary upload-btn" for="photoInput">
                 <mat-icon>upload</mat-icon> Choisir une photo
+            </label>--> 
+            <label class="btn-secondary upload-btn" for="photoInput">
+                <mat-icon>upload</mat-icon>
+                {{ photoFile ? 'Choisir une autre photo' : 'Choisir une photo' }}
             </label>
             <input id="photoInput"
                 type="file"

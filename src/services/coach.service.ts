@@ -36,4 +36,8 @@ export class CoachService {
     deleteCoach(id: number): Observable<void> {
         return this.http.delete<void>(`${this.api}/${id}`);
     }
+    //Modifier status
+     toggleDisponibilite(id: number): Observable<Coach> {
+        return this.http.patch<Coach>(`${this.api}/${id}/disponibilite`, {});
+    }
 }

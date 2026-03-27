@@ -64,10 +64,16 @@
 .form-group select:focus { border-color: #e03030; }
 .form-group select option { background: #161616; }
 .input-error { border-color: #e03030 !important; }
-.error-msg {
+/*.error-msg {
   font-size: 0.75rem;
   color: #e03030;
   letter-spacing: 0.5px;
+}*/
+.error-msg {
+  font-size: 0.75rem;
+  color: #a06060;       /* rouge atténué, rosé/brique */
+  font-weight: 400;     /* retire le gras hérité du label parent */
+  letter-spacing: 0.3px;
 }
 .form-actions {
   display: flex;
@@ -82,9 +88,14 @@
   padding: 12px 18px; border-radius: 6px;
   font-size: 0.88rem; font-weight: 600; margin-bottom: 20px;
 }
-.alert-error {
+/*.alert-error {
   background: rgba(224,48,48,0.08);
   border: 1px solid rgba(224,48,48,0.25); color: #e03030;
+}*/
+.alert-error {
+  background: rgba(160,80,80,0.07);
+  border: 1px solid rgba(160,80,80,0.2);
+  color: #b07070;       /* même logique : rouge brique doux */
 }
 .btn-primary {
   display: inline-flex; align-items: center; gap: 8px;
