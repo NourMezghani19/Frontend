@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http'; // Ajouté
+import { HttpErrorResponse } from '@angular/common/http';
 import { CoursService } from '../../../../services/cours.service';
 import { Cours } from '../../../../models/cours.model';
+import { Coach } from '@models/coach.model';
+import { CoachService } from '@services/coach.service';
 
 @Component({
   selector:    'app-liste-cours',
@@ -20,6 +22,10 @@ export class ListeCoursComponentsuper implements OnInit {
   coursASuppr: Cours | null = null;
   togglingId: number | null = null;
 
+  // ── Résumé modal ──────────────────────────────────────
+  showResume = false;
+  coursList: Cours[] = [];
+  coachList: Coach[] = [];
 
   genreOptions = [
     { value: '' as any, label: 'Tous les genres' },
@@ -29,11 +35,25 @@ export class ListeCoursComponentsuper implements OnInit {
   ];
 
   constructor(
-    private svc:    CoursService,
-    private router: Router
+    private svc:      CoursService,
+    private router:   Router,
+    private coursSvc: CoursService,
+    private coachSvc: CoachService,
   ) {}
 
-  ngOnInit(): void { this.charger(); }
+  ngOnInit(): void {
+    this.charger();
+
+    this.coursSvc.getCours().subscribe({
+      next:  r  => this.coursList = r.filter(c => c.actif),
+      error: () => this.coursList = []
+    });
+
+    this.coachSvc.getCoachs().subscribe({
+      next:  r  => this.coachList = r.filter(c => c.disponible),
+      error: () => this.coachList = []
+    });
+  }
 
   charger(): void {
     this.loading = true;
@@ -41,34 +61,29 @@ export class ListeCoursComponentsuper implements OnInit {
       ? Number(this.filtreGenre)
       : undefined;
 
-    // Typage de 'r' comme Cours[]
     this.svc.getCours(this.search || undefined, genre).subscribe({
-      next:  (r: Cours[])  => { 
-        this.cours = r; 
-        this.loading = false; 
-      },
-      error: () => { this.loading = false; }
+      next:  (r: Cours[]) => { this.cours = r; this.loading = false; },
+      error: ()           => { this.loading = false; }
     });
   }
-  //modifier statut
+
   toggleActif(cours: Cours): void {
     this.togglingId = cours.id;
-
     this.svc.toggleActif(cours.id).subscribe({
-        next: (updated) => {
-            const index = this.cours.findIndex(c => c.id === cours.id);
-            if (index !== -1) this.cours[index].actif = updated.actif;
-            this.togglingId = null;
-        },
-        error: () => {
-            this.togglingId = null;
-            this.toast = 'err';
-            this.toastMsg = 'Erreur lors du changement de statut';
-            setTimeout(() => this.toast = null, 3000);
-        }
+      next: (updated) => {
+        const index = this.cours.findIndex(c => c.id === cours.id);
+        if (index !== -1) this.cours[index].actif = updated.actif;
+        this.togglingId = null;
+      },
+      error: () => {
+        this.togglingId = null;
+        this.toast    = 'err';
+        this.toastMsg = 'Erreur lors du changement de statut';
+        setTimeout(() => this.toast = null, 3000);
+      }
     });
-}
-  // ... (genreBadgeClass et genreText restent identiques) ...
+  }
+
   genreBadgeClass(g: any): string {
     if (g === 1 || g === 'Homme') return 'genre-h';
     if (g === 2 || g === 'Femme') return 'genre-f';
@@ -81,18 +96,22 @@ export class ListeCoursComponentsuper implements OnInit {
     return 'Mixte';
   }
 
+  genreLabel(g: any): string {
+    if (g === 1 || g === 'Homme') return '🔵 Hommes';
+    if (g === 2 || g === 'Femme') return '🔴 Femmes';
+    return '🟢 Mixte';
+  }
+
   voirSessions(c: Cours): void {
     this.router.navigate(['/admin/cours', c.id, 'sessions']);
   }
 
-  ouvrirModal(c: Cours): void  { this.coursASuppr = c; }
-  fermerModal():          void  { this.coursASuppr = null; }
+  ouvrirModal(c: Cours): void { this.coursASuppr = c; }
+  fermerModal():          void { this.coursASuppr = null; }
 
   supprimerCours(): void {
     if (!this.coursASuppr) return;
-    
     const idASuppr = this.coursASuppr.id;
-
     this.svc.deleteCours(idASuppr).subscribe({
       next: () => {
         this.cours = this.cours.filter(c => c.id !== idASuppr);
@@ -100,16 +119,56 @@ export class ListeCoursComponentsuper implements OnInit {
         this.fermerModal();
       },
       error: (e: HttpErrorResponse) => {
-        const msg = e.error?.message || 'Erreur lors de la suppression';
-        this.showToast('err', msg);
+        this.showToast('err', e.error?.message || 'Erreur lors de la suppression');
         this.fermerModal();
       }
     });
   }
 
-  private showToast(t: 'ok'|'err', msg: string): void {
+  private showToast(t: 'ok' | 'err', msg: string): void {
     this.toast    = t;
     this.toastMsg = msg;
     setTimeout(() => this.toast = null, 3500);
+  }
+
+  // ── Getters stats résumé ──────────────────────────────
+  get totalSessions(): number {
+    return this.coursList.reduce((acc, c) => acc + ((c as any).sessionsParSemaine || 0), 0);
+  }
+
+  get totalPlaces(): number {
+    return this.coursList.reduce((acc, c) => acc + c.capaciteMax, 0);
+  }
+
+  get coursHommes(): number {
+  return this.coursList.filter(c => Number(c.genre) === 1).length;
+  }
+
+  get coursFemmes(): number {
+    return this.coursList.filter(c => Number(c.genre) === 2).length;
+  }
+
+  get coursMixte(): number {
+    return this.coursList.filter(c => Number(c.genre) === 0).length;
+  }
+
+  get maxCapacite(): number {
+    return Math.max(...this.coursList.map(c => c.capaciteMax), 1);
+  }
+
+  get topCours(): Cours[] {
+    return [...this.coursList]
+      .sort((a, b) => b.capaciteMax - a.capaciteMax)
+      .slice(0, 3);
+  }
+
+  pctCapacite(cap: number): number {
+    return Math.round((cap / this.maxCapacite) * 100);
+  }
+
+  pctGenre(count: number): number {
+    return this.coursList.length === 0
+      ? 0
+      : Math.round((count / this.coursList.length) * 100);
   }
 }

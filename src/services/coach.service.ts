@@ -4,6 +4,7 @@ import { HttpClient }    from '@angular/common/http';
 import { Observable }    from 'rxjs';
 import { environment }   from '../environments/environment';
 import { Coach, CreateCoachDto, UpdateCoachDto } from '../models/coach.model';
+import { CreerCreneauDto } from '@models/emploi-du-temps.model';
 
 @Injectable({ providedIn: 'root' })
 export class CoachService {
@@ -40,4 +41,6 @@ export class CoachService {
      toggleDisponibilite(id: number): Observable<Coach> {
         return this.http.patch<Coach>(`${this.api}/${id}/disponibilite`, {});
     }
+  
 }
+    

@@ -63,6 +63,7 @@ export class EmploiDuTempsComponent implements OnInit {
   editDebut    = '';
   editFin      = '';
   editErreur   = '';
+  isSavingEdit = false;
 
   constructor(private svc: EmploiDuTempsService) {}
 
@@ -71,13 +72,52 @@ export class EmploiDuTempsComponent implements OnInit {
   // ── Mode édition / statique ───────────────────────────────
   modeEdition = true;   // démarre en mode édition
 
-  confirmerEmploi(e: MouseEvent): void {
-    e.stopPropagation();
-    this.modeEdition  = false;
-    this.slotActif    = null;
-    this.popupEdition = null;
+  // ── Popup édition ─────────────────────────────────────────────
+
+
+confirmerEdition(e: MouseEvent): void {
+  e.stopPropagation();
+  if (!this.popupEdition) return;
+
+  this.editErreur = '';
+  if (!this.editDebut || !this.editFin || this.editDebut >= this.editFin) {
+    this.editErreur = 'Horaire invalide.';
+    return;
   }
 
+  const jourIndex = JOURS_MAP[this.popupEdition.jour as keyof typeof JOURS_MAP];
+  const dto: CreerCreneauDto = {
+    coachId   : /* récupérer le coachId depuis l'event */ this.events.find(ev => ev.edtId === this.popupEdition!.edtId)?.coachId ?? 0,
+    jour      : jourIndex,
+    heureDebut: this.editDebut,
+    heureFin  : this.editFin
+  };
+
+  this.isSavingEdit = true;
+  this.svc.modifier(this.popupEdition.edtId, dto).subscribe({
+    next: () => {
+      this.isSavingEdit = false;
+      this.popupEdition = null;
+      this.showToast('ok', 'Créneau modifié ✓');
+      this.charger();
+    },
+    error: (err:any) => {
+      this.isSavingEdit = false;
+      const msg = typeof err.error === 'string'
+        ? err.error
+        : err.error?.message || 'Erreur serveur.';
+      this.editErreur = msg.toLowerCase().includes('conflit')
+        ? '⚠ Chevauchement détecté.'
+        : msg;
+    }
+  });
+}
+confirmerEmploi(e: MouseEvent): void {
+  e.stopPropagation();
+  this.modeEdition  = false;
+  this.slotActif    = null;
+  this.popupEdition = null;
+}
   passerEnEdition(e: MouseEvent): void {
     e.stopPropagation();
     this.modeEdition = true;

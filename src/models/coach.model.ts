@@ -11,6 +11,15 @@ export interface Coach {
     nbSessions:   number;
     dateCreation: string;
 }
+export interface CalendrierEvent {
+  edtId     : number;
+  coachId   : number;  // ← nécessaire pour modifier
+  jour      : string;
+  title     : string;
+  color     : string;
+  heureDebut: string;
+  heureFin  : string;
+}
 export interface CreateCoachDto {
     nom:        string;
     prenom:     string;

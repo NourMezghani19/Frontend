@@ -112,9 +112,22 @@ chargerMesReservations(): void {
         this.showToast('ok', ' Demande envoyée !');
         this.cdr.detectChanges();
       },
-      error: () => {
+      error: (err: any) => {
         this.reserving = false;
-        this.showToast('err', 'Erreur lors de la réservation');
+        const msg: string = err?.error?.message ?? '';
+
+        if (msg.includes('inactif'))
+            this.showToast('err', 'Ce cours est actuellement inactif');
+        else if (msg.includes('indisponible'))
+            this.showToast('err', 'Le coach de cette session est indisponible');
+        else if (msg.includes('annulée') || msg.includes('annule'))
+            this.showToast('err', 'Cette session a été annulée');
+        else if (msg.includes('complète') || msg.includes('places'))
+            this.showToast('err', 'Plus de places disponibles');
+        else if (msg.includes('déjà'))
+            this.showToast('err', 'Vous avez déjà réservé cette session');
+        else
+            this.showToast('err', msg || 'Erreur lors de la réservation');
       },
     });
   }

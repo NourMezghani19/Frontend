@@ -52,4 +52,7 @@ export class EmploiDuTempsService {
    getDisponiblesAujourdhui(): Observable<CoachDisponible[]> {
   return this.http.get<CoachDisponible[]>(`${this.api}/disponibles-aujourdhui`);
 }
+modifier(id: number, dto: CreerCreneauDto): Observable<any> {
+    return this.http.put(`${this.api}/${id}`, dto);
+  }
 }

@@ -225,9 +225,14 @@
 
               <!-- Actions édition -->
               <div class="pop-actions">
-                <button class="btn-danger btn-sm"
+               <!--<button class="btn-danger btn-sm"
                   (click)="demanderSuppression(popupEdition!, $event)">
                   <mat-icon>delete</mat-icon> Supprimer
+                </button>--> 
+                <button class="btn-primary btn-sm"
+                  (click)="confirmerEdition($event)"
+                  [disabled]="isSavingEdit">
+                  <mat-icon>check</mat-icon> {{ isSavingEdit ? '…' : 'Confirmer' }}
                 </button>
                 <button class="btn-secondary btn-sm"
                   (click)="popupEdition = null; $event.stopPropagation()">
