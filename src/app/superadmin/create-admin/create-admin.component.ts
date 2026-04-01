@@ -24,7 +24,7 @@ export class CreateAdminComponent {
     nom:        ['', Validators.required],
     prenom:     ['', Validators.required],
     email:      ['', [Validators.required, Validators.email]],
-    telephone:  ['', Validators.required],
+    telephone:  ['', [Validators.required, Validators.pattern(/^\d{8}$/)]],
     role:       ['Administrateur', Validators.required],  // valeur par défaut
     motDePasse: ['', [Validators.required, Validators.minLength(6)]]
   });

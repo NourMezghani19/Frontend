@@ -15,10 +15,12 @@ export class SessionsDisponiblesComponent implements OnInit {
   loading = true;
   mesReservations: Reservation[] = [];
   reserving = false;
+  resaAAnnuler: Reservation | null = null;
+
   toast: 'ok' | 'err' | null = null;
   toastMsg = '';
   search = '';
-
+  
   constructor(
     private coursSvc: CoursService,
     private resaSvc: ReservationService,
@@ -31,27 +33,18 @@ export class SessionsDisponiblesComponent implements OnInit {
     this.chargerMesReservations();
   }
 
-  // sessions-disponibles.component.ts
-// 1. Amélioration de la détection du statut
+
 getStatutReservation(sessionId: number): string {
-  const resa = this.mesReservations.find((r) => Number(r.sessionId) === Number(sessionId));
+  const resa = this.mesReservations.find(
+    (r) => Number(r.sessionId) === Number(sessionId)
+  );
   if (!resa) return '';
 
   const statutRaw = resa.statut ? resa.statut.toLowerCase().trim() : '';
-  
-  // Debug pour voir ce que le serveur envoie exactement après le rejet
-  console.log(`Session ${sessionId} - Statut Brut:`, statutRaw);
 
-  if (statutRaw.includes('confirm') || statutRaw.includes('valid')) return 'confirmee';
-  
-  // On capture toutes les variantes de rejet/annulation
-  if (statutRaw.includes('rejet') || 
-      statutRaw.includes('refus') || 
-      statutRaw.includes('reject') || 
-      statutRaw.includes('annule')) {
-    return 'rejetee';
-  }
-  
+  if (statutRaw === 'confirmee') return 'confirmee';
+  if (statutRaw === 'rejetee') return 'rejetee';
+  if (statutRaw === 'annulee') return 'annulee'; // annulation membre
   return 'en_attente';
 }
 
@@ -74,17 +67,21 @@ getStatutReservation(sessionId: number): string {
 chargerMesReservations(): void {
   this.resaSvc.getMesReservations().subscribe({
     next: (resas) => {
-      // ✅ On garde tout, y compris les statuts 'rejetee'
       this.mesReservations = resas; 
       this.cdr.detectChanges();
     },
     error: () => console.error('Erreur chargement réservations'),
   });
 }
+ 
   estDejaReserve(sessionId: number): boolean {
-    return this.mesReservations.some((r) => Number(r.sessionId) === Number(sessionId));
+    return this.mesReservations.some(
+      (r) => Number(r.sessionId) === Number(sessionId) 
+          && r.statut?.toLowerCase() !== 'annulee'
+          && r.statut?.toLowerCase() !== 'rejetee'
+          && r.statut?.toLowerCase() !== 'terminee'
+    );
   }
-
   get sessionsFiltrees(): SessionCours[] {
     if (!this.search.trim()) return this.sessions;
     const s = this.search.toLowerCase();
@@ -107,8 +104,15 @@ chargerMesReservations(): void {
       next: (nouvelleResa: Reservation) => {
         this.reserving = false;
         if (!nouvelleResa.sessionId) nouvelleResa.sessionId = session.id;
-        this.mesReservations = [...this.mesReservations, nouvelleResa];
-        if (session.placesDisponibles > 0) session.placesDisponibles--;
+       // this.mesReservations = [...this.mesReservations, nouvelleResa];
+       this.mesReservations = [
+          ...this.mesReservations.filter(
+            (r) => Number(r.sessionId) !== Number(session.id)
+          ),
+          nouvelleResa
+        ]; 
+       this.chargerMesReservations();  
+        this.chargerToutesLesSessions()
         this.showToast('ok', ' Demande envoyée !');
         this.cdr.detectChanges();
       },
@@ -132,38 +136,124 @@ chargerMesReservations(): void {
     });
   }
 
-  annulerRapide(sessionId: number): void {
-    const res = this.mesReservations.find((r) => Number(r.sessionId) === Number(sessionId));
-    if (!res) return;
 
-    const statut = this.getStatutReservation(sessionId);
-    let msg = "Voulez-vous annuler votre demande ?";
-    
-    if (statut === 'confirmee') msg = "Votre place est confirmée. Se désister ?";
-    if (statut === 'rejetee') msg = "Effacer cette notification de refus ?";
-
-    if (confirm(msg)) {
-      this.reserving = true;
-      this.resaSvc.annulerReservation(res.id).subscribe({
-        next: () => {
-          this.reserving = false;
-          this.showToast('ok', 'Action effectuée');
-          this.mesReservations = this.mesReservations.filter(r => r.id !== res.id);
-          
-          // On ne rend une place que si c'était confirmé
-          const session = this.sessions.find(s => s.id === sessionId);
-          if (session && statut === 'confirmee') session.placesDisponibles++;
-
-          this.cdr.detectChanges();
-        },
-        error: () => {
-          this.reserving = false;
-          this.showToast('err', "Erreur lors de l'annulation");
-        }
-      });
-    }
+ /*annulerRapide(sessionId: number): void {
+  const res = this.mesReservations.find(
+    (r) => Number(r.sessionId) === Number(sessionId)
+  );
+  
+  if (!res) {
+    this.showToast('err', 'Réservation introuvable');
+    return;
   }
 
+  const statut = this.getStatutReservation(sessionId);
+  let msg = "Voulez-vous annuler votre demande ?";
+  
+  if (statut === 'confirmee') msg = "Votre place est confirmée. Se désister ?";
+  if (statut === 'rejetee') msg = "Effacer cette notification de refus ?";
+
+  if (confirm(msg)) {
+    this.reserving = true;
+    this.resaSvc.annulerReservation(res.id).subscribe({
+      next: () => {
+        this.reserving = false;
+        
+        const successMsg = statut === 'rejetee' 
+          ? 'Notification supprimée' 
+          : 'Réservation annulée';
+        this.showToast('ok', successMsg);
+      
+        this.chargerMesReservations();      
+        this.chargerToutesLesSessions();   
+
+        this.cdr.detectChanges();
+
+      },
+     
+    error: (err: any) => {
+  this.reserving = false;
+
+  const errMsg: string = err?.error?.message ?? '';
+
+  if (errMsg.includes('Déjà annulée') || err.status === 404) {
+    this.chargerMesReservations();
+    this.chargerToutesLesSessions();
+
+    this.showToast('ok', 'Déjà annulée');
+  } else {
+    this.showToast('err', errMsg || "Erreur lors de l'annulation");
+  }
+}
+    });
+  }
+}
+*/
+ouvrirModalAnnulation(sessionId: number): void {
+  const res = this.mesReservations.find(
+    (r) => Number(r.sessionId) === Number(sessionId)
+  );
+  if (!res) {
+    this.showToast('err', 'Réservation introuvable');
+    return;
+  }
+  this.resaAAnnuler = res;
+}
+
+fermerModal(): void {
+  this.resaAAnnuler = null;
+}
+
+confirmerAnnulation(): void {
+  if (!this.resaAAnnuler) return;
+  this.reserving = true;
+  this.resaSvc.annulerReservation(this.resaAAnnuler.id).subscribe({
+    next: () => {
+      this.reserving = false;
+      this.showToast('ok', 'Réservation annulée');
+      this.fermerModal();
+      this.chargerMesReservations();
+      this.chargerToutesLesSessions();
+      this.cdr.detectChanges();
+    },
+    error: (err: any) => {
+      this.reserving = false;
+      const errMsg = err?.error?.message ?? '';
+      if (errMsg.includes('Déjà annulée') || err.status === 404) {
+        this.chargerMesReservations();
+        this.chargerToutesLesSessions();
+        this.showToast('ok', 'Déjà annulée');
+      } else {
+        this.showToast('err', errMsg || "Erreur lors de l'annulation");
+      }
+      this.fermerModal();
+    }
+  });
+}
+
+getSessionName(id: number | undefined): string {
+  const s = this.sessions.find((x) => x.id === id);
+  return s ? s.coursNom : '';
+}
+// access de reprendre le reservation au cas de refus par admin
+reessayerReservation(session: SessionCours): void {
+  const resaRejetee = this.mesReservations.find(
+    (r) => Number(r.sessionId) === Number(session.id)
+  );
+
+  if (!resaRejetee) return;
+
+  this.resaSvc.annulerReservation(resaRejetee.id).subscribe({
+    next: () => {
+      this.chargerMesReservations();
+      this.chargerToutesLesSessions();
+      this.cdr.detectChanges();
+    },
+    error: () => {
+      this.showToast('err', 'Erreur, réessaye plus tard');
+    }
+  });
+}
   private showToast(type: 'ok' | 'err', msg: string) {
     this.toast = type;
     this.toastMsg = msg;

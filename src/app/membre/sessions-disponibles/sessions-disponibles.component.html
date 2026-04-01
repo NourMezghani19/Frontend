@@ -83,9 +83,14 @@
                   <span class="btn-reserve-confirme" style="flex: 1"
                     > Confirmée</span
                   >
-                  <button
+                <!-- <button
                     class="cm-btn-annuler-confirme"
                     (click)="annulerRapide(s.id)"
+                    title="Se désister"
+                  >--> 
+                  <button
+                    class="cm-btn-annuler-confirme"
+                    (click)="ouvrirModalAnnulation(s.id)"
                     title="Se désister"
                   >
                     <mat-icon>logout</mat-icon>
@@ -98,16 +103,21 @@
                   <span class="btn-reserve-bloque" style="flex: 1"
                     > En Attente</span
                   >
-                  <button
+                <!-- <button
                     class="cm-btn-annuler-quick"
                     (click)="annulerRapide(s.id)"
+                    title="Annuler"
+                  >--> 
+                  <button
+                    class="cm-btn-annuler-quick"
+                    (click)="ouvrirModalAnnulation(s.id)"
                     title="Annuler"
                   >
                     <mat-icon>close</mat-icon>
                   </button>
                 </ng-container>
 
-                <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
+            <!--  <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
                   <span
                     class="status-pill rejetee"
                     style="
@@ -120,6 +130,15 @@
                     Refusée par l'admin
                   </span>
                  
+                </ng-container>-->
+                <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
+                  <button
+                    class="btn-reserver"
+                    [disabled]="s.placesDisponibles === 0 || reserving"
+                    (click)="demanderReservation(s)"
+                  >
+                    {{ s.placesDisponibles === 0 ? "Complet" : "Réserver" }}
+                  </button>
                 </ng-container>
               </div>
             </ng-container>
@@ -128,4 +147,25 @@
       </div>
     </div>
   </div>
+  <div *ngIf="resaAAnnuler" class="modal-overlay" (click)="fermerModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <div class="modal-icon">
+        <mat-icon>warning</mat-icon>
+      </div>
+      <h3>Confirmer l'annulation</h3>
+      <p>
+        Voulez-vous annuler votre réservation pour
+        <strong>{{ getSessionName(resaAAnnuler?.sessionId) }}</strong> ?
+      </p>
+      <div class="modal-actions">
+        <button class="btn-secondary" (click)="fermerModal()">
+          <mat-icon>close</mat-icon> Annuler
+        </button>
+        <button class="btn-danger" (click)="confirmerAnnulation()" [disabled]="reserving">
+          <mat-icon>delete</mat-icon> {{ reserving ? 'En cours...' : 'Confirmer' }}
+        </button>
+      </div>
+    </div>
+</div>
+
 </div>

@@ -94,12 +94,15 @@ export class CreateMembreComponent {
       this.idForm.reset();
       this.idValid = false;
       this.idVerified = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' }); 
+
     },
     error: (e) => {
       this.loading = false;
       // L'erreur 403 ne renvoie souvent pas de message JSON, d'où le fallback
       this.error = e.error?.message || e.statusText || "Accès refusé (403)";
       console.error("Détails de l'erreur:", e);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   });
 }

@@ -302,6 +302,12 @@ mat-error {
   opacity: .5;
   cursor: not-allowed;
 }
+.f-err {
+  color: #c0392b;
+  font-size: .65rem;
+  margin: 2px 0 0 2px;
+  font-weight: 600;
+}
 
 /* ── Mobile ── */
 @media (max-width: 768px) {
