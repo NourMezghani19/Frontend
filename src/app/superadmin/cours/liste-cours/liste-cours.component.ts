@@ -31,7 +31,8 @@ export class ListeCoursComponentsuper implements OnInit {
     { value: '' as any, label: 'Tous les genres' },
     { value: 0,         label: '🟢 Mixte'         },
     { value: 1,         label: '🔵 Hommes'         },
-    { value: 2,         label: '🔴 Femmes'         }
+    { value: 2,         label: '🔴 Femmes'         },
+    { value: 3,         label: '🟡 Enfants'        }
   ];
 
   constructor(
@@ -87,18 +88,21 @@ export class ListeCoursComponentsuper implements OnInit {
   genreBadgeClass(g: any): string {
     if (g === 1 || g === 'Homme') return 'genre-h';
     if (g === 2 || g === 'Femme') return 'genre-f';
+    if (g === 3 || g === 'Enfant') return 'genre-e';
     return 'genre-m';
   }
 
   genreText(g: any): string {
     if (g === 1 || g === 'Homme') return 'Hommes';
     if (g === 2 || g === 'Femme') return 'Femmes';
+    if (g === 3 || g === 'Enfant') return 'Enfants';
     return 'Mixte';
   }
 
   genreLabel(g: any): string {
     if (g === 1 || g === 'Homme') return '🔵 Hommes';
     if (g === 2 || g === 'Femme') return '🔴 Femmes';
+    if (g === 3 || g === 'Enfant') return '🟡 Enfants';
     return '🟢 Mixte';
   }
 
@@ -151,7 +155,9 @@ export class ListeCoursComponentsuper implements OnInit {
   get coursMixte(): number {
     return this.coursList.filter(c => Number(c.genre) === 0).length;
   }
-
+  get coursEnfants(): number {  
+    return this.coursList.filter(c => Number(c.genre) === 3).length;
+  }
   get maxCapacite(): number {
     return Math.max(...this.coursList.map(c => c.capaciteMax), 1);
   }

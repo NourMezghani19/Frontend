@@ -193,7 +193,19 @@
         </div>
         <div class="bar-val">{{ coursFemmes }}</div>
       </div>
-
+      <div class="bar-row">
+        <div class="bar-label">
+          <div class="bar-dot" style="background: #eab308;"></div>
+          <span>Enfants</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill"
+              [style.width.%]="pctGenre(coursEnfants)"
+              style="background: #eab308;">
+          </div>
+        </div>
+        <div class="bar-val">{{ coursEnfants }}</div>
+      </div>
       <div class="bar-row">
         <div class="bar-label">
           <div class="bar-dot" style="background: #3ecf8e;"></div>

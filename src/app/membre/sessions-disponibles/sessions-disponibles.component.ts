@@ -21,6 +21,9 @@ export class SessionsDisponiblesComponent implements OnInit {
   toastMsg = '';
   search = '';
   
+  erreurModal: { visible: boolean; titre: string; message: string; coursNom: string } = {
+    visible: false, titre: '', message: '', coursNom: ''
+  };
   constructor(
     private coursSvc: CoursService,
     private resaSvc: ReservationService,
@@ -116,7 +119,7 @@ chargerMesReservations(): void {
         this.showToast('ok', ' Demande envoyée !');
         this.cdr.detectChanges();
       },
-      error: (err: any) => {
+      /*error: (err: any) => {
         this.reserving = false;
         const msg: string = err?.error?.message ?? '';
 
@@ -132,63 +135,43 @@ chargerMesReservations(): void {
             this.showToast('err', 'Vous avez déjà réservé cette session');
         else
             this.showToast('err', msg || 'Erreur lors de la réservation');
-      },
-    });
-  }
-
-
- /*annulerRapide(sessionId: number): void {
-  const res = this.mesReservations.find(
-    (r) => Number(r.sessionId) === Number(sessionId)
-  );
-  
-  if (!res) {
-    this.showToast('err', 'Réservation introuvable');
-    return;
-  }
-
-  const statut = this.getStatutReservation(sessionId);
-  let msg = "Voulez-vous annuler votre demande ?";
-  
-  if (statut === 'confirmee') msg = "Votre place est confirmée. Se désister ?";
-  if (statut === 'rejetee') msg = "Effacer cette notification de refus ?";
-
-  if (confirm(msg)) {
-    this.reserving = true;
-    this.resaSvc.annulerReservation(res.id).subscribe({
-      next: () => {
-        this.reserving = false;
-        
-        const successMsg = statut === 'rejetee' 
-          ? 'Notification supprimée' 
-          : 'Réservation annulée';
-        this.showToast('ok', successMsg);
-      
-        this.chargerMesReservations();      
-        this.chargerToutesLesSessions();   
-
-        this.cdr.detectChanges();
-
-      },
-     
-    error: (err: any) => {
+      },*/
+      error: (err: any) => {
   this.reserving = false;
+  const msg: string = err?.error?.message ?? '';
 
-  const errMsg: string = err?.error?.message ?? '';
-
-  if (errMsg.includes('Déjà annulée') || err.status === 404) {
-    this.chargerMesReservations();
-    this.chargerToutesLesSessions();
-
-    this.showToast('ok', 'Déjà annulée');
+  if (msg.includes('hommes uniquement') || msg.includes('réservé aux hommes')) {
+    this.ouvrirErreurModal(
+      'Réservation impossible',
+      'Ce cours est réservé aux <strong style="color:#fff;">hommes uniquement</strong>.',
+      session.coursNom + ' — Hommes'
+    );
+  } else if (msg.includes('femmes uniquement') || msg.includes('réservé aux femmes')) {
+    this.ouvrirErreurModal(
+      'Réservation impossible',
+      'Ce cours est réservé aux <strong style="color:#fff;">femmes uniquement</strong>.',
+      session.coursNom + ' — Femmes'
+    );
+  } else if (msg.includes('complète') || msg.includes('places')) {
+    this.ouvrirErreurModal(
+      'Session complète',
+      'Plus aucune place disponible pour cette session.',
+      session.coursNom
+    );
   } else {
-    this.showToast('err', errMsg || "Erreur lors de l'annulation");
+    this.showToast('err', msg || 'Erreur lors de la réservation');
   }
-}
+},
     });
   }
-}
-*/
+
+  ouvrirErreurModal(titre: string, message: string, coursNom: string): void {
+    this.erreurModal = { visible: true, titre, message, coursNom };
+  }
+
+  fermerErreurModal(): void {
+    this.erreurModal = { ...this.erreurModal, visible: false };
+  }
 ouvrirModalAnnulation(sessionId: number): void {
   const res = this.mesReservations.find(
     (r) => Number(r.sessionId) === Number(sessionId)

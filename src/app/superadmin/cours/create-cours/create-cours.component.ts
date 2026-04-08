@@ -24,7 +24,8 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
   genreOptions = [
     { value: 0, label: '🟢 Mixte — tous les membres' },
     { value: 1, label: '🔵 Hommes uniquement'        },
-    { value: 2, label: '🔴 Femmes uniquement'        }
+    { value: 2, label: '🔴 Femmes uniquement'        },
+    {value: 3, label: '🟡 Enfants uniquement' }
   ];
 
   form = this.fb.group({
@@ -43,6 +44,7 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
     switch (Number(this.form.get('genre')?.value)) {
       case 1: return '🔵 Réservé aux hommes';
       case 2: return '🔴 Réservé aux femmes';
+      case 3: return '🟡 Réservé aux enfants';
       default:return '🟢 Ouvert à tous les membres';
     }
   }

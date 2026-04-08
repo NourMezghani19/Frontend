@@ -65,6 +65,7 @@ export class PlanifierSessionSaComponent implements OnInit {
   genreLabel(g: any): string {
     if (g === 1 || g === 'Homme') return '🔵 Hommes';
     if (g === 2 || g === 'Femme') return '🔴 Femmes';
+    if (g === 3 || g === 'Enfant') return '🟡 Enfants';
     return '🟢 Mixte';
   }
 

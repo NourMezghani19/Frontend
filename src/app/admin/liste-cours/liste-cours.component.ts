@@ -49,12 +49,14 @@ export class ListeCoursComponent implements OnInit {
   genreBadgeClass(g: any): string {
     if (g === 1 || g === 'Homme') return 'genre-h';
     if (g === 2 || g === 'Femme') return 'genre-f';
+    if (g === 3 || g === 'Enfant') return 'genre-e';
     return 'genre-m';
   }
 
   genreText(g: any): string {
     if (g === 1 || g === 'Homme') return 'Hommes';
     if (g === 2 || g === 'Femme') return 'Femmes';
+    if (g === 3 || g === 'Enfant') return 'Enfants';
     return 'Mixte';
   }
 

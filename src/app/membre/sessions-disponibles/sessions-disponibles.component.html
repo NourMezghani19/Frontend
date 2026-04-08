@@ -167,5 +167,19 @@
       </div>
     </div>
 </div>
-
+<!-- ── MODAL ERREUR GENRE ── -->
+<div *ngIf="erreurModal.visible" class="modal-overlay" (click)="fermerErreurModal()">
+  <div class="modal-erreur" (click)="$event.stopPropagation()">
+    <div class="modal-erreur-stripe"></div>
+    <div class="modal-erreur-inner">
+      <div class="modal-erreur-icon">
+        <mat-icon>block</mat-icon>
+      </div>
+      <h3 class="modal-erreur-title">{{ erreurModal.titre }}</h3>
+      <p class="modal-erreur-msg" [innerHTML]="erreurModal.message"></p>
+      <div class="modal-erreur-badge">{{ erreurModal.coursNom }}</div>
+      <button class="modal-erreur-btn" (click)="fermerErreurModal()">Compris</button>
+    </div>
+  </div>
+</div>
 </div>
