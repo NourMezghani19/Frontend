@@ -1,0 +1,159 @@
+<app-navbar></app-navbar>
+
+<div class="msi-page">
+  <div class="msi-content">
+
+    <div class="msi-alert" *ngIf="error">
+      <div class="msi-dot"></div>{{ error }}
+    </div>
+
+    <div class="msi-card" *ngIf="loading">
+      <div class="msi-stripe"></div>
+      <div class="msi-inner" style="text-align:center; padding:60px">
+        <span class="msi-spinner"></span>
+        <p style="margin-top:16px; color:#a1a1aa">Chargement...</p>
+      </div>
+    </div>
+
+    <div *ngIf="!loading && salle" class="msi-grid">
+
+      <!-- ══ COLONNE GAUCHE ══ -->
+      <div class="msi-col">
+
+        <!-- STATUT -->
+        <div class="msi-card">
+          <div class="msi-stripe" [class.msi-stripe-red]="!statut?.estOuverte"></div>
+          <div class="msi-inner msi-statut-inner">
+            <div class="msi-statut-row">
+              <div class="msi-pulse-wrap">
+                <span class="msi-pulse-ring"
+                      [class.msi-ring-open]="statut?.estOuverte"
+                      [class.msi-ring-closed]="!statut?.estOuverte"></span>
+                <span class="msi-pulse-dot"
+                      [class.msi-dot-open]="statut?.estOuverte"
+                      [class.msi-dot-closed]="!statut?.estOuverte"></span>
+              </div>
+              <div>
+                <p class="msi-statut-label"
+                   [class.msi-text-open]="statut?.estOuverte"
+                   [class.msi-text-closed]="!statut?.estOuverte">
+                  {{ statut?.estOuverte ? 'Ouverte maintenant' : 'Fermée' }}
+                </p>
+                <p class="msi-statut-sub">
+                  {{ statut?.jourActuel | titlecase }} · {{ statut?.heureActuelle }}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INFOS SALLE -->
+        <div class="msi-card">
+          <div class="msi-stripe"></div>
+          <div class="msi-inner">
+
+            <div class="msi-header">
+              <div class="msi-badge-icon">
+                <mat-icon>fitness_center</mat-icon>
+              </div>
+              <div>
+                <p class="msi-eyebrow">La salle</p>
+                <p class="msi-title">{{ salle.nomSalle }}</p>
+              </div>
+            </div>
+
+            <div class="msi-info-list">
+
+              <div class="msi-info-row">
+                <div class="msi-info-left">
+                  <mat-icon class="msi-ico">location_on</mat-icon>
+                  <span class="msi-lbl">Adresse</span>
+                </div>
+                <span class="msi-val">{{ salle.adresse }}</span>
+              </div>
+
+              <div class="msi-info-row">
+                <div class="msi-info-left">
+                  <mat-icon class="msi-ico">phone</mat-icon>
+                  <span class="msi-lbl">Téléphone</span>
+                </div>
+                <a [href]="'tel:' + salle.telephone" class="msi-val msi-val-plain">
+                  {{ salle.telephone }}
+                </a>
+              </div>
+
+              <div class="msi-info-row" *ngIf="salle.lienFacebook">
+                <div class="msi-info-left">
+                  <mat-icon class="msi-ico msi-ico-fb">public</mat-icon>
+                  <span class="msi-lbl">Facebook</span>
+                </div>
+                <a [href]="salle.lienFacebook" target="_blank" rel="noopener"
+                   class="msi-val msi-val-social">
+                  <span>{{ salle.lienFacebook }}</span>
+                  <mat-icon class="msi-ext-ico">open_in_new</mat-icon>
+                </a>
+              </div>
+
+              <div class="msi-info-row" *ngIf="salle.lienInstagram">
+                <div class="msi-info-left">
+                  <mat-icon class="msi-ico msi-ico-ig">camera_alt</mat-icon>
+                  <span class="msi-lbl">Instagram</span>
+                </div>
+                <a [href]="salle.lienInstagram" target="_blank" rel="noopener"
+                   class="msi-val msi-val-social msi-val-ig">
+                  <span>{{ salle.lienInstagram }}</span>
+                  <mat-icon class="msi-ext-ico">open_in_new</mat-icon>
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ COLONNE DROITE ══ -->
+                    <div class="msi-col">
+                        <div class="msi-card">
+                        <div class="msi-stripe"></div>
+                        <div class="msi-inner">
+
+                            <div class="msi-header">
+                            <div class="msi-badge-icon">
+                                <mat-icon>schedule</mat-icon>
+                            </div>
+                            <div>
+                                <p class="msi-eyebrow">Planning</p>
+                                <p class="msi-title">Horaires d'ouverture</p>
+                            </div>
+                            </div>
+
+                        <div class="msi-horaires">
+                <div class="msi-h-row" *ngFor="let g of groupesHoraires">
+                    <div class="msi-h-left">
+                    <mat-icon class="msi-h-ico">
+                        {{ g.jours.length > 1 ? 'date_range' : 'today' }}
+                    </mat-icon>
+                    <div>
+                        <span class="msi-h-jour">{{ g.label }}</span>
+                        <span class="msi-h-sub" *ngIf="g.jours.length > 1">
+                        {{ g.jours.length }} jours
+                        </span>
+                    </div>
+                    </div>
+
+                    <span class="msi-h-badge msi-h-open" *ngIf="g.estOuvert">
+                    {{ g.heureOuverture }} – {{ g.heureFermeture }}
+                    </span>
+                    <span class="msi-h-badge msi-h-closed" *ngIf="!g.estOuvert">
+                    Fermé
+                    </span>
+                </div>
+                </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
