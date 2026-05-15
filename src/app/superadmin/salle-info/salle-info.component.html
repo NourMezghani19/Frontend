@@ -1,0 +1,193 @@
+<div class="page">
+
+  <!-- ── Header ── -->
+  <header class="page-header">
+    <div>
+      <h2>Informations <span class="highlight">Salle</span></h2>
+      <p class="subtitle">Configuration & horaires</p>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ── Alerts ── -->
+  <div *ngIf="error" class="alert alert-error">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+  <div *ngIf="success" class="alert alert-success">
+    <mat-icon>check_circle</mat-icon>
+    <span>{{ success }}</span>
+  </div>
+
+  <!-- ── Loading ── -->
+  <div *ngIf="loading" class="loading">
+    <mat-icon class="spin">sync</mat-icon> Chargement...
+  </div>
+
+  <!-- ── Contenu ── -->
+  <div *ngIf="!loading" class="content-grid">
+
+    <!-- ── Colonne gauche : infos générales ── -->
+    <div class="table-wrapper card-section">
+
+      <div class="section-title">
+        <mat-icon>info</mat-icon>
+        <h3 class="section-heading">Informations générales</h3>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Nom de la salle</label>
+        <input type="text" [(ngModel)]="infoForm.nomSalle"
+               class="field-input" placeholder="ex: Gym Elite...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Adresse</label>
+        <input type="text" [(ngModel)]="infoForm.adresse"
+               class="field-input" placeholder="ex: 12 Rue Habib Bourguiba...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Téléphone</label>
+        <input type="text" [(ngModel)]="infoForm.telephone"
+               class="field-input" placeholder="+216 XX XXX XXX">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <mat-icon style="font-size: 12px; height: 12px; width: 12px;">facebook</mat-icon>
+          Lien Facebook
+        </label>
+        <input type="text" [(ngModel)]="infoForm.lienFacebook"
+               class="field-input" placeholder="https://facebook.com/...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">
+          <mat-icon style="font-size: 12px; height: 12px; width: 12px;">camera_alt</mat-icon>
+          Lien Instagram
+        </label>
+        <input type="text" [(ngModel)]="infoForm.lienInstagram"
+               class="field-input" placeholder="https://instagram.com/...">
+      </div>
+
+      <div class="field-group statut-toggle">
+        <label class="field-label">Statut de la salle</label>
+        <div class="toggle-buttons">
+          <button type="button"
+                  (click)="infoForm.actif = true"
+                  [class]="infoForm.actif ? 'toggle-btn active-ouvert' : 'toggle-btn'">
+            <mat-icon style="font-size: 14px;">check_circle</mat-icon> Active
+          </button>
+          <button type="button"
+                  (click)="infoForm.actif = false"
+                  [class]="!infoForm.actif ? 'toggle-btn active-ferme' : 'toggle-btn'">
+            <mat-icon style="font-size: 14px;">cancel</mat-icon> Inactive
+          </button>
+        </div>
+      </div>
+
+      <div class="divider" style="opacity: 0.3;"></div>
+
+      <div class="actions-cell">
+        <button class="btn-primary" (click)="updateInfo()" [disabled]="loadingInfo">
+          <mat-icon *ngIf="loadingInfo" class="spin">sync</mat-icon>
+          <mat-icon *ngIf="!loadingInfo">save</mat-icon>
+          {{ loadingInfo ? 'Sauvegarde...' : 'Sauvegarder' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- ── Colonne droite : Horaires uniquement ── -->
+    <div class="right-column">
+
+      <!-- ── Horaires tableau ── -->
+      <div class="table-wrapper card-section card-dark" style="padding: 24px 28px;">
+        <div class="section-title">
+          <mat-icon>schedule</mat-icon>
+          <h3 class="section-heading">Horaires</h3>
+        </div>
+
+        <div class="horaires-table-wrapper">
+          <table class="horaires-table">
+            <thead>
+              <tr>
+                <th>Jour</th>
+                <th>Statut</th>
+                <th>Ouverture</th>
+                <th>Fermeture</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let h of horaires"
+                  [class.row-ouvert]="h.estOuvert"
+                  [class.row-ferme]="!h.estOuvert">
+
+                <td>
+                  <div class="jour-cell">
+                    <span class="statut-dot"
+                          [class.dot-ouvert]="h.estOuvert"
+                          [class.dot-ferme]="!h.estOuvert">
+                    </span>
+                    {{ h.jour }}
+                  </div>
+                </td>
+
+                <td>
+                  <div class="toggle-buttons">
+                    <button type="button"
+                            (click)="h.estOuvert = true"
+                            [class]="h.estOuvert ? 'toggle-btn active-ouvert' : 'toggle-btn'">
+                      Ouvert
+                    </button>
+                    <button type="button"
+                            (click)="h.estOuvert = false"
+                            [class]="!h.estOuvert ? 'toggle-btn active-ferme' : 'toggle-btn'">
+                      Fermé
+                    </button>
+                  </div>
+                </td>
+
+                <td>
+                  <input *ngIf="h.estOuvert"
+                         type="time"
+                         [(ngModel)]="h.heureOuverture"
+                         class="time-input">
+                  <span *ngIf="!h.estOuvert" class="time-disabled">—</span>
+                </td>
+
+                <td>
+                  <input *ngIf="h.estOuvert"
+                         type="time"
+                         [(ngModel)]="h.heureFermeture"
+                         class="time-input">
+                  <span *ngIf="!h.estOuvert" class="time-disabled">—</span>
+                </td>
+
+               <td>
+                    <button class="btn-icon-save" (click)="updateHoraire(h)" [disabled]="h.loading" title="Sauvegarder">
+                        <mat-icon *ngIf="h.loading" class="spin" style="font-size: 18px;">sync</mat-icon>
+                        <mat-icon *ngIf="!h.loading" style="font-size: 18px;">save</mat-icon>
+                    </button>
+                    </td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Bouton retour en bas ── -->
+  <div class="bottom-actions">
+    <button routerLink="/superadmin/dashboard" class="btn-back-bottom">
+      <mat-icon>arrow_back</mat-icon>
+      Retour
+    </button>
+  </div>
+
+</div>

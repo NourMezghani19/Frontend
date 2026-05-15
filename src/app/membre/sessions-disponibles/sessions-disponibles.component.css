@@ -304,7 +304,21 @@
   gap: 6px;
   transition: all 0.2s;
 }
+/* Grise la carte quand c'est complet */
+.cm-card-body.is-full {
+  background-color: #f9f9f9;
+  border: 1px dashed #ccc;
+}
 
+/* Style du bouton quand c'est complet */
+.btn-disabled {
+  background-color: #777 !important;
+  cursor: pointer; /* On garde le pointer pour pouvoir cliquer et voir la modal d'explication */
+}
+
+.cm-card-desc strong {
+  font-size: 1.1em;
+}
 .cm-btn-annuler-confirme:hover:not(:disabled) {
   color: #fff;
   background: rgba(255, 255, 255, 0.05);

@@ -51,6 +51,10 @@ import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 import { ChangePasswordComponent } from './membre/change-password/change-password.component';
 import { SessionsDisponiblesComponent } from './membre/sessions-disponibles/sessions-disponibles.component';
 import { ListeReservationsComponent } from './admin/liste-reservations/liste-reservations.component';
+import { SalleInfoComponent } from './superadmin/salle-info/salle-info.component';
+import { MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
+import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
+import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
 
 @NgModule({
   declarations: [
@@ -84,6 +88,10 @@ import { ListeReservationsComponent } from './admin/liste-reservations/liste-res
     EmploiDuTempsComponent,
     ListCoachComponent,
     ListeReservationsComponent,
+    SalleInfoComponent,
+    MembreSalleInfoComponent,
+    GestionSallesComponent,
+    EmploiSalleComponent,
   ],
   imports: [
     BrowserModule,

@@ -30,7 +30,7 @@
     <div class="cm-grid" *ngIf="!loading">
       <div class="cm-card" *ngFor="let s of sessionsFiltrees">
         <div class="cm-card-stripe"></div>
-        <div class="cm-card-body">
+        <div class="cm-card-body" [class.is-full]="s.placesDisponibles === 0">
           <div class="cm-card-top">
             <h2 class="cm-card-title">{{ s.coursNom }}</h2>
             <span class="cm-badge-genre">{{ s.coursGenreLabel }}</span>
@@ -38,9 +38,9 @@
 
           <p
             class="cm-card-desc"
-            [style.color]="s.placesDisponibles < 5 ? '#cc0000' : '#666'"
+            [style.color]="s.placesDisponibles === 0 ? '#cc0000' : (s.placesDisponibles < 5 ? '#ff9900' : '#666')"
           >
-            {{ s.placesDisponibles }} places restantes
+            <strong>{{ s.placesDisponibles }}</strong> {{ s.placesDisponibles > 1 ? 'places restantes' : 'place restante' }}
           </p>
 
           <div class="cm-card-infos">
@@ -52,8 +52,7 @@
               <mat-icon>event</mat-icon> {{ s.jourSemaine }}
             </div>
             <div class="cm-info-item">
-              <mat-icon>schedule</mat-icon> {{ s.heureDebut }} —
-              {{ s.heureFin }}
+              <mat-icon>schedule</mat-icon> {{ s.heureDebut }} — {{ s.heureFin }}
             </div>
           </div>
 
@@ -61,85 +60,42 @@
             <ng-container *ngIf="!estDejaReserve(s.id)">
               <button
                 class="btn-reserver"
-                [disabled]="s.placesDisponibles === 0 || reserving"
-                (click)="demanderReservation(s)"
+                [disabled]="reserving"
+                [class.btn-disabled]="s.placesDisponibles === 0"
+                (click)="s.placesDisponibles > 0 ? demanderReservation(s) : ouvrirErreurModal('Session complète', 'Désolé, il n\'y a plus de places disponibles pour ce cours.', s.coursNom)"
               >
                 {{ s.placesDisponibles === 0 ? "Complet" : "Réserver" }}
               </button>
             </ng-container>
 
             <ng-container *ngIf="estDejaReserve(s.id)">
-              <div
-                style="
-                  display: flex;
-                  gap: 8px;
-                  align-items: center;
-                  width: 100%;
-                "
-              >
-                <ng-container
-                  *ngIf="getStatutReservation(s.id) === 'confirmee'"
-                >
-                  <span class="btn-reserve-confirme" style="flex: 1"
-                    > Confirmée</span
-                  >
-                <!-- <button
-                    class="cm-btn-annuler-confirme"
-                    (click)="annulerRapide(s.id)"
-                    title="Se désister"
-                  >--> 
-                  <button
-                    class="cm-btn-annuler-confirme"
-                    (click)="ouvrirModalAnnulation(s.id)"
-                    title="Se désister"
-                  >
+              <div style="display: flex; gap: 8px; align-items: center; width: 100%;">
+                
+                <ng-container *ngIf="getStatutReservation(s.id) === 'confirmee'">
+                  <span class="btn-reserve-confirme" style="flex: 1">Confirmée</span>
+                  <button class="cm-btn-annuler-confirme" (click)="ouvrirModalAnnulation(s.id)" title="Se désister">
                     <mat-icon>logout</mat-icon>
                   </button>
                 </ng-container>
 
-                <ng-container
-                  *ngIf="getStatutReservation(s.id) === 'en_attente'"
-                >
-                  <span class="btn-reserve-bloque" style="flex: 1"
-                    > En Attente</span
-                  >
-                <!-- <button
-                    class="cm-btn-annuler-quick"
-                    (click)="annulerRapide(s.id)"
-                    title="Annuler"
-                  >--> 
-                  <button
-                    class="cm-btn-annuler-quick"
-                    (click)="ouvrirModalAnnulation(s.id)"
-                    title="Annuler"
-                  >
+                <ng-container *ngIf="getStatutReservation(s.id) === 'en_attente'">
+                  <span class="btn-reserve-bloque" style="flex: 1">En Attente</span>
+                  <button class="cm-btn-annuler-quick" (click)="ouvrirModalAnnulation(s.id)" title="Annuler">
                     <mat-icon>close</mat-icon>
                   </button>
                 </ng-container>
 
-            <!--  <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
-                  <span
-                    class="status-pill rejetee"
-                    style="
-                      color: #dc2626;
-                      font-weight: bold;
-                      font-size: 0.9em;
-                      flex: 1;
-                    "
-                  >
-                    Refusée par l'admin
-                  </span>
-                 
-                </ng-container>-->
                 <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
                   <button
                     class="btn-reserver"
-                    [disabled]="s.placesDisponibles === 0 || reserving"
-                    (click)="demanderReservation(s)"
+                    [disabled]="reserving"
+                    [class.btn-disabled]="s.placesDisponibles === 0"
+                    (click)="s.placesDisponibles > 0 ? demanderReservation(s) : ouvrirErreurModal('Session complète', 'Places insuffisantes pour retenter la réservation.', s.coursNom)"
                   >
                     {{ s.placesDisponibles === 0 ? "Complet" : "Réserver" }}
                   </button>
                 </ng-container>
+
               </div>
             </ng-container>
           </div>
@@ -147,39 +103,31 @@
       </div>
     </div>
   </div>
+
   <div *ngIf="resaAAnnuler" class="modal-overlay" (click)="fermerModal()">
     <div class="modal" (click)="$event.stopPropagation()">
-      <div class="modal-icon">
-        <mat-icon>warning</mat-icon>
-      </div>
+      <div class="modal-icon"><mat-icon>warning</mat-icon></div>
       <h3>Confirmer l'annulation</h3>
-      <p>
-        Voulez-vous annuler votre réservation pour
-        <strong>{{ getSessionName(resaAAnnuler?.sessionId) }}</strong> ?
-      </p>
+      <p>Voulez-vous annuler votre réservation pour <strong>{{ getSessionName(resaAAnnuler?.sessionId) }}</strong> ?</p>
       <div class="modal-actions">
-        <button class="btn-secondary" (click)="fermerModal()">
-          <mat-icon>close</mat-icon> Annuler
-        </button>
+        <button class="btn-secondary" (click)="fermerModal()"><mat-icon>close</mat-icon> Fermer</button>
         <button class="btn-danger" (click)="confirmerAnnulation()" [disabled]="reserving">
           <mat-icon>delete</mat-icon> {{ reserving ? 'En cours...' : 'Confirmer' }}
         </button>
       </div>
     </div>
-</div>
-<!-- ── MODAL ERREUR GENRE ── -->
-<div *ngIf="erreurModal.visible" class="modal-overlay" (click)="fermerErreurModal()">
-  <div class="modal-erreur" (click)="$event.stopPropagation()">
-    <div class="modal-erreur-stripe"></div>
-    <div class="modal-erreur-inner">
-      <div class="modal-erreur-icon">
-        <mat-icon>block</mat-icon>
+  </div>
+
+  <div *ngIf="erreurModal.visible" class="modal-overlay" (click)="fermerErreurModal()">
+    <div class="modal-erreur" (click)="$event.stopPropagation()">
+      <div class="modal-erreur-stripe"></div>
+      <div class="modal-erreur-inner">
+        <div class="modal-erreur-icon"><mat-icon>block</mat-icon></div>
+        <h3 class="modal-erreur-title">{{ erreurModal.titre }}</h3>
+        <p class="modal-erreur-msg" [innerHTML]="erreurModal.message"></p>
+        <div class="modal-erreur-badge">{{ erreurModal.coursNom }}</div>
+        <button class="modal-erreur-btn" (click)="fermerErreurModal()">Compris</button>
       </div>
-      <h3 class="modal-erreur-title">{{ erreurModal.titre }}</h3>
-      <p class="modal-erreur-msg" [innerHTML]="erreurModal.message"></p>
-      <div class="modal-erreur-badge">{{ erreurModal.coursNom }}</div>
-      <button class="modal-erreur-btn" (click)="fermerErreurModal()">Compris</button>
     </div>
   </div>
-</div>
 </div>

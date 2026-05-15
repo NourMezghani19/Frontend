@@ -1,0 +1,105 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h2>Planning <span class="highlight">Global</span></h2>
+      <p class="subtitle">Occupation de toutes les salles en temps réel</p>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" (click)="showGraphe = true">
+        <mat-icon>analytics</mat-icon> Taux d'occupation
+      </button>
+    </div>
+  </div>
+  <div class="divider"></div>
+
+  <div *ngIf="error" class="alert alert-error">
+    <mat-icon>error</mat-icon> {{ error }}
+  </div>
+
+  <div *ngIf="showGraphe" class="modal-overlay" (click)="showGraphe = false">
+    <div class="modal-graphe" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3>Occupation par Salle (Sessions Planifiées)</h3>
+        <button class="panel-close" (click)="showGraphe = false">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="graphe-wrapper">
+        <div class="bar-row" *ngFor="let s of salles; let i = index">
+          <div class="bar-label">
+            <div class="bar-av" style="background: #ff4a4a; color: #fff;">
+              {{ s.nom.substring(0,2).toUpperCase() }}
+            </div>
+            <span>{{ s.nom }}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 50%; background: #ff4a4a;"></div>
+          </div>
+          <div class="bar-val">{{ s.capacite }} pl.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-icon class="spin">autorenew</mat-icon> Génération de la matrice globale...
+  </div>
+
+  <div *ngIf="!loading && !error" class="cal-wrapper">
+    <table class="cal-table">
+
+      <thead>
+        <tr>
+          <th class="cal-head-jour">Jour</th>
+          <th class="cal-head-heure" *ngFor="let h of heures">
+            {{ h < 10 ? '0'+h : h }}h
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let j of jours">
+          <td class="cal-jour-label">{{ j }}</td>
+
+          <td class="cal-slot slot-lock" *ngFor="let h of heures">
+
+            <div class="chips-stack" *ngIf="globalPlanning[j] && globalPlanning[j][h]">
+              <ng-container *ngFor="let s of salles; let ci = index">
+                
+                <div class="chip" 
+                     *ngIf="globalPlanning[j][h][s.id] as session"
+                     [style.background]="'rgba(255, 74, 74, 0.2)'"
+                     style="border-left: 3px solid #ff4a4a; margin-bottom: 4px; padding: 4px 8px; border-radius: 4px; display: flex; flex-direction: column; height: auto; position: relative;">
+                  
+                  <span class="chip-name" style="font-weight: 600; color: #fff; font-size: 0.85rem;">
+                     {{ s.nom }} : <span style="color: #ff4a4a;">{{ session.coursNom }}</span>
+                  </span>
+                  
+                  <span style="font-size: 0.75rem; color: #aaa; margin-top: 2px;">
+                    le nom de l'entraîneur : {{ session.coachNom }} 
+                 </span>
+                  <span style="font-size: 0.75rem; color: #aaa; margin-top: 2px;">
+                    le nombre de places : {{ session.placesDispo }}/{{ session.placesTotal }}
+                  </span>
+
+
+                </div>
+
+              </ng-container>
+            </div>
+
+            <div *ngIf="isSlotVide(j, h)" class="slot-empty-text" style="color: #333; font-size: 0.75rem; font-style: italic; text-align: center;">
+              — Tout Libre —
+            </div>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

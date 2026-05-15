@@ -17,6 +17,7 @@ import { CreateCoursComponent } from './superadmin/cours/create-cours/create-cou
 import { ListeCoursComponentsuper } from './superadmin/cours/liste-cours/liste-cours.component';
 import { PlanifierSessionSaComponent } from './superadmin/sessions_cours/planifier-session-sa/planifier-session-sa.component';
 import { ListeSessionsSaComponent } from './superadmin/sessions_cours/planifier-session-sa/liste-sessions-sa/liste-sessions-sa.component';
+import { SalleInfoComponent } from './superadmin/salle-info/salle-info.component';
 
 /////////---admin----/////////////////
 
@@ -40,6 +41,9 @@ import { EmploiDuTempsComponent } from './superadmin/emploi-du-temps/emploi-du-t
 import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
 import { ListeReservationsComponent } from './admin/liste-reservations/liste-reservations.component';
+import{ MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
+import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
+import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -71,9 +75,10 @@ const routes: Routes = [
       { path: 'cours', component: ListeCoursComponentsuper },
       { path: 'cours/create', component: CreateCoursComponent },
       { path: 'cours/edit/:id', component: CreateCoursComponent },
-      // ✅ APRÈS — composant SuperAdmin dédié (lecture seule)
+      // APRÈS — composant SuperAdmin dédié (lecture seule)
       { path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },
       { path: 'sessions/planifier', component: PlanifierSessionSaComponent },
+      { path: 'salle-info', component: SalleInfoComponent }
 
     ]
   },
@@ -95,6 +100,8 @@ const routes: Routes = [
       // ✅ Page sessions générales (depuis navbar)
       { path: 'sessions', component: ListeSessionsComponent },
       { path: 'listereservation', component: ListeReservationsComponent },
+      { path: 'salles',       component: GestionSallesComponent},
+      { path: 'emploi-salle', component: EmploiSalleComponent},
     ],
   },
 
@@ -111,6 +118,8 @@ const routes: Routes = [
       { path: 'planning', component: PlanningMembreComponent },
 
       { path: 'list-coach', component: ListCoachComponent },
+      { path: 'infos', component: MembreSalleInfoComponent }
+
 
     ],
   },
