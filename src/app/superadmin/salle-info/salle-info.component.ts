@@ -45,26 +45,58 @@ export class SalleInfoComponent implements OnInit {
   }
 
   loadSalle() {
-    this.loading = true;
-    this.salleService.getInfo().subscribe({
-      next: (data) => {
-        this.infoForm = {
-          nomSalle:      data.nomSalle      ?? '',
-          adresse:       data.adresse       ?? '',
-          telephone:     data.telephone     ?? '',
-          lienFacebook:  data.lienFacebook  ?? '',
-          lienInstagram: data.lienInstagram ?? '',
-          actif:         data.actif,
-        };
-        this.horaires = data.horaires.map(h => ({ ...h, loading: false }));
-        this.loading = false;
-      },
-      error: () => {
+  this.loading = true;
+  this.salleService.getInfo().subscribe({
+    next: (data) => {
+      if (!data) {
+        // Aucune salle trouvée → initialiser automatiquement
+        this.initAndLoad();
+        return;
+      }
+      this.infoForm = {
+        nomSalle:      data.nomSalle      ?? '',
+        adresse:       data.adresse       ?? '',
+        telephone:     data.telephone     ?? '',
+        lienFacebook:  data.lienFacebook  ?? '',
+        lienInstagram: data.lienInstagram ?? '',
+        actif:         data.actif,
+      };
+      this.horaires = data.horaires.map(h => ({ ...h, loading: false }));
+      this.loading = false;
+    },
+    error: (e) => {
+      // Si 404 ou null → initialiser, sinon afficher l'erreur
+      const status = e?.status;
+      if (status === 404 || status === 204 || status === 0) {
+        this.initAndLoad();
+      } else {
         this.showError('Erreur de chargement');
         this.loading = false;
       }
-    });
-  }
+    }
+  });
+}
+
+private initAndLoad() {
+  this.salleService.initSalle().subscribe({
+    next: (data) => {
+      this.infoForm = {
+        nomSalle:      data.nomSalle      ?? '',
+        adresse:       data.adresse       ?? '',
+        telephone:     data.telephone     ?? '',
+        lienFacebook:  data.lienFacebook  ?? '',
+        lienInstagram: data.lienInstagram ?? '',
+        actif:         data.actif,
+      };
+      this.horaires = data.horaires.map(h => ({ ...h, loading: false }));
+      this.loading = false;
+    },
+    error: () => {
+      this.showError('Erreur lors de l\'initialisation de la salle');
+      this.loading = false;
+    }
+  });
+}
 
   loadStatut() {
     this.salleService.getStatut().subscribe({

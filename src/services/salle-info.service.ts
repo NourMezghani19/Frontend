@@ -28,7 +28,10 @@ export class SalleInfoService {
     return this.http.patch<SalleInfoResponse>(`${this.api}/info`, dto);
   }
 
- updateHoraire(jour: string, dto: UpdateHoraireJourDto): Observable<SalleInfoResponse> {
-    return this.http.patch<SalleInfoResponse>(`${this.api}/horaire/${jour}`, dto);
-}
+  updateHoraire(jour: string, dto: UpdateHoraireJourDto): Observable<SalleInfoResponse> {
+      return this.http.patch<SalleInfoResponse>(`${this.api}/horaire/${jour}`, dto);
+  }
+  initSalle(): Observable<SalleInfoResponse> {
+    return this.http.post<SalleInfoResponse>(`${this.api}/init`, {});
+  }
 }
