@@ -33,10 +33,21 @@
 <br>
         <div class="form-group">
           <label>MOT DE PASSE</label>
-          <div class="password-wrapper">
+        <!-- <div class="password-wrapper">
             <input type="password" formControlName="password"
                    placeholder="••••••••"
                    [class.is-error]="inv('password')">
+          </div>--> 
+          <div class="password-wrapper">
+            <input [type]="showPassword ? 'text' : 'password'" 
+                  formControlName="password"
+                  placeholder="••••••••"
+                  [class.is-error]="inv('password')">
+            <button type="button" class="eye-btn" (click)="showPassword = !showPassword">
+              <span class="material-icons">
+                {{ showPassword ? 'visibility_off' : 'visibility' }}
+              </span>
+            </button>
           </div>
           <span class="error-msg" *ngIf="inv('password')">Minimum 6 caractères</span>
         </div>

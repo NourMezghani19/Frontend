@@ -1,0 +1,149 @@
+<!-- plans.component.html -->
+<div class="page">
+
+  <!-- Header -->
+  <header class="page-header">
+    <div>
+      <h2>Gestion des <span class="highlight">Abonnements</span></h2>
+      <p class="subtitle">Créer · Modifier · Désactiver · Supprimer</p>
+    </div>
+    <button *ngIf="mode === 'liste'" class="btn-primary" (click)="ouvrirCreer()">
+      <mat-icon>add</mat-icon> Nouveau plan
+    </button>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- Alertes -->
+  <div *ngIf="erreurMsg" class="alert alert-error">
+    <mat-icon>error_outline</mat-icon> {{ erreurMsg }}
+  </div>
+  <div *ngIf="successMsg" class="alert alert-success">
+    <mat-icon>check_circle</mat-icon> {{ successMsg }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    <mat-icon class="spin">sync</mat-icon> Chargement...
+  </div>
+
+  <!-- ══════════════════ MODE LISTE ══════════════════ -->
+  <div *ngIf="!loading && mode === 'liste'">
+
+    <div *ngIf="plans.length === 0" class="empty-state">
+      <mat-icon>card_membership</mat-icon>
+      <p>Aucun plan pour l'instant.</p>
+   
+    </div>
+
+    <div *ngIf="plans.length > 0" class="plans-grid">
+      <div *ngFor="let p of plans" class="plan-card" [class.inactive]="!p.estActif">
+
+        <div class="plan-card-header">
+          <div>
+            <div class="plan-nom">{{ p.nom }}</div>
+            <div class="plan-duree">
+              <mat-icon>schedule</mat-icon> {{ p.dureeLibelle }}
+            </div>
+          </div>
+          <span class="badge" [class.badge-ok]="p.estActif" [class.badge-off]="!p.estActif">
+            {{ p.estActif ? 'Actif' : 'Inactif' }}
+          </span>
+        </div>
+
+        <div class="plan-prix">{{ p.prix }} <span class="dt">DT</span></div>
+
+        <p *ngIf="p.description" class="plan-desc">{{ p.description }}</p>
+
+        <div class="plan-actions">
+          <button class="btn-action btn-edit" (click)="ouvrirModifier(p)" title="Modifier">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button class="btn-action"
+                  [class.btn-toggle-on]="p.estActif"
+                  [class.btn-toggle-off]="!p.estActif"
+                  (click)="toggleActif(p)"
+                  [title]="p.estActif ? 'Désactiver' : 'Activer'">
+            <mat-icon>{{ p.estActif ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+          </button>
+          <button class="btn-action btn-delete" (click)="supprimer(p)" title="Supprimer">
+            <mat-icon>delete_outline</mat-icon>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ MODE FORMULAIRE ══════════════════ -->
+  <div *ngIf="mode === 'creer' || mode === 'modifier'" class="form-wrapper">
+
+    <div class="form-card">
+      <h3 class="form-title">
+        <mat-icon>{{ mode === 'creer' ? 'add_circle' : 'edit' }}</mat-icon>
+        {{ mode === 'creer' ? 'Nouveau plan' : 'Modifier · ' + planEnEdition?.nom }}
+      </h3>
+      <div class="form-divider"></div>
+
+      <div class="field-group">
+        <label class="field-label">Nom du plan</label>
+        <input class="field-input" [(ngModel)]="form.nom" placeholder="ex: Accès Libre">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Description (optionnel)</label>
+        <textarea class="field-input field-textarea" [(ngModel)]="form.description"
+                  placeholder="Décrivez ce plan..."></textarea>
+      </div>
+
+      <div class="row-2">
+        <div class="field-group">
+          <label class="field-label">Durée</label>
+          <select class="field-input field-select" [(ngModel)]="form.dureeEnMois">
+            <option *ngFor="let d of durees" [value]="d.value">{{ d.label }}</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Prix (DT)</label>
+          <input class="field-input" type="number" [(ngModel)]="form.prix"
+                 placeholder="0.00" min="0" step="0.5">
+        </div>
+      </div>
+
+      <div class="field-group statut-toggle">
+        <label class="field-label">Statut</label>
+        <div class="toggle-buttons">
+          <button type="button"
+                  (click)="form.estActif = true"
+                  [class]="form.estActif ? 'toggle-btn active-ouvert' : 'toggle-btn'">
+            <mat-icon style="font-size:14px">check_circle</mat-icon> Actif
+          </button>
+          <button type="button"
+                  (click)="form.estActif = false"
+                  [class]="!form.estActif ? 'toggle-btn active-ferme' : 'toggle-btn'">
+            <mat-icon style="font-size:14px">cancel</mat-icon> Inactif
+          </button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-secondary" (click)="annuler()" [disabled]="loadingForm">
+          <mat-icon>close</mat-icon> Annuler
+        </button>
+        <button class="btn-primary" (click)="submit()" [disabled]="loadingForm || !form.nom || form.prix < 0">
+          <mat-icon *ngIf="loadingForm" class="spin">sync</mat-icon>
+          <mat-icon *ngIf="!loadingForm">save</mat-icon>
+          {{ loadingForm ? 'Enregistrement...' : (mode === 'creer' ? 'Créer' : 'Enregistrer') }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retour -->
+  <div class="bottom-actions">
+    <button routerLink="/superadmin/dashboard" class="btn-back-bottom">
+      <mat-icon>arrow_back</mat-icon> Retour
+    </button>
+  </div>
+
+</div>

@@ -11,7 +11,7 @@ import { AuthService } from '@services/auth.service';
 export class LoginComponent {
   loading = false;
   error   = '';
-
+  showPassword = false;
   form = this.fb.group({
     email:      ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]

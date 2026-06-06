@@ -42,6 +42,7 @@ import { ListCoachComponent } from './membre/list-coach/list-coach.component';
 import { HomeRedirectGuard } from 'src/guards/home-redirect.guard';
 import { ListeReservationsComponent } from './admin/liste-reservations/liste-reservations.component';
 import{ MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
+import { PlansComponent } from './superadmin/plans/plans.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -76,7 +77,8 @@ const routes: Routes = [
       // APRÈS — composant SuperAdmin dédié (lecture seule)
       { path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },
       { path: 'sessions/planifier', component: PlanifierSessionSaComponent },
-      { path: 'salle-info', component: SalleInfoComponent }
+      { path: 'salle-info', component: SalleInfoComponent },
+      { path: 'plans', component: PlansComponent }
 
     ]
   },

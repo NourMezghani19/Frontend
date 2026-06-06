@@ -45,6 +45,19 @@
           <div class="stat-bar-fill stat-bar-fill--super" [style.width.%]="40"></div>
         </div>
       </div>
+      <div class="stat-card" routerLink="/superadmin/plans">
+      <div class="stat-top">
+        <div class="stat-icon stat-icon--plan">
+          <mat-icon>card_membership</mat-icon>
+        </div>
+        <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+      </div>
+      <div class="stat-value">{{ totalPlans }}</div>
+      <div class="stat-label">Plans d'abonnement</div>
+      <div class="stat-bar">
+        <div class="stat-bar-fill stat-bar-fill--plan" [style.width.%]="75"></div>
+      </div>
+    </div>
 
   
 
@@ -57,7 +70,10 @@
         <mat-icon>person_add</mat-icon>
         <span>Créer un compte</span>
       </a>
-  
+      <a routerLink="/superadmin/plans" class="btn-secondary">
+      <mat-icon>card_membership</mat-icon>
+      <span>Gérer les abonnements</span>
+    </a>
     </div>
 
   </div>

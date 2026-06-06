@@ -308,7 +308,25 @@ mat-error {
   margin: 2px 0 0 2px;
   font-weight: 600;
 }
+.eye-suffix {
+  color: #888;
+  transition: color .2s;
+  width: 26px !important;
+  height: 26px !important;
+  padding: 0 !important;
+  margin-right: 4px;
+}
 
+.eye-suffix:hover {
+  color: #e53935;
+}
+
+.eye-suffix .mat-icon {
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+}
 /* ── Mobile ── */
 @media (max-width: 768px) {
   :host { height: auto; overflow: auto; }

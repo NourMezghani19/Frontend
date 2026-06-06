@@ -65,14 +65,21 @@
           </mat-form-field>
         </div>
 
-        <div class="field-block">
-          <span class="field-label">Mot de passe</span>
-          <mat-form-field appearance="fill">
-            <input matInput formControlName="motDePasse" type="password" placeholder="••••••••">
-          </mat-form-field>
-          <p class="f-err" *ngIf="inv('motDePasse') && form.get('motDePasse')?.errors?.['required']">Obligatoire</p>
-          <p class="f-err" *ngIf="inv('motDePasse') && form.get('motDePasse')?.errors?.['minlength']">Minimum 6 caractères</p>
-        </div>
+       <div class="field-block">
+        <span class="field-label">Mot de passe</span>
+        <mat-form-field appearance="fill">
+          <input matInput formControlName="motDePasse" 
+                [type]="showPassword ? 'text' : 'password'" 
+                placeholder="••••••••">
+          <button mat-icon-button matSuffix type="button" 
+                  (click)="showPassword = !showPassword"
+                  class="eye-suffix">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+        <p class="f-err" *ngIf="inv('motDePasse') && form.get('motDePasse')?.errors?.['required']">Obligatoire</p>
+        <p class="f-err" *ngIf="inv('motDePasse') && form.get('motDePasse')?.errors?.['minlength']">Minimum 6 caractères</p>
+      </div>
 
         <button type="submit" class="btn-create" [disabled]="loading">
           {{ loading ? 'Création...' : 'Créer' }}

@@ -19,7 +19,7 @@ export class CreateAdminComponent {
   loading   = false;
   succesMsg = '';
   erreurMsg = '';
-
+  showPassword = false;
   form = this.fb.group({
     nom:        ['', Validators.required],
     prenom:     ['', Validators.required],
