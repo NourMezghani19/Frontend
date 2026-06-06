@@ -54,6 +54,7 @@ import { ListeReservationsComponent } from './admin/liste-reservations/liste-res
 import { SalleInfoComponent } from './superadmin/salle-info/salle-info.component';
 import { MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
 import { PlansComponent } from './superadmin/plans/plans.component';
+import { OffresComponent } from './membre/offres/offres.component';
 
 @NgModule({
   declarations: [
@@ -90,6 +91,7 @@ import { PlansComponent } from './superadmin/plans/plans.component';
     SalleInfoComponent,
     MembreSalleInfoComponent,
     PlansComponent,
+    OffresComponent,
   ],
   imports: [
     BrowserModule,

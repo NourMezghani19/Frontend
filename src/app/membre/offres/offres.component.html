@@ -1,0 +1,74 @@
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- ── HERO HEADER ── -->
+    <div class="hero-header">
+      <div class="hero-left">
+        <h1 class="page-title">Nos <span class="red-text">Tarifs</span></h1>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-ring deco-ring-1"></div>
+        <div class="deco-ring deco-ring-2"></div>
+        <mat-icon class="deco-icon">fitness_center</mat-icon>
+      </div>
+    </div>
+
+    <!-- ── ALERT ERREUR ── -->
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
+    </div>
+
+    <!-- ── LOADING ── -->
+    <div class="load-wrap" *ngIf="loading">
+      <span class="spinner"></span>
+      <p class="load-txt">Chargement des offres...</p>
+    </div>
+
+    <!-- ── CONTENU ── -->
+    <div *ngIf="!loading && !error" class="offres-wrapper">
+
+      
+
+      <!-- TABLE -->
+<div class="duree-row" *ngFor="let d of durees">
+
+  <div class="duree-label">
+    {{ d.label }}
+  </div>
+
+  <div class="offres-grid">
+
+    <ng-container *ngFor="let col of colonnes">
+
+      <div class="offre-card" *ngIf="getPrix(col,d.mois) !== null">
+
+        <div class="offre-prix">
+          {{ getPrix(col,d.mois) }} <span>DT</span>
+        </div>
+
+        <div class="offre-nom">
+          {{ col }}
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+</div>
+
+      <div class="info-footer-row">
+       
+
+        <div class="info-note">
+          <mat-icon class="info-note-icon">info_outline</mat-icon>
+          <span>Tous les abonnements incluent l'accès aux équipements et aux vestiaires.</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
