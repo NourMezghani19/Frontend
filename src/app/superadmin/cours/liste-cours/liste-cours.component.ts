@@ -136,27 +136,35 @@ export class ListeCoursComponentsuper implements OnInit {
   }
 
   // ── Getters stats résumé ──────────────────────────────
-  get totalSessions(): number {
-    return this.coursList.reduce((acc, c) => acc + ((c as any).sessionsParSemaine || 0), 0);
-  }
+ get totalSessions(): number {
+  return this.coursList.reduce((acc, c) => acc + (c.nbSessions ?? 0), 0);
+}
 
   get totalPlaces(): number {
     return this.coursList.reduce((acc, c) => acc + c.capaciteMax, 0);
   }
 
   get coursHommes(): number {
-  return this.coursList.filter(c => Number(c.genre) === 1).length;
+    return this.coursList.filter(c =>
+      c.genre === 1 || (c.genre as any) === 'Homme'
+    ).length;
   }
-
-  get coursFemmes(): number {
-    return this.coursList.filter(c => Number(c.genre) === 2).length;
+    get coursFemmes(): number {
+    return this.coursList.filter(c =>
+      c.genre === 2 || (c.genre as any) === 'Femme'
+    ).length;
   }
 
   get coursMixte(): number {
-    return this.coursList.filter(c => Number(c.genre) === 0).length;
+    return this.coursList.filter(c =>
+      c.genre === 0 || (c.genre as any) === 'Mixte'
+    ).length;
   }
-  get coursEnfants(): number {  
-    return this.coursList.filter(c => Number(c.genre) === 3).length;
+
+  get coursEnfants(): number {
+    return this.coursList.filter(c =>
+      c.genre === 3 || (c.genre as any) === 'Enfant'
+    ).length;
   }
   get maxCapacite(): number {
     return Math.max(...this.coursList.map(c => c.capaciteMax), 1);
