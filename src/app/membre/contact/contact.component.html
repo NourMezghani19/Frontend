@@ -1,0 +1,73 @@
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="contact-hero">
+
+    <!-- Côté gauche texte -->
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Support & Questions
+      </div>
+      <div class="hero-title-row">
+        <h1 class="hero-title">Envoyez-nous<br>un <span class="red-text">message</span></h1>
+      </div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="contact-form-wrap">
+
+      <div class="contact-card">
+        <div class="form-header">
+          <h2 class="form-title">Contact</h2>
+          <p class="form-sub">Tous les champs sont obligatoires</p>
+        </div>
+
+      <!-- Alertes -->
+      <div class="g-alert alert-ok" *ngIf="success">
+        <div class="g-dot"></div>{{ success }}
+      </div>
+      <div class="g-alert alert-err" *ngIf="error">
+        <div class="g-dot"></div>{{ error }}
+      </div>
+
+      <div class="form-fields">
+
+        <div class="field-group">
+          <label class="field-label">Nom et prénom</label>
+             <input class="field-input" type="text"
+               [(ngModel)]="form.nomPrenom"
+               placeholder="Votre nom complet">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Adresse e-mail</label>
+             <input class="field-input" type="email"
+               [(ngModel)]="form.email"
+               placeholder="exemple@gmail.com">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Sujet</label>
+             <input class="field-input" type="text"
+               [(ngModel)]="form.sujet"
+               placeholder="Objet de votre message">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Message</label>
+          <textarea class="field-input field-textarea"
+                    [(ngModel)]="form.message"
+                    placeholder="Écrivez votre message ici..."></textarea>
+        </div>
+
+        <button class="btn-send" (click)="envoyer()" [disabled]="loading">
+          <span class="spinner-sm" *ngIf="loading"></span>
+          {{ loading ? 'Envoi en cours...' : 'Envoyer le message' }}
+        </button>
+
+      </div>
+      </div>
+      </div>
+  </div>
+</div>

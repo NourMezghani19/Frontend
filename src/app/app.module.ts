@@ -55,6 +55,7 @@ import { SalleInfoComponent } from './superadmin/salle-info/salle-info.component
 import { MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
 import { PlansComponent } from './superadmin/plans/plans.component';
 import { OffresComponent } from './membre/offres/offres.component';
+import { ContactComponent } from './membre/contact/contact.component';
 
 @NgModule({
   declarations: [
@@ -92,6 +93,7 @@ import { OffresComponent } from './membre/offres/offres.component';
     MembreSalleInfoComponent,
     PlansComponent,
     OffresComponent,
+    ContactComponent,
   ],
   imports: [
     BrowserModule,

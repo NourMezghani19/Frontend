@@ -44,6 +44,7 @@ import { ListeReservationsComponent } from './admin/liste-reservations/liste-res
 import{ MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle-info.component';
 import { PlansComponent } from './superadmin/plans/plans.component';
 import { OffresComponent } from './membre/offres/offres.component';
+import { ContactComponent } from './membre/contact/contact.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -118,7 +119,8 @@ const routes: Routes = [
 
       { path: 'list-coach', component: ListCoachComponent },
       { path: 'infos', component: MembreSalleInfoComponent },
-      {path:'offres',component:OffresComponent}
+      {path:'offres',component:OffresComponent},
+      {path:'contact',component:ContactComponent}
 
 
     ],
