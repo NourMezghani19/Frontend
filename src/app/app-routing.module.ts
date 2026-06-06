@@ -47,6 +47,7 @@ import { OffresComponent } from './membre/offres/offres.component';
 import { ContactComponent } from './membre/contact/contact.component';
 import { MessagesContactComponent } from './admin/messages-contact/messages-contact.component';
 import { TemoignagesComponent } from './membre/temoignages/temoignages.component';
+import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -104,7 +105,8 @@ const routes: Routes = [
       // ✅ Page sessions générales (depuis navbar)
       { path: 'sessions', component: ListeSessionsComponent },
       { path: 'listereservation', component: ListeReservationsComponent },
-      {path:'messages', component: MessagesContactComponent}
+      {path:'messages', component: MessagesContactComponent},
+      {path:'avis', component: AdminAvisComponent}
     ],
   },
 

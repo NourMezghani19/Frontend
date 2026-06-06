@@ -1,0 +1,312 @@
+
+<app-admin-navbar></app-admin-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- Toast -->
+    <div *ngIf="toast" class="toast"
+         [ngClass]="toast.type === 'ok' ? 'toast-ok' : 'toast-err'">
+      {{ toast.msg }}
+    </div>
+
+    <!-- Header -->
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">Avis <span style="color:#dc2626">Membres</span></h1>
+        <p class="td-sub">
+          {{ stats.total }} avis au total · {{ stats.bloques }} bloqué(s) · moyenne {{ stats.moyenneNote }}/5
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-box stat-box-white">
+          <mat-icon>rate_review</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val">{{ stats.total }}</div>
+          <div class="stat-lbl">Total avis</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-danger">
+        <div class="stat-icon-box stat-box-red">
+          <mat-icon>block</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val" style="color:#f87171">{{ stats.bloques }}</div>
+          <div class="stat-lbl">Bloqués</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-ok">
+        <div class="stat-icon-box stat-box-green">
+          <mat-icon>visibility</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val" style="color:#86efac">{{ stats.visibles }}</div>
+          <div class="stat-lbl">Visibles</div>
+        </div>
+      </div>
+
+      <div class="stat-card stat-card-star">
+        <div class="stat-icon-box stat-box-star">
+          <mat-icon>star</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val" style="color:#fbbf24">{{ stats.moyenneNote }}</div>
+          <div class="stat-lbl">Note moyenne</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recherche & filtres -->
+    <div class="search-bar">
+      <input type="text"
+             [(ngModel)]="search"
+             class="search-input"
+             placeholder="Auteur, commentaire...">
+
+      <button class="btn-sessions"
+              [class.active-filter]="filtreBloques"
+              (click)="toggleFiltreBloques()">
+        <mat-icon style="font-size:15px;vertical-align:middle">
+          {{ filtreBloques ? 'filter_alt_off' : 'filter_alt' }}
+        </mat-icon>
+        {{ filtreBloques ? 'Bloqués seulement' : 'Tous les avis' }}
+      </button>
+
+      <button *ngIf="search" (click)="resetSearch()" class="btn-ghost">
+        Effacer
+      </button>
+    </div>
+
+    <!-- Erreur -->
+    <div class="g-alert alert-err" *ngIf="error">{{ error }}</div>
+
+    <!-- Table -->
+    <div class="glass-card">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner" style="padding:0">
+
+        <div *ngIf="loading" class="loader">
+          <span class="spinner"></span>
+          <span>Chargement des avis...</span>
+        </div>
+
+        <table *ngIf="!loading && avisFiltres.length > 0" class="gym-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Auteur</th>
+              <th>Commentaire</th>
+              <th>Note</th>
+              <th>Date</th>
+              <th>Statut</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of avisFiltres; let i = index"
+                [class.row-bloque]="a.estBloque">
+
+              <td class="td-sub" style="width:40px">{{ i + 1 }}</td>
+
+              <!-- Auteur -->
+              <td>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="msg-avatar">
+                    {{ getInitiales(a.auteurNom) }}
+                  </div>
+                  <div>
+                    <div class="td-main">{{ a.auteurNom }}</div>
+                    <div class="td-sub" *ngIf="a.estAnonyme"
+                         style="color:#f87171">Anonyme</div>
+                    <div class="td-sub" *ngIf="!a.estAnonyme">Membre</div>
+                  </div>
+                </div>
+              </td>
+
+              <!-- Commentaire -->
+              <td style="max-width:300px">
+                <div class="td-main" style="white-space:normal;line-height:1.5">
+                  {{ a.commentaire | slice:0:80 }}{{ a.commentaire.length > 80 ? '…' : '' }}
+                </div>
+              </td>
+
+              <!-- Note étoiles -->
+              <td>
+                <div class="stars-inline">
+                  <span *ngFor="let e of etoiles"
+                        [class.star-on]="e <= a.note"
+                        class="star-sm">★</span>
+                  <span class="note-num">{{ a.note }}/5</span>
+                </div>
+              </td>
+
+              <!-- Date -->
+              <td>
+                <div class="td-main">{{ a.creeLe | date:'dd/MM/yyyy' }}</div>
+                <div class="td-sub">{{ a.creeLe | date:'HH:mm' }}</div>
+              </td>
+
+              <!-- Statut -->
+              <td>
+                <span class="badge-active"  *ngIf="!a.estBloque">Visible</span>
+                <span class="badge-bloque"  *ngIf="a.estBloque">Bloqué</span>
+              </td>
+
+              <!-- Actions -->
+              <td style="text-align:right;white-space:nowrap"
+                  (click)="$event.stopPropagation()">
+
+                <button class="btn-action btn-action-eye"
+                        (click)="ouvrirDetail(a)"
+                        title="Voir l'avis">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button class="btn-action btn-action-toggle"
+                        (click)="toggleBlocage(a)"
+                        [disabled]="togglingId === a.id"
+                        [title]="a.estBloque ? 'Débloquer' : 'Bloquer'">
+                  <span *ngIf="togglingId !== a.id">
+                    <mat-icon>{{ a.estBloque ? 'lock_open' : 'lock' }}</mat-icon>
+                  </span>
+                  <span *ngIf="togglingId === a.id"
+                        class="spinner"
+                        style="width:12px;height:12px;border-width:2px"></span>
+                </button>
+
+                <button class="btn-action btn-action-del"
+                        (click)="ouvrirSuppression(a)"
+                        [disabled]="deletingId === a.id"
+                        title="Supprimer">
+                  <span *ngIf="deletingId !== a.id">
+                    <mat-icon>delete_outline</mat-icon>
+                  </span>
+                  <span *ngIf="deletingId === a.id"
+                        class="spinner"
+                        style="width:12px;height:12px;border-width:2px"></span>
+                </button>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!loading && avisFiltres.length === 0" class="empty-state">
+          <div class="empty-icon">💬</div>
+          <p>Aucun avis trouvé.</p>
+          <button (click)="resetSearch()" class="btn-ghost">Réinitialiser</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ MODAL DÉTAIL ══════════ -->
+<div class="modal-backdrop" *ngIf="avisDetail"
+     (click)="fermerDetail()"></div>
+
+<div class="modal-box modal-large" *ngIf="avisDetail">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body">
+
+    <!-- Header auteur -->
+    <div class="detail-header">
+      <div class="msg-avatar msg-avatar-lg">
+        {{ getInitiales(avisDetail.auteurNom) }}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="td-main" style="font-size:1rem;font-weight:800;color:#f1f5f9">
+          {{ avisDetail.auteurNom }}
+        </div>
+        <div class="td-sub">
+          {{ avisDetail.estAnonyme ? 'Visiteur anonyme' : 'Membre inscrit' }}
+        </div>
+        <div class="td-sub" style="margin-top:3px">
+          {{ avisDetail.creeLe | date:'dd/MM/yyyy à HH:mm' }}
+        </div>
+      </div>
+      <span class="badge-active"  *ngIf="!avisDetail.estBloque">Visible</span>
+      <span class="badge-bloque"  *ngIf="avisDetail.estBloque">Bloqué</span>
+    </div>
+
+    <!-- Note -->
+    <div class="detail-block">
+      <span class="detail-label">Note</span>
+      <div class="stars-detail">
+        <span *ngFor="let e of etoiles"
+              [class.star-on]="e <= avisDetail.note"
+              class="star-lg">★</span>
+        <span class="note-num-lg">{{ avisDetail.note }}/5</span>
+      </div>
+    </div>
+
+    <!-- Commentaire -->
+    <div class="detail-block">
+      <span class="detail-label">Commentaire</span>
+      <p class="detail-msg-val">{{ avisDetail.commentaire }}</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions" style="margin-top:24px">
+      <button class="btn-cancel" (click)="fermerDetail()">Fermer</button>
+
+      <button class="btn-confirm-toggle"
+              (click)="toggleBlocage(avisDetail); fermerDetail()"
+              [disabled]="togglingId === avisDetail.id">
+        <mat-icon style="font-size:16px;vertical-align:middle">
+          {{ avisDetail.estBloque ? 'lock_open' : 'lock' }}
+        </mat-icon>
+        {{ avisDetail.estBloque ? 'Débloquer' : 'Bloquer' }}
+      </button>
+
+      <button class="btn-confirm-delete"
+              (click)="ouvrirSuppression(avisDetail); fermerDetail()">
+        <mat-icon style="font-size:16px;vertical-align:middle">delete_outline</mat-icon>
+        Supprimer
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ MODAL SUPPRESSION ══════════ -->
+<div class="modal-backdrop" *ngIf="avisASupprimer"
+     (click)="fermerSuppression()"></div>
+
+<div class="modal-box" *ngIf="avisASupprimer">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body" style="text-align:center">
+
+    <div style="font-size:3rem;margin-bottom:15px">⚠️</div>
+
+    <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:10px">
+      Confirmer la suppression
+    </h3>
+
+    <p class="td-sub" style="margin-bottom:25px;line-height:1.6;font-size:.88rem">
+      Voulez-vous supprimer l'avis de<br>
+      <strong style="color:#fff;font-size:1rem">{{ avisASupprimer.auteurNom }}</strong> ?<br>
+      Cette action est irréversible.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerSuppression()">Annuler</button>
+      <button class="btn-confirm-delete"
+              (click)="confirmerSuppression()"
+              [disabled]="deletingId !== null">
+        <span *ngIf="!deletingId">Supprimer</span>
+        <span *ngIf="deletingId">Suppression...</span>
+      </button>
+    </div>
+
+  </div>
+</div>
