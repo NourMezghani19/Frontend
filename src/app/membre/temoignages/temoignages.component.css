@@ -1,0 +1,617 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+/* ══════════════════════════════
+   BASE
+══════════════════════════════ */
+:host {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ══════════════════════════════
+   PAGE
+══════════════════════════════ */
+.gym-page {
+  min-height: 100vh;
+  background: #000;
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+}
+
+.gym-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px;
+}
+
+/* ══════════════════════════════
+   PAGE HEADER
+══════════════════════════════ */
+.page-hrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.page-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.45);
+  margin-bottom: 10px;
+}
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e10600;
+}
+
+.page-title {
+  font-size: 34px;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 8px;
+  line-height: 1.1;
+}
+
+.red-text {
+  color: #e10600;
+}
+
+.page-sub {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 0;
+}
+
+/* ══════════════════════════════
+   ALERTES
+══════════════════════════════ */
+.g-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  backdrop-filter: blur(15px);
+}
+
+.alert-ok {
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  color: #4ade80;
+}
+
+.alert-err {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.g-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.alert-ok .g-dot  { background: #4ade80; }
+.alert-err .g-dot { background: #f87171; }
+
+/* ══════════════════════════════
+   BOUTONS
+══════════════════════════════ */
+.btn-verify {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: #e10600;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+}
+
+.btn-verify:hover:not(:disabled) {
+  background: #ff1a0e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(225, 6, 0, 0.35);
+}
+
+.btn-verify:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ghost2:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
+  color: #fff;
+}
+
+.btn-ghost2:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-ghost-sm {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-ghost-sm:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.btn-danger-sm {
+  padding: 6px 14px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-danger-sm:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ff8080;
+}
+
+.btn-back-bottom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-back-bottom:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ══════════════════════════════
+   MON AVIS (carte personnelle)
+══════════════════════════════ */
+.mon-avis-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.mon-avis-card::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: white;
+}
+
+.mon-avis-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* état bloqué */
+.avis-bloque {
+  border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+
+
+.mon-avis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 0;
+}
+
+.mon-avis-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.dot-vert {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: msiPulseGreen 2s ease-out infinite;
+}
+
+@keyframes msiPulseGreen {
+  0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5); }
+  70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+}
+
+.mon-avis-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.etoiles-row {
+  display: flex;
+  gap: 3px;
+  padding: 14px 24px 4px;
+}
+
+.mon-avis-txt {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+  padding: 0 24px 20px;
+  margin: 0;
+}
+
+.bloque-warn {
+  margin: 0 24px 20px;
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 10px;
+  font-size: 12px;
+  color: #f87171;
+  font-weight: 500;
+}
+
+/* ══════════════════════════════
+   FORMULAIRE AVIS
+══════════════════════════════ */
+.form-avis {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 36px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.form-avis::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, #ffffff, #8f8f8f);
+}
+
+.form-avis-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 20px;
+  padding: 24px 28px 0;
+}
+
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 28px 16px;
+}
+
+.star-pick {
+  font-size: 28px;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.15s, transform 0.15s;
+  line-height: 1;
+}
+
+.star-pick:hover,
+.star-pick.star-on {
+  color: #fbbf24;
+  transform: scale(1.15);
+}
+
+.star-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.45);
+  margin-left: 8px;
+}
+
+.form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 28px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  display: block;
+  transition: background 0.2s;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.form-input:focus {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.form-avis-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 28px;
+}
+
+/* ══════════════════════════════
+   SPINNER
+══════════════════════════════ */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: msiSpin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes msiSpin {
+  to { transform: rotate(360deg); }
+}
+
+.load-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 60px 0;
+}
+
+/* ══════════════════════════════
+   ÉTOILES (display)
+══════════════════════════════ */
+.star {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.18);
+  transition: color 0.15s;
+  line-height: 1;
+}
+
+.star.star-on {
+  color: #fbbf24;
+}
+
+/* ══════════════════════════════
+   GRILLE AVIS PUBLICS
+══════════════════════════════ */
+.avis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 8px;
+}
+
+.avis-card {
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.avis-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  margin: -22px -22px 0;
+  background: linear-gradient(90deg, rgba(255,255,255,0.12), transparent);
+  transition: background 0.3s;
+}
+
+.avis-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+.avis-card:hover::before {
+  background: linear-gradient(90deg, rgba(225,6,0,0.5), transparent);
+}
+
+/* Header carte */
+.avis-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avis-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+
+.avis-nom {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.avis-date {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: 2px;
+  letter-spacing: 0.3px;
+}
+
+/* Étoiles carte */
+.avis-etoiles {
+  display: flex;
+  gap: 2px;
+}
+
+/* Commentaire */
+.avis-commentaire {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.65;
+  margin: 0;
+  flex: 1;
+}
+
+/* Vide */
+.empty-avis {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 15px;
+  font-weight: 500;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+/* ══════════════════════════════
+   RETOUR
+══════════════════════════════ */
+.bottom-back {
+  display: flex;
+  justify-content: center;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media (max-width: 768px) {
+  .gym-content {
+    padding: 40px 20px;
+  }
+
+  .page-hrow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .page-title {
+    font-size: 26px;
+  }
+
+  .avis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-avis-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-avis-actions .btn-verify,
+  .form-avis-actions .btn-ghost2 {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mon-avis-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avis-card {
+    padding: 18px;
+  }
+
+  .star-pick {
+    font-size: 24px;
+  }
+}

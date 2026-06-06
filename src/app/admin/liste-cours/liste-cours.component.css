@@ -12,6 +12,23 @@
   color:       #f1f5f9;
   font-family: "Outfit", sans-serif;
 }
+.page-title{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2.4rem;
+  font-weight: 900;
+}
+
+.title-main{
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.title-accent{
+  color: #dc2626;
+  text-transform: uppercase;
+}
 
 .gym-content {
   max-width: 1280px;

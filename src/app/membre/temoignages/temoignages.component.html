@@ -1,0 +1,147 @@
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- Header -->
+    <div class="page-hrow">
+      <div>
+        
+        <h1 class="page-title">
+          Témoignages <span class="red-text">Membres</span>
+        </h1>
+        <p class="page-sub">
+          Découvrez les expériences de notre communauté
+        </p>
+      </div>
+      <button *ngIf="modeForm === 'aucun'" class="btn-verify" (click)="ouvrirCreer()">
+        + Donner mon avis
+        </button>
+    </div>
+
+    <!-- Alertes -->
+    <div class="g-alert alert-ok" *ngIf="success">
+      <div class="g-dot"></div>{{ success }}
+    </div>
+    <div class="g-alert alert-err" *ngIf="error">
+      <div class="g-dot"></div>{{ error }}
+    </div>
+
+    <!-- Mon avis existant -->
+    <ng-container *ngIf="modeForm === 'aucun' && mesAvis.length > 0">
+  <div class="mon-avis-card"
+       *ngFor="let avis of mesAvis"
+       [class.avis-bloque]="avis.estBloque">
+
+    <div class="mon-avis-header">
+      <div class="mon-avis-label">
+        <span class="dot-vert"></span> Mon avis
+        <span *ngIf="avis.estBloque" style="color:#f87171; margin-left:8px; font-size:12px;">
+          ⚠️ Masqué
+        </span>
+      </div>
+      <div class="mon-avis-actions">
+        <button class="btn-ghost-sm" (click)="ouvrirModifier(avis)">Modifier</button>
+        <button class="btn-danger-sm" (click)="supprimerAvis(avis)">Supprimer</button>
+      </div>
+    </div>
+
+    <div class="etoiles-row">
+      <span *ngFor="let e of etoiles"
+            [class.star-on]="e <= avis.note"
+            class="star">★</span>
+    </div>
+
+    <p class="mon-avis-txt">{{ avis.commentaire }}</p>
+    <div class="avis-date" style="font-size:12px; color:#888; margin-top:6px;">
+      {{ avis.creeLe | date:'dd/MM/yyyy' }}
+    </div>
+
+  </div>
+</ng-container>
+
+    <!-- Formulaire -->
+    <div class="form-avis" *ngIf="modeForm !== 'aucun'">
+      <h3 class="form-avis-title">
+        {{ modeForm === 'creer' ? ' Écrire un avis' : ' Modifier mon avis' }}
+      </h3>
+
+      <!-- Étoiles interactives -->
+      <div class="star-picker">
+        <span *ngFor="let e of etoiles"
+              class="star-pick"
+              [class.star-on]="e <= form.note"
+              (click)="setNote(e)">★</span>
+        <span class="star-label">{{ form.note }}/5</span>
+      </div>
+
+      <textarea class="form-input"
+                [(ngModel)]="form.commentaire"
+                placeholder="Partagez votre expérience..."
+                rows="4"></textarea>
+
+      <div class="form-avis-actions">
+        <button class="btn-ghost2" (click)="annuler()"
+                [disabled]="loadingForm">Annuler</button>
+        <button class="btn-verify" (click)="submit()"
+                [disabled]="loadingForm || !form.commentaire.trim()">
+          <span class="spinner" *ngIf="loadingForm"
+                style="width:16px;height:16px;border-width:2px"></span>
+          {{ loadingForm ? 'Publication...' :
+             (modeForm === 'creer' ? 'Publier' : 'Enregistrer') }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="load-wrap" *ngIf="loading">
+      <span class="spinner"></span>
+    </div>
+
+    <!-- Grille avis -->
+    <div *ngIf="!loading" class="avis-grid">
+      <div class="avis-card"
+           *ngFor="let a of avisPublics">
+      <div class="avis-header">
+
+    <div class="avis-avatar">
+        {{ getInitiales(a.auteurNom) }}
+    </div>
+
+    <div>
+
+        <div class="avis-nom">
+        {{ a.auteurNom }}
+
+        <span *ngIf="a.estAnonyme"
+                style="font-size:11px;
+                    color:#f87171;
+                    margin-left:6px;">
+            (Anonyme)
+        </span>
+        </div>
+
+        <div class="avis-date">
+        {{ a.creeLe | date:'dd/MM/yyyy' }}
+        </div>
+
+    </div>
+
+    </div>
+        <div class="avis-etoiles">
+          <span *ngFor="let e of etoiles"
+                [class.star-on]="e <= a.note"
+                class="star">★</span>
+        </div>
+        <p class="avis-commentaire">{{ a.commentaire }}</p>
+      </div>
+
+      <div *ngIf="avisPublics.length === 0" class="empty-avis">
+        <p> Aucun avis pour l'instant. Soyez le premier !</p>
+      </div>
+    </div>
+
+    
+
+  </div>
+</div>

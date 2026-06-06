@@ -1,0 +1,262 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+
+    <!-- Toast -->
+    <div *ngIf="toast" class="toast"
+         [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'">
+      {{ toast === 'ok' ? 'Message supprimé avec succès' : 'Erreur lors de la suppression' }}
+    </div>
+
+    <!-- Header -->
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">Messages <span style="color:#dc2626">Contact</span></h1>
+        <p class="td-sub">
+          {{ stats.total }} message(s) reçu(s) · {{ stats.nonLus }} non lu(s)
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon-box stat-box-white">
+          <mat-icon>mail</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val">{{ stats.total }}</div>
+          <div class="stat-lbl">Total reçus</div>
+        </div>
+      </div>
+      <div class="stat-card stat-card-danger">
+        <div class="stat-icon-box stat-box-red">
+          <mat-icon>mark_email_unread</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val" style="color:#f87171">{{ stats.nonLus }}</div>
+          <div class="stat-lbl">Non lus</div>
+        </div>
+      </div>
+      <div class="stat-card stat-card-ok">
+        <div class="stat-icon-box stat-box-green">
+          <mat-icon>mark_email_read</mat-icon>
+        </div>
+        <div>
+          <div class="stat-val" style="color:#86efac">{{ stats.lus }}</div>
+          <div class="stat-lbl">Lus</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recherche -->
+    <div class="search-bar">
+      <input type="text"
+             [(ngModel)]="search"
+             class="search-input"
+             placeholder="Nom, email, sujet...">
+
+      <button class="btn-sessions"
+              [class.active-filter]="filtreNonLus"
+              (click)="toggleFiltreNonLus()">
+        <mat-icon style="font-size:15px;vertical-align:middle">
+          {{ filtreNonLus ? 'filter_alt_off' : 'filter_alt' }}
+        </mat-icon>
+        {{ filtreNonLus ? 'Non lus seulement' : 'Tous les messages' }}
+      </button>
+
+      <button *ngIf="search" (click)="resetSearch()" class="btn-ghost">
+        Effacer
+      </button>
+    </div>
+
+    <!-- Erreur -->
+    <div class="g-alert alert-err" *ngIf="error" style="margin-bottom:20px">
+      {{ error }}
+    </div>
+
+    <!-- Table -->
+    <div class="glass-card">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner" style="padding:0">
+
+        <div *ngIf="loading" class="loader">
+          <span class="spinner"></span>
+          <span>Chargement des messages...</span>
+        </div>
+
+        <table *ngIf="!loading && messagesFiltres.length > 0" class="gym-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Expéditeur</th>
+              <th>Sujet</th>
+              <th>Reçu le</th>
+              <th>Statut</th>
+              <th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of messagesFiltres; let i = index"
+                [class.row-unread]="!m.lu">
+
+              <td class="td-sub" style="width:40px">{{ i + 1 }}</td>
+
+              <td>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div class="msg-avatar">
+                    {{ m.nomPrenom.charAt(0).toUpperCase() }}
+                  </div>
+                  <div>
+                    <div class="td-main" [class.unread-name]="!m.lu">
+                      {{ m.nomPrenom }}
+                    </div>
+                    <div class="td-sub">{{ m.email }}</div>
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <div class="td-main" [class.unread-name]="!m.lu">
+                  {{ m.sujet }}
+                </div>
+                <div class="td-sub msg-preview">
+                  {{ m.message | slice:0:55 }}{{ m.message.length > 55 ? '...' : '' }}
+                </div>
+              </td>
+
+              <td>
+                <div class="td-main">{{ m.envoyeLe | date:'dd/MM/yyyy' }}</div>
+                <div class="td-sub">{{ m.envoyeLe | date:'HH:mm' }}</div>
+              </td>
+
+              <td>
+                <span class="badge-active" *ngIf="m.lu">Lu</span>
+                <span class="badge-nonlu"  *ngIf="!m.lu">Non lu</span>
+              </td>
+
+              <td style="text-align:right;white-space:nowrap"
+                  (click)="$event.stopPropagation()">
+                <button class="btn-action btn-action-eye"
+                        (click)="ouvrirDetail(m)"
+                        title="Voir le message">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+                <button class="btn-action btn-action-del"
+                        (click)="ouvrirSuppression(m)"
+                        [disabled]="deletingId === m.id"
+                        title="Supprimer">
+                  <span *ngIf="deletingId !== m.id">
+                    <mat-icon>delete_outline</mat-icon>
+                  </span>
+                  <span *ngIf="deletingId === m.id"
+                        class="spinner"
+                        style="width:12px;height:12px;border-width:2px">
+                  </span>
+                </button>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+        <div *ngIf="!loading && messagesFiltres.length === 0" class="empty-state">
+          <div class="empty-icon">📭</div>
+          <p>Aucun message trouvé.</p>
+          <button (click)="resetSearch()" class="btn-ghost">Réinitialiser</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ MODAL DÉTAIL ══════════ -->
+<div class="modal-backdrop" *ngIf="messageDetail"
+     (click)="fermerDetail()"></div>
+
+<div class="modal-box modal-large" *ngIf="messageDetail">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body">
+
+    <!-- Header expéditeur -->
+    <div class="detail-header">
+      <div class="msg-avatar msg-avatar-lg">
+        {{ messageDetail.nomPrenom.charAt(0).toUpperCase() }}
+      </div>
+      <div style="flex:1;min-width:0">
+        <div class="td-main"
+             style="font-size:1rem;font-weight:800;color:#f1f5f9">
+          {{ messageDetail.nomPrenom }}
+        </div>
+        <div class="td-sub">{{ messageDetail.email }}</div>
+        <div class="td-sub" style="margin-top:3px">
+          {{ messageDetail.envoyeLe | date:'dd/MM/yyyy à HH:mm' }}
+        </div>
+      </div>
+      <span class="badge-active">Lu</span>
+    </div>
+
+    <!-- Sujet -->
+    <div class="detail-block">
+      <span class="detail-label">Sujet</span>
+      <p class="detail-sujet-val">{{ messageDetail.sujet }}</p>
+    </div>
+
+    <!-- Message -->
+    <div class="detail-block">
+      <span class="detail-label">Message</span>
+      <p class="detail-msg-val">{{ messageDetail.message }}</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="modal-actions" style="margin-top:24px">
+      <button class="btn-cancel" (click)="fermerDetail()">Fermer</button>
+      <button class="btn-confirm-delete"
+              (click)="ouvrirSuppression(messageDetail)">
+        <mat-icon style="font-size:16px;vertical-align:middle">
+          delete_outline
+        </mat-icon>
+        Supprimer
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════ MODAL SUPPRESSION ══════════ -->
+<div class="modal-backdrop" *ngIf="messageASupprimer"
+     (click)="fermerSuppression()"></div>
+
+<div class="modal-box" *ngIf="messageASupprimer">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body" style="text-align:center">
+
+    <div style="font-size:3rem;margin-bottom:15px">⚠️</div>
+
+    <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:10px">
+      Confirmer la suppression
+    </h3>
+
+    <p class="td-sub" style="margin-bottom:25px;line-height:1.6;font-size:.88rem">
+      Voulez-vous supprimer le message de<br>
+      <strong style="color:#fff;font-size:1rem">
+        {{ messageASupprimer.nomPrenom }}
+      </strong> ?<br>
+      Cette action est irréversible.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerSuppression()">Annuler</button>
+      <button class="btn-confirm-delete"
+              (click)="confirmerSuppression()"
+              [disabled]="deletingId !== null">
+        <span *ngIf="!deletingId">Supprimer</span>
+        <span *ngIf="deletingId">Suppression...</span>
+      </button>
+    </div>
+
+  </div>
+</div>

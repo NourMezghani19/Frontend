@@ -45,6 +45,8 @@ import{ MembreSalleInfoComponent } from './membre/membre-salle-info/membre-salle
 import { PlansComponent } from './superadmin/plans/plans.component';
 import { OffresComponent } from './membre/offres/offres.component';
 import { ContactComponent } from './membre/contact/contact.component';
+import { MessagesContactComponent } from './admin/messages-contact/messages-contact.component';
+import { TemoignagesComponent } from './membre/temoignages/temoignages.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -102,6 +104,7 @@ const routes: Routes = [
       // ✅ Page sessions générales (depuis navbar)
       { path: 'sessions', component: ListeSessionsComponent },
       { path: 'listereservation', component: ListeReservationsComponent },
+      {path:'messages', component: MessagesContactComponent}
     ],
   },
 
@@ -120,7 +123,8 @@ const routes: Routes = [
       { path: 'list-coach', component: ListCoachComponent },
       { path: 'infos', component: MembreSalleInfoComponent },
       {path:'offres',component:OffresComponent},
-      {path:'contact',component:ContactComponent}
+      {path:'contact',component:ContactComponent},
+      {path:'temoignages', component: TemoignagesComponent}
 
 
     ],

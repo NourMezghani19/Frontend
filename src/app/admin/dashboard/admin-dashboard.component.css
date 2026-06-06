@@ -68,9 +68,18 @@
 .dash-hero-title {
   font-size: 48px;
   font-weight: 800;
-  background: linear-gradient(90deg,#ffffff,#bfbfbf);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  margin: 0;
+  text-transform: uppercase;
+
+}
+
+.title-white {
+  color: #ffffff;
+}
+
+.title-red {
+  color: #dc2626;
+  margin-left: 10px;
 }
 .dash-hero-stat {
   display: inline-flex;

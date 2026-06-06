@@ -36,9 +36,20 @@ button, input, select { font-family: inherit; outline: none; }
   font-size: 48px;
   font-weight: 800;
   letter-spacing: -1px;
-  background: linear-gradient(90deg,#ffffff,#bfbfbf);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.title-white {
+  color: #ffffff;
+}
+
+.title-red {
+  margin-left: 12px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .btn-back {
   backdrop-filter: blur(15px);
