@@ -15,7 +15,9 @@
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+  background: rgba(10, 10, 10, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
 }
 /* ── Détail notification ───────────────────── */
 .cpf-notif-detail {
@@ -80,41 +82,6 @@
   line-height: 1.7;
   color: #d4d4d4;
   margin: 0;
-}
-/* --- Bouton d'Icône de Notification Mis à Jour --- */
-.cpf-notif-btn {
-  /* Supprimez les styles par défaut du bouton */
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
-
-  /* --- Éléments de Style Mis à Jour --- */
-  background-color: #cf1d1f; /* <- Changé en rouge (correspondant au style de l'image) */
-  color: white; /* Conserve le texte de l'icône/du bouton en blanc (ou noir selon le design original de l'icône) */
-  border-radius: 8px; /* Rayon de bordure correspondant à l'image */
-  
-  /* --- Dimensions et Positionnement Mis à Jour --- */
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 44px; /* Ajustez selon la taille souhaitée pour correspondre à l'image */
-  height: 44px;
-}
-
-/* --- Styles du Badge (Aucun changement nécessaire) --- */
-.cpf-notif-btn .cpf-badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  background-color: red; /* Rouge comme dans l'image */
-  color: white; /* Blanc comme dans l'image */
-  border-radius: 50%;
-  padding: 2px 6px;
-  font-size: 10px;
-  font-weight: bold;
 }
 /* ── LOGO ── */
 .cpf-logo {
@@ -287,17 +254,24 @@
 /* Bouton cloche */
 .cpf-notif-btn {
   position: relative;
-  background: transparent;
+  background: #cc0000;
+  color: #fff;
   border: none;
   font-size: 1.3rem;
   cursor: pointer;
-  padding: 6px 8px;
-  border-radius: 8px;
-  transition: background .2s;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  transition: background .2s, transform .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 .cpf-notif-btn:hover {
-  background: rgba(255,255,255,0.08);
+  background: #a80000;
+  transform: translateY(-1px);
 }
 
 /* Badge rouge */

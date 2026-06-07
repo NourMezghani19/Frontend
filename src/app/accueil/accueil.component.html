@@ -1,0 +1,517 @@
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<ng-container *ngIf="memberRole !== 'Membre'">
+  <nav class="navbar" [class.scrolled]="isScrolled">
+    <div class="nav-container">
+
+      <a class="nav-logo" routerLink="/">
+        <span class="logo-text">QLF</span>
+        <span class="logo-sub">GYM</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a (click)="scrollTo('hero')">Accueil</a></li>
+        <li><a (click)="scrollTo('cours')">Cours</a></li>
+        <li><a (click)="scrollTo('abonnements')">Abonnements</a></li>
+        <li><a (click)="scrollTo('contact')">Info</a></li>
+        <li><a (click)="scrollTo('coaches')">Coach</a></li>
+        <li><a (click)="scrollTo('avis')">Témoignage</a></li>
+        <li><a (click)="scrollTo('contact')">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <ng-container *ngIf="!isLoggedIn">
+          <button class="btn-outline" routerLink="/auth/login">Se connecter</button>
+          <button class="btn-download" routerLink="/auth/register">Télécharger</button>
+        </ng-container>
+        <ng-container *ngIf="isLoggedIn">
+          <span class="welcome-text">Bonjour, {{ membrePrenom }}</span>
+          <button class="btn-outline" routerLink="/membre/dashboard">Mon espace</button>
+          <button class="btn-ghost" (click)="logout()">Déconnexion</button>
+        </ng-container>
+      </div>
+
+      <!-- Mobile burger -->
+      <button class="burger" (click)="toggleMenu()" [class.open]="menuOpen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" [class.open]="menuOpen">
+      <a (click)="scrollTo('cours'); toggleMenu()">Cours</a>
+      <a (click)="scrollTo('abonnements'); toggleMenu()">Abonnements</a>
+      <a (click)="scrollTo('coaches'); toggleMenu()">Coachs</a>
+      <a (click)="scrollTo('avis'); toggleMenu()">Témoignages</a>
+      <a (click)="scrollTo('contact'); toggleMenu()">Contact</a>
+      <div class="mobile-actions">
+        <ng-container *ngIf="!isLoggedIn">
+          <button class="btn-outline" routerLink="/auth/login" (click)="toggleMenu()">Se connecter</button>
+          <button class="btn-download" routerLink="/auth/register" (click)="toggleMenu()">Télécharger</button>
+        </ng-container>
+        <ng-container *ngIf="isLoggedIn">
+          <button class="btn-outline" routerLink="/membre/dashboard" (click)="toggleMenu()">Mon espace</button>
+          <button class="btn-danger" (click)="logout()">Déconnexion</button>
+        </ng-container>
+      </div>
+    </div>
+  </nav>
+</ng-container>
+
+<app-navbar *ngIf="memberRole === 'Membre'"></app-navbar>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-noise"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>Salle ouverte - accès 7/7</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="title-line">FORCE TON</span>
+      <span class="title-accent">CORPS.</span>
+      <span class="title-sub">DÉPASSE TES LIMITES.</span>
+    </h1>
+
+    <p class="hero-desc">
+      Rejoignez QLF Gym — cours collectifs, coachs certifiés,
+      programmes personnalisés et suivi nutritionnel intelligent.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn-primary btn-xl" (click)="scrollTo('abonnements')">
+        NOUS REJOINDRE
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+      <button class="btn-ghost btn-xl" (click)="scrollTo('cours')">
+        Voir les cours
+      </button>
+    </div>
+
+ 
+  </div>
+
+  <div class="scroll-indicator" (click)="scrollTo('cours')">
+    <div class="scroll-arrow"></div>
+  </div>
+  
+</section>
+
+
+<section id="cours" class="section section-cours">
+  <div class="container">
+  <div class="section-header">
+  <span class="section-tag">NOS COURS</span>
+  <span class="section-tag-line"></span>
+  <h2 class="section-title">
+    Choisissez <span style="-webkit-text-fill-color: initial; color: #e8102a;">votre discipline</span>
+  </h2>
+  <p class="section-desc">Des cours adaptés à tous les niveaux, animés par des coachs certifiés.</p>
+</div>
+
+    <!-- Skeleton -->
+    <div class="loading-grid" *ngIf="loadingCours">
+      <div class="skeleton-card skeleton-base" *ngFor="let i of [1,2,3]"></div>
+    </div>
+
+    <!-- Grille -->
+    <div class="acc-cm-grid" *ngIf="!loadingCours && coursAffiches.length > 0">
+      <div class="acc-cm-card"
+           *ngFor="let c of (showTousCours ? coursAffiches : coursAffiches.slice(0,3))">
+
+        <div class="acc-cm-stripe"></div>
+
+        <div class="acc-cm-body">
+
+          <!-- Top : titre + badge -->
+          <div class="acc-cm-top">
+            <h2 class="acc-cm-title">{{ c.nom }}</h2>
+            <span class="acc-cm-badge">{{ $any(c).genreLabel }}</span>
+          </div>
+
+          <!-- Places -->
+          <p class="acc-cm-places">{{ c.capaciteMax }} places disponibles</p>
+
+          <!-- Infos -->
+          <div class="acc-cm-infos">
+            <div class="acc-cm-info-item">
+              <mat-icon class="acc-cm-icon">person</mat-icon>
+              <span>Coach : <strong>{{ $any(c).coachNomComplet || '—' }}</strong></span>
+            </div>
+            <div class="acc-cm-info-item">
+              <mat-icon class="acc-cm-icon">event</mat-icon>
+              <span>{{ c.jourSemaine || 'Plusieurs créneaux' }}</span>
+            </div>
+            <div class="acc-cm-info-item" *ngIf="$any(c).heureDebut">
+              <mat-icon class="acc-cm-icon">schedule</mat-icon>
+              <span class="acc-cm-time">{{ $any(c).heureDebut }} — {{ $any(c).heureFin }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="acc-cm-footer">
+          <ng-container *ngIf="!isLoggedIn">
+            <div class="acc-guest-alert">
+              <mat-icon style="font-size:15px;height:15px;width:15px;">lock</mat-icon>
+              <span>Membres uniquement</span>
+              <a routerLink="/auth/login" class="acc-btn-login">Se connecter</a>
+            </div>
+          </ng-container>
+
+          <ng-container *ngIf="isLoggedIn">
+            <button class="acc-btn-reserver" (click)="allerAuxSessions(c.nom)">
+             Aller pour passer une reservation
+            </button>
+          </ng-container>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Voir plus -->
+   <div class="acc-voir-plus-wrapper"
+        *ngIf="!loadingCours && coursAffiches.length > 3">
+    <button class="acc-btn-voir-plus" (click)="showTousCours = !showTousCours">
+        {{ showTousCours ? 'Voir moins' : 'Voir plus (' + (coursAffiches.length - 3) + ' autres)' }}
+    </button>
+    </div>
+
+    <!-- Empty -->
+    <div class="empty-state" *ngIf="!loadingCours && coursAffiches.length === 0">
+      <p>Aucun cours disponible.</p>
+    </div>
+
+  </div>
+</section>
+
+        
+ 
+
+<!-- ═══════════════════════════════════════════════
+     ABONNEMENTS
+════════════════════════════════════════════════ -->
+<section id="abonnements" class="section section-abonnements">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">ABONNEMENTS</span>
+      <span class="section-tag-line"></span>
+      <h2 class="section-title">
+        Abonnements <span style="-webkit-text-fill-color: initial; color: #e8102a;">sans engagement</span>
+      </h2>
+      <p class="section-desc">Des formules flexibles adaptées à votre rythme de vie.</p>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="loading-plans" *ngIf="loadingPlans">
+      <div class="skeleton-plan skeleton-base" *ngFor="let i of [1,2,3]"></div>
+    </div>
+
+    <div class="acc-cm-grid" *ngIf="!loadingPlans">
+      <div class="acc-cm-card"
+           *ngFor="let p of plans; let i = index"
+           [class.plan-featured-card]="i === 1">
+
+        <div class="acc-cm-stripe" [class.stripe-featured]="i === 1"></div>
+
+        <div class="acc-cm-body">
+
+          <!-- Badge populaire -->
+          <div class="plan-popular-badge" *ngIf="i === 1">
+            ⭐ Le plus populaire
+          </div>
+
+          <!-- Top -->
+          <div class="acc-cm-top">
+            <h2 class="acc-cm-title">{{ p.nom }}</h2>
+          </div>
+
+          <!-- Prix -->
+          <div class="plan-price-row">
+            <span class="plan-amount">{{ p.prix }}</span>
+            <span class="plan-currency">TND</span>
+            <span class="plan-period">/ {{ p.dureeLibelle }}</span>
+          </div>
+
+          <!-- Features -->
+          <div class="acc-cm-infos" *ngIf="getPlanFeatures(p).length > 0">
+            <div class="acc-cm-info-item"
+                 *ngFor="let f of getPlanFeatures(p)">
+              <mat-icon class="acc-cm-icon">check_circle</mat-icon>
+              <span>{{ f }}</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="acc-cm-footer">
+          <button class="acc-btn-reserver"
+                  [class.acc-btn-outline]="i !== 1"
+                  (click)="choisirPlan(p)">
+            Choisir cette formule
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     INFOS PRATIQUES
+════════════════════════════════════════════════ -->
+<section id="contact" class="section section-contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">INFOS PRATIQUES</span>
+      <span class="section-tag-line"></span>
+      <h2 class="section-title">Nous trouver facilement</h2>
+    </div>
+
+    <div class="contact-grid" *ngIf="salleInfo">
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail">
+          <span class="contact-label">ADRESSE</span>
+          <span class="contact-value">{{ salleInfo.adresse }}</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail">
+          <span class="contact-label">HORAIRES</span>
+          <div class="horaires-list">
+            <div class="horaire-row" *ngFor="let h of groupesHoraires">
+              <span class="horaire-jours">{{ h.label }}</span>
+              <span class="horaire-heures" *ngIf="h.estOuvert">{{ h.heureOuverture }} – {{ h.heureFermeture }}</span>
+              <span class="horaire-ferme" *ngIf="!h.estOuvert">Fermé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail">
+          <span class="contact-label">TÉLÉPHONE</span>
+          <span class="contact-value">{{ salleInfo.telephone }}</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail">
+          <span class="contact-label">EMAIL</span>
+          <span class="contact-value">{{ salleInfo.lienFacebook || 'contact@qlfgym.tn' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="contact-grid" *ngIf="!salleInfo">
+      <div class="skeleton-card skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     COACHES
+════════════════════════════════════════════════ -->
+<section id="coaches" class="section section-coaches">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">NOTRE ÉQUIPE</span>
+      <span class="section-tag-line"></span>
+      <h2 class="section-title">Des coachs certifiés & passionnés</h2>
+    </div>
+
+    <div class="coaches-grid" *ngIf="!loadingCoaches">
+      <div
+        class="coach-card"
+        *ngFor="let c of coaches; let i = index"
+        [style.animation-delay]="i * 80 + 'ms'">
+
+        <div class="coach-avatar">
+          <img
+            *ngIf="c.photoUrl"
+            [src]="c.photoUrl"
+            [alt]="c.prenom + ' ' + c.nom"
+            (error)="onImgError($event)">
+          <div class="coach-initials" *ngIf="!c.photoUrl">
+            {{ c.prenom[0] }}{{ c.nom[0] }}
+          </div>
+        </div>
+
+        <div class="coach-overlay"></div>
+        <div class="coach-badge">Coach</div>
+        <div class="coach-status" [class.disponible]="c.disponible"></div>
+
+        <div class="coach-info">
+          <h3 class="coach-name">{{ c.prenom }} {{ c.nom }}</h3>
+          <span class="coach-specialite">{{ c.specialite }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading-grid" *ngIf="loadingCoaches">
+      <div class="skeleton-coach skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     AVIS
+════════════════════════════════════════════════ -->
+<section id="avis" class="section section-avis">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">TÉMOIGNAGES</span>
+      <span class="section-tag-line"></span>
+      <h2 class="section-title">Ce que disent nos membres</h2>
+    </div>
+
+    <!-- Cards avis publiés -->
+    <div class="avis-grid" *ngIf="!loadingAvis && avisVisibles.length > 0">
+      <div
+        class="avis-card"
+        *ngFor="let a of avisVisibles; let i = index"
+        [style.animation-delay]="i * 60 + 'ms'">
+        <div class="avis-quote">"</div>
+        <p class="avis-commentaire">{{ a.commentaire }}</p>
+        <div class="avis-footer">
+          <div class="avis-avatar">{{ a.auteurNom[0] }}</div>
+          <div class="avis-meta">
+            <span class="avis-auteur">{{ a.auteurNom }}</span>
+            <div class="avis-stars">
+              <span
+                *ngFor="let s of getStars(a.note)"
+                class="star"
+                [class.filled]="s">★</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skeleton avis -->
+    <div class="avis-grid" *ngIf="loadingAvis">
+      <div class="skeleton-card skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
+    </div>
+
+    <!-- Formulaire -->
+    <div class="avis-form-wrapper">
+      <h3 class="avis-form-title">Avis</h3>
+
+      <form class="avis-form" (ngSubmit)="submitAvis()">
+
+        <!-- Prénom si non connecté -->
+        <div class="form-group" *ngIf="!isLoggedIn">
+          <input
+            type="text"
+            class="form-input"
+            placeholder="Votre prénom"
+            [(ngModel)]="avisForm.nomAnonyme"
+            name="nomAnonyme">
+        </div>
+
+        <!-- Étoiles -->
+        <div class="form-group">
+          <div class="star-rating">
+            <span
+              *ngFor="let n of [1,2,3,4,5]"
+              class="star-input"
+              [class.active]="n <= avisForm.note"
+              (click)="setNote(n)">★</span>
+          </div>
+        </div>
+
+        <!-- Commentaire -->
+        <div class="form-group">
+          <textarea
+            class="form-textarea"
+            placeholder="Message"
+            rows="4"
+            [(ngModel)]="avisForm.commentaire"
+            name="commentaire"
+            required></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="btn-primary btn-submit"
+          [disabled]="submittingAvis">
+          {{ submittingAvis ? 'Envoi...' : 'Envoi' }}
+        </button>
+
+        <p class="avis-success" *ngIf="avisSuccess">✅ Votre avis a été soumis, merci !</p>
+        <p class="avis-error" *ngIf="avisError">❌ {{ avisError }}</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <span class="logo-text">QLF</span><span class="logo-sub">GYM</span>
+      </div>
+      <p>Votre espace fitness nouvelle génération.</p>
+      <div class="footer-social">
+        <a [href]="salleInfo?.lienFacebook || '#'" target="_blank" class="social-link">f</a>
+        <a [href]="salleInfo?.lienInstagram || '#'" target="_blank" class="social-link">in</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>NAVIGATION</h4>
+      <ul>
+        <li><a (click)="scrollTo('hero')">Accueil</a></li>
+        <li><a (click)="scrollTo('cours')">Nos cours</a></li>
+        <li><a (click)="scrollTo('abonnements')">Abonnements</a></li>
+        <li><a (click)="scrollTo('coaches')">Coachs</a></li>
+        <li><a (click)="scrollTo('contact')">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>COURS</h4>
+      <ul>
+        <li *ngFor="let c of cours.slice(0, 5)">
+          <a (click)="scrollTo('cours')">{{ c.nom }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>INFORMATIONS</h4>
+      <ul>
+        <li><a>{{ salleInfo?.telephone }}</a></li>
+        <li><a>{{ salleInfo?.adresse }}</a></li>
+        <li><a (click)="scrollTo('contact')">Accès & Plan</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ currentYear }} QLF Gym. Tous droits réservés.</span>
+  </div>
+</footer>

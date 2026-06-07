@@ -49,6 +49,7 @@ import { MessagesContactComponent } from './admin/messages-contact/messages-cont
 import { TemoignagesComponent } from './membre/temoignages/temoignages.component';
 import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
+import { AccueilComponent } from './accueil/accueil.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -56,6 +57,7 @@ const routes: Routes = [
     canActivate: [HomeRedirectGuard],
     component: LoginComponent,
   },
+  {path:"acceuil", component: AccueilComponent},
   { path: 'unauthorized', component: UnauthorizedComponent },
 
   {

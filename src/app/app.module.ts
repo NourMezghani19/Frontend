@@ -60,6 +60,7 @@ import { MessagesContactComponent } from './admin/messages-contact/messages-cont
 import { TemoignagesComponent } from './membre/temoignages/temoignages.component';
 import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
+import { AccueilComponent } from './accueil/accueil.component';
 
 @NgModule({
   declarations: [
@@ -102,6 +103,7 @@ import { ReglementComponent } from './superadmin/reglement/reglement.component';
     TemoignagesComponent,
     AdminAvisComponent,
     ReglementComponent,
+    AccueilComponent,
   ],
   imports: [
     BrowserModule,
