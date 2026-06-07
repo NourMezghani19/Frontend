@@ -48,6 +48,7 @@ import { ContactComponent } from './membre/contact/contact.component';
 import { MessagesContactComponent } from './admin/messages-contact/messages-contact.component';
 import { TemoignagesComponent } from './membre/temoignages/temoignages.component';
 import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
+import { ReglementComponent } from './superadmin/reglement/reglement.component';
 const routes: Routes = [
   { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
   {
@@ -83,7 +84,8 @@ const routes: Routes = [
       { path: 'cours/:coursId/sessions', component: ListeSessionsSaComponent },
       { path: 'sessions/planifier', component: PlanifierSessionSaComponent },
       { path: 'salle-info', component: SalleInfoComponent },
-      { path: 'plans', component: PlansComponent }
+      { path: 'plans', component: PlansComponent },
+      {path:'reglement', component: ReglementComponent}
 
     ]
   },

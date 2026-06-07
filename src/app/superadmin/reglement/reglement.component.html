@@ -1,0 +1,104 @@
+<div class="page">
+  <div class="page-content">
+
+    <!-- Toast -->
+    <div *ngIf="toast"
+         class="alert"
+         [ngClass]="toast === 'ok' ? 'alert-success' : 'alert-error'">
+      {{ toastMsg }}
+    </div>
+
+    <!-- Header -->
+    <div class="page-header">
+
+      <div>
+        <h2 class="page-title">
+          Règlement <span class="highlight">Intérieur</span>
+        </h2>
+
+        <div class="subtitle">
+          Modifiez et diffusez le règlement aux membres
+        </div>
+      </div>
+
+      <div class="header-actions">
+
+        <button class="btn-secondary"
+                (click)="envoyerRappel()"
+                [disabled]="rappel">
+          <mat-icon>notifications_active</mat-icon>
+          {{ rappel ? 'Envoi...' : 'Envoyer le rappel' }}
+        </button>
+
+        <button class="btn-edit"
+                *ngIf="!modeEdition"
+                (click)="modeEdition = true">
+          <mat-icon>edit</mat-icon>
+          Modifier
+        </button>
+
+        <button class="btn-primary"
+                *ngIf="modeEdition"
+                (click)="sauvegarder()"
+                [disabled]="saving">
+          <mat-icon>save</mat-icon>
+          {{ saving ? 'Sauvegarde...' : 'Sauvegarder' }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Chargement -->
+    <div *ngIf="loading" class="loading">
+      <mat-icon class="spin">autorenew</mat-icon>
+      Chargement...
+    </div>
+
+    <!-- Formulaire -->
+    <div *ngIf="!loading" class="reglement-form">
+
+      <!-- Titre -->
+      <div class="form-group">
+        <label class="form-label">Titre du règlement</label>
+
+        <input type="text"
+               [(ngModel)]="reglement.titre"
+               class="form-control"
+               [disabled]="!modeEdition"
+               placeholder="Titre du règlement..." />
+      </div>
+
+      <!-- Date -->
+      <div class="form-meta">
+        <mat-icon style="font-size:14px;height:14px;width:14px;">
+          schedule
+        </mat-icon>
+
+        Dernière modification :
+        <strong>
+          {{ reglement.dateModification | date:'dd/MM/yyyy à HH:mm' }}
+        </strong>
+      </div>
+
+      <!-- Contenu -->
+      <div class="form-group">
+        <label class="form-label">Contenu du règlement</label>
+
+        <textarea
+          [(ngModel)]="reglement.contenu"
+          class="form-control reglement-textarea"
+          rows="25"
+          [disabled]="!modeEdition"
+          placeholder="Saisissez le règlement intérieur...">
+        </textarea>
+      </div>
+
+     
+
+    </div>
+
+  </div>
+</div>

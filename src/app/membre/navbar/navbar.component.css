@@ -17,6 +17,70 @@
   z-index: 1000;
   box-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
 }
+/* ── Détail notification ───────────────────── */
+.cpf-notif-detail {
+  width: 420px;
+  max-height: 520px;
+}
+
+.cpf-notif-back {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background .2s;
+}
+
+.cpf-notif-back:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.cpf-notif-back mat-icon {
+  color: #ffffff;
+  font-size: 22px;
+  width: 22px;
+  height: 22px;
+}
+
+.cpf-notif-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  color: #ffffff;
+
+}
+
+.cpf-notif-detail-date {
+  font-size: 0.75rem;
+  color: #888;
+  padding: 6px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.cpf-notif-detail-contenu {
+  padding: 16px;
+  overflow-y: auto;
+  max-height: 400px;
+}
+
+.cpf-notif-detail-contenu pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #d4d4d4;
+  margin: 0;
+}
 /* --- Bouton d'Icône de Notification Mis à Jour --- */
 .cpf-notif-btn {
   /* Supprimez les styles par défaut du bouton */

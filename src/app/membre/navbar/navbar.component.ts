@@ -18,9 +18,10 @@ export class NavbarComponent implements OnInit, OnDestroy {
   currentUser: any = null;
   photoUrl: string | null = null;
 
-  notifications:   Notification[] = [];
+  notifications: Notification[] = [];
   showNotifPanel = false;
-  private subs   = new Subscription();
+  notifSelectionnee: Notification | null = null; // ✅ Pour afficher le détail
+  private subs = new Subscription();
 
   constructor(
     private auth:         AuthService,
@@ -47,7 +48,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
         })
     );
 
-    // ✅ Recharge les notifs en temps réel via SignalR
     this.subs.add(
       this.signalRSvc.notification$.subscribe(() => {
         this.loadNotifications();
@@ -59,7 +59,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   private loadUser(): void {
     this.currentUser = this.auth.getCurrentUser();
-
     if (this.currentUser?.role === 'Membre' && this.currentUser?.userId) {
       this.membreSvc.getProfil(this.currentUser.userId).subscribe({
         next: (profil) => {
@@ -75,7 +74,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
       this.photoService.setPhoto(null);
     }
   }
-  
 
   loadNotifications(): void {
     if (!this.currentUser?.userId) return;
@@ -89,24 +87,39 @@ export class NavbarComponent implements OnInit, OnDestroy {
     return this.notifications.filter(n => !n.lue).length;
   }
 
-  toggleNotifPanel(): void { this.showNotifPanel = !this.showNotifPanel; }
+  toggleNotifPanel(): void {
+    this.showNotifPanel = !this.showNotifPanel;
+    this.notifSelectionnee = null; // Fermer le détail si on rouvre le panel
+  }
 
-  // ✅ Clic sur une notification → marquer lue + naviguer vers détail
-  // src/app/membre/navbar/navbar.component.ts
+  // ✅ Clic sur une notification → marquer lue + afficher détail
+  ouvrirDetailNotification(n: Notification, event: Event): void {
+    event.stopPropagation();
 
-// Garde une seule version de cette fonction
-ouvrirDetailNotification(n: any, event: Event): void {
-  event.stopPropagation();
-  this.marquerCommeLu(n.id); // Assure-toi que cette méthode existe plus bas
-  if (n.type === 'RESERVATION') {
-this.router.navigate(['/membre/mes-reservations']);}
-  this.showNotifPanel = false;
-}
+    // Marquer comme lue via API
+    if (!n.lue) {
+      this.notifSvc.marquerLue(n.id).subscribe({
+        next: () => { n.lue = true; },
+        error: () => {}
+      });
+    }
 
-marquerCommeLu(id: number): void {
-  // Appel à ton service de notification ici
-  console.log('Notification marquée comme lue', id);
-}
+    // Si c'est le règlement intérieur → afficher dans modal intégré
+    if (n.type === 'ReglementInterne') {
+      this.notifSelectionnee = n;
+      return;
+    }
+
+    // Autres types → naviguer
+    if (n.type === 'RESERVATION') {
+      this.router.navigate(['/membre/mes-reservations']);
+    }
+
+    this.showNotifPanel = false;
+  }
+
+  fermerDetail(): void { this.notifSelectionnee = null; }
+
   toutMarquerLu(): void {
     if (!this.currentUser?.userId) return;
     this.notifSvc.toutMarquerLu(this.currentUser.userId).subscribe({
@@ -115,7 +128,20 @@ marquerCommeLu(id: number): void {
     });
   }
 
-  fermerPanel(): void { this.showNotifPanel = false; }
+  fermerPanel(): void {
+    this.showNotifPanel = false;
+    this.notifSelectionnee = null;
+  }
+
+  // ✅ Icône selon le type de notification
+  getIcone(type: string): string {
+    switch (type) {
+      case 'ReglementInterne': return '📋';
+      case 'RESERVATION':      return '🏋️';
+      case 'ANNULATION':       return '❌';
+      default:                 return '🔔';
+    }
+  }
 
   get role(): string | null { return this.currentUser?.role ?? null; }
 

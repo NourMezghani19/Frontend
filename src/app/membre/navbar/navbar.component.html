@@ -53,64 +53,84 @@
   <div class="cpf-right">
 
     <!-- 🔔 CLOCHE NOTIFICATIONS -->
-    <div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
+   <!-- 🔔 CLOCHE NOTIFICATIONS -->
+<div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
 
-      <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
-        <mat-icon>notifications</mat-icon>
-        <span class="cpf-badge" *ngIf="nonLuesCount > 0">
-          {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
-        </span>
+  <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
+    <mat-icon>notifications</mat-icon>
+    <span class="cpf-badge" *ngIf="nonLuesCount > 0">
+      {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
+    </span>
+  </button>
+
+  <!-- PANEL LISTE -->
+  <div class="cpf-notif-panel" *ngIf="showNotifPanel && !notifSelectionnee">
+
+    <div class="cpf-notif-header">
+      <span class="cpf-notif-title">Notifications</span>
+      <button class="cpf-notif-tout-lire"
+              *ngIf="nonLuesCount > 0"
+              (click)="toutMarquerLu()">
+        Tout marquer lu
       </button>
+    </div>
 
-      <!-- PANEL -->
-      <div class="cpf-notif-panel" *ngIf="showNotifPanel">
+    <div class="cpf-notif-list">
 
-        <!-- Header panel -->
-        <div class="cpf-notif-header">
-          <span class="cpf-notif-title">Notifications</span>
-          <button
-            class="cpf-notif-tout-lire"
-            *ngIf="nonLuesCount > 0"
-            (click)="toutMarquerLu()">
-            Tout marquer lu
-          </button>
-        </div>
+      <div *ngIf="notifications.length === 0" class="cpf-notif-empty">
+        Aucune notification
+      </div>
 
-        <!-- Liste -->
-        <div class="cpf-notif-list">
+      <div *ngFor="let n of notifications"
+           class="cpf-notif-item cpf-notif-item--clickable"
+           [class.cpf-notif-unread]="!n.lue"
+           (click)="ouvrirDetailNotification(n, $event)">
 
-          <div *ngIf="notifications.length === 0" class="cpf-notif-empty">
-            Aucune notification
+        <span class="cpf-notif-ico">{{ getIcone(n.type) }}</span>
+
+        <div class="cpf-notif-body">
+          <div class="cpf-notif-item-title">{{ n.titre }}</div>
+          <div class="cpf-notif-item-contenu">
+            <!-- Aperçu court pour le règlement -->
+            {{ n.contenu.length > 60 ? (n.contenu | slice:0:60) + '...' : n.contenu }}
           </div>
-
-          <!-- ✅ CLIC sur la notification → navigue vers détail réservation -->
-          <div
-            *ngFor="let n of notifications"
-            class="cpf-notif-item cpf-notif-item--clickable"
-            [class.cpf-notif-unread]="!n.lue"
-            (click)="ouvrirDetailNotification(n, $event)">
-
-            <!-- Icône selon type -->
-            <span class="cpf-notif-ico">
-              {{ n.type === 'RESERVATION' ? '' : '' }}
-            </span>
-
-            <div class="cpf-notif-body">
-              <div class="cpf-notif-item-title">{{ n.titre }}</div>
-              <div class="cpf-notif-item-contenu">{{ n.contenu }}</div>
-              <div class="cpf-notif-item-date">
-                {{ n.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
-              </div>
-            </div>
-
-            <!-- Point non lue -->
-            <span class="cpf-notif-dot" *ngIf="!n.lue"></span>
-
+          <div class="cpf-notif-item-date">
+            {{ n.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
           </div>
         </div>
+
+        <span class="cpf-notif-dot" *ngIf="!n.lue"></span>
 
       </div>
     </div>
+  </div>
+
+  <!-- ✅ PANEL DÉTAIL — Règlement Intérieur -->
+  <div class="cpf-notif-panel cpf-notif-detail" 
+       *ngIf="showNotifPanel && notifSelectionnee">
+
+    <div class="cpf-notif-header">
+      <button class="cpf-notif-back" (click)="fermerDetail()">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <span class="cpf-notif-title">{{ notifSelectionnee.titre }}</span>
+      <button class="cpf-notif-close" (click)="fermerPanel()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="cpf-notif-detail-date">
+      {{ notifSelectionnee.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
+    </div>
+
+    <!-- Contenu du règlement avec retours à la ligne -->
+    <div class="cpf-notif-detail-contenu">
+      <pre>{{ notifSelectionnee.contenu }}</pre>
+    </div>
+
+  </div>
+
+</div>
 
     <!-- Avatar -->
     <div class="cpf-avatar"
