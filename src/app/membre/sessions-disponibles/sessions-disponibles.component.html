@@ -13,8 +13,9 @@
 
     <header class="cm-header">
       <h1 class="cm-title">
-        Sessions <span style="color: #cc0000">Disponibles</span>
-      </h1>
+      <span class="title-white">Sessions </span>
+      <span class="title-red">Disponibles</span>
+    </h1>
     </header>
 
     <div class="cm-search-bar">
@@ -83,11 +84,7 @@
                   <span class="btn-reserve-confirme" style="flex: 1"
                     > Confirmée</span
                   >
-                <!-- <button
-                    class="cm-btn-annuler-confirme"
-                    (click)="annulerRapide(s.id)"
-                    title="Se désister"
-                  >--> 
+              
                   <button
                     class="cm-btn-annuler-confirme"
                     (click)="ouvrirModalAnnulation(s.id)"
@@ -103,11 +100,7 @@
                   <span class="btn-reserve-bloque" style="flex: 1"
                     > En Attente</span
                   >
-                <!-- <button
-                    class="cm-btn-annuler-quick"
-                    (click)="annulerRapide(s.id)"
-                    title="Annuler"
-                  >--> 
+               
                   <button
                     class="cm-btn-annuler-quick"
                     (click)="ouvrirModalAnnulation(s.id)"
@@ -117,20 +110,7 @@
                   </button>
                 </ng-container>
 
-            <!--  <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
-                  <span
-                    class="status-pill rejetee"
-                    style="
-                      color: #dc2626;
-                      font-weight: bold;
-                      font-size: 0.9em;
-                      flex: 1;
-                    "
-                  >
-                    Refusée par l'admin
-                  </span>
-                 
-                </ng-container>-->
+      
                 <ng-container *ngIf="getStatutReservation(s.id) === 'rejetee'">
                   <button
                     class="btn-reserver"

@@ -205,12 +205,11 @@
 <section id="abonnements" class="section section-abonnements">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">ABONNEMENTS</span>
+      <span class="section-tag-abo">ABONNEMENTS</span>
       <span class="section-tag-line"></span>
-      <h2 class="section-title">
-        Abonnements <span style="-webkit-text-fill-color: initial; color: #e8102a;">sans engagement</span>
-      </h2>
-      <p class="section-desc">Des formules flexibles adaptées à votre rythme de vie.</p>
+      <h2 class="section-title">Abonnements
+        <span style="-webkit-text-fill-color: initial; color: #e8102a;">sans engagement</span></h2>
+      <p class="section-desc-abo">Des formules flexibles adaptées à votre rythme de vie.</p>
     </div>
 
     <!-- Skeleton -->
@@ -220,34 +219,30 @@
 
     <div class="acc-cm-grid" *ngIf="!loadingPlans">
       <div class="acc-cm-card"
-           *ngFor="let p of plans; let i = index"
+           *ngFor="let p of plansAffiches; let i = index"
            [class.plan-featured-card]="i === 1">
 
         <div class="acc-cm-stripe" [class.stripe-featured]="i === 1"></div>
 
         <div class="acc-cm-body">
 
-          <!-- Badge populaire -->
           <div class="plan-popular-badge" *ngIf="i === 1">
-            ⭐ Le plus populaire
+            <mat-icon style="font-size:15px;height:15px;width:15px;">star</mat-icon>
+            Le plus populaire
           </div>
 
-          <!-- Top -->
           <div class="acc-cm-top">
             <h2 class="acc-cm-title">{{ p.nom }}</h2>
           </div>
 
-          <!-- Prix -->
           <div class="plan-price-row">
             <span class="plan-amount">{{ p.prix }}</span>
             <span class="plan-currency">TND</span>
             <span class="plan-period">/ {{ p.dureeLibelle }}</span>
           </div>
 
-          <!-- Features -->
           <div class="acc-cm-infos" *ngIf="getPlanFeatures(p).length > 0">
-            <div class="acc-cm-info-item"
-                 *ngFor="let f of getPlanFeatures(p)">
+            <div class="acc-cm-info-item" *ngFor="let f of getPlanFeatures(p)">
               <mat-icon class="acc-cm-icon">check_circle</mat-icon>
               <span>{{ f }}</span>
             </div>
@@ -255,17 +250,21 @@
 
         </div>
 
-        <!-- Footer -->
-        <div class="acc-cm-footer">
-          <button class="acc-btn-reserver"
-                  [class.acc-btn-outline]="i !== 1"
-                  (click)="choisirPlan(p)">
-            Choisir cette formule
-          </button>
-        </div>
-
       </div>
     </div>
+
+    <!-- Voir plus +3 -->
+    <div class="acc-voir-plus-wrapper" *ngIf="!loadingPlans && plansAffiches.length < plans.length">
+      <button class="acc-btn-voir-plus" (click)="voirPlusPlans()">
+        Voir plus ({{ plans.length - plansAffiches.length }} autres)
+      </button>
+    </div>
+    <div class="acc-voir-plus-wrapper" *ngIf="!loadingPlans && plansAffiches.length > 3">
+      <button class="acc-btn-voir-plus" (click)="voirMoinsPlans()">
+        Voir moins
+      </button>
+    </div>
+
   </div>
 </section>
 
@@ -275,100 +274,147 @@
 <section id="contact" class="section section-contact">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">INFOS PRATIQUES</span>
+      <span class="section-tag-info">INFOS PRATIQUES</span>
       <span class="section-tag-line"></span>
-      <h2 class="section-title">Nous trouver facilement</h2>
+      <h2 class="section-title-info">
+        Nous trouver <span style="-webkit-text-fill-color: initial; color: #e8102a;">facilement</span>
+    </h2>
+      <p class="section-desc-info">Retrouvez-nous à notre adresse, consultez nos horaires et contactez-nous.</p>
     </div>
 
-    <div class="contact-grid" *ngIf="salleInfo">
-      <div class="contact-card">
-        <div class="contact-icon">📍</div>
-        <div class="contact-detail">
-          <span class="contact-label">ADRESSE</span>
-          <span class="contact-value">{{ salleInfo.adresse }}</span>
+    <div class="info-grid" *ngIf="salleInfo">
+
+      <!-- ADRESSE -->
+      <div class="info-card">
+        <div class="acc-cm-stripe"></div>
+        <div class="info-card-body">
+        <div class="info-icon-wrap">
+            <mat-icon class="info-icon">place</mat-icon>
+        </div>
+          <div class="info-detail">
+            <span class="info-label">ADRESSE</span>
+            <span class="info-value">{{ salleInfo.adresse }}</span>
+          </div>
         </div>
       </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">🕐</div>
-        <div class="contact-detail">
-          <span class="contact-label">HORAIRES</span>
-          <div class="horaires-list">
-            <div class="horaire-row" *ngFor="let h of groupesHoraires">
-              <span class="horaire-jours">{{ h.label }}</span>
-              <span class="horaire-heures" *ngIf="h.estOuvert">{{ h.heureOuverture }} – {{ h.heureFermeture }}</span>
-              <span class="horaire-ferme" *ngIf="!h.estOuvert">Fermé</span>
+      <!-- HORAIRES -->
+      <div class="info-card">
+        <div class="acc-cm-stripe"></div>
+        <div class="info-card-body">
+          <div class="info-icon-wrap">
+            <mat-icon class="info-icon">schedule</mat-icon>
+        </div>
+          <div class="info-detail">
+            <span class="info-label">HORAIRES</span>
+            <div class="horaires-list">
+              <div class="horaire-row" *ngFor="let h of groupesHoraires">
+                <span class="horaire-jours">{{ h.label }}</span>
+                <span class="horaire-heures" *ngIf="h.estOuvert">{{ h.heureOuverture }} – {{ h.heureFermeture }}</span>
+                <span class="horaire-ferme" *ngIf="!h.estOuvert">Fermé</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">📞</div>
-        <div class="contact-detail">
-          <span class="contact-label">TÉLÉPHONE</span>
-          <span class="contact-value">{{ salleInfo.telephone }}</span>
+      <!-- TÉLÉPHONE -->
+      <div class="info-card">
+        <div class="acc-cm-stripe"></div>
+        <div class="info-card-body">
+          <div class="info-icon-wrap">
+            <mat-icon class="info-icon">phone</mat-icon>
+            </div>
+          <div class="info-detail">
+            <span class="info-label">TÉLÉPHONE</span>
+            <span class="info-value">{{ salleInfo.telephone }}</span>
+          </div>
         </div>
       </div>
 
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-detail">
-          <span class="contact-label">EMAIL</span>
-          <span class="contact-value">{{ salleInfo.lienFacebook || 'contact@qlfgym.tn' }}</span>
+      <!-- EMAIL -->
+      <div class="info-card">
+        <div class="acc-cm-stripe"></div>
+        <div class="info-card-body">
+          <div class="info-icon-wrap">
+            <mat-icon class="info-icon">mail_outline</mat-icon>
+            </div>
+          <div class="info-detail">
+            <span class="info-label">EMAIL</span>
+            <span class="info-value">{{ salleInfo.lienFacebook || 'contact@qlfgym.tn' }}</span>
+          </div>
         </div>
       </div>
+
     </div>
 
     <!-- Skeleton -->
-    <div class="contact-grid" *ngIf="!salleInfo">
+    <div class="info-grid" *ngIf="!salleInfo">
       <div class="skeleton-card skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
     </div>
+
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════
-     COACHES
-════════════════════════════════════════════════ -->
 <section id="coaches" class="section section-coaches">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">NOTRE ÉQUIPE</span>
+      <span class="section-tag-coach">NOTRE ÉQUIPE</span>
       <span class="section-tag-line"></span>
-      <h2 class="section-title">Des coachs certifiés & passionnés</h2>
+      <h2 class="section-title-info">
+        Des coachs <span style="-webkit-text-fill-color: initial; color: #e8102a;">certifiés & passionnés</span>
+      </h2>
+      <p class="section-desc-info">Une équipe de professionnels dédiés à votre progression.</p>
     </div>
 
-    <div class="coaches-grid" *ngIf="!loadingCoaches">
-      <div
-        class="coach-card"
-        *ngFor="let c of coaches; let i = index"
-        [style.animation-delay]="i * 80 + 'ms'">
+    <div class="coaches-photo-grid" *ngIf="!loadingCoaches">
+      <div class="coach-photo-card"
+           *ngFor="let c of (showTousCoaches ? coaches : coaches.slice(0, 4)); let i = index"
+           [style.animation-delay]="i * 80 + 'ms'">
 
-        <div class="coach-avatar">
-          <img
-            *ngIf="c.photoUrl"
-            [src]="c.photoUrl"
-            [alt]="c.prenom + ' ' + c.nom"
-            (error)="onImgError($event)">
-          <div class="coach-initials" *ngIf="!c.photoUrl">
-            {{ c.prenom[0] }}{{ c.nom[0] }}
-          </div>
+        <!-- Image pleine carte -->
+        <img
+          *ngIf="c.photoUrl"
+          [src]="c.photoUrl"
+          [alt]="c.prenom + ' ' + c.nom"
+          (error)="onImgError($event)"
+          class="coach-photo-img">
+
+        <!-- Initiales si pas de photo -->
+        <div class="coach-photo-initials" *ngIf="!c.photoUrl">
+          {{ c.prenom[0] }}{{ c.nom[0] }}
         </div>
 
-        <div class="coach-overlay"></div>
-        <div class="coach-badge">Coach</div>
-        <div class="coach-status" [class.disponible]="c.disponible"></div>
+        <!-- Stripe en haut -->
+        <div class="coach-photo-stripe"></div>
 
-        <div class="coach-info">
-          <h3 class="coach-name">{{ c.prenom }} {{ c.nom }}</h3>
-          <span class="coach-specialite">{{ c.specialite }}</span>
+        <!-- Overlay dégradé bas -->
+        <div class="coach-photo-overlay"></div>
+
+        <!-- Badge Coach -->
+        <span class="coach-photo-badge">Coach</span>
+
+        <!-- Nom + spécialité en bas -->
+        <div class="coach-photo-info">
+          <h3 class="coach-photo-name">{{ c.prenom }} {{ c.nom }}</h3>
+          <span class="coach-photo-specialite" *ngIf="c.specialite">{{ c.specialite }}</span>
         </div>
+
       </div>
     </div>
 
-    <div class="loading-grid" *ngIf="loadingCoaches">
+    <!-- Voir plus -->
+    <div class="acc-voir-plus-wrapper" *ngIf="!loadingCoaches && coaches.length > 4">
+      <button class="acc-btn-voir-plus" (click)="showTousCoaches = !showTousCoaches">
+        {{ showTousCoaches ? 'Voir moins' : 'Voir plus (' + (coaches.length - 4) + ' autres)' }}
+      </button>
+    </div>
+
+    <!-- Skeleton -->
+    <div class="coaches-photo-grid" *ngIf="loadingCoaches">
       <div class="skeleton-coach skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
     </div>
+
   </div>
 </section>
 
@@ -377,71 +423,78 @@
 ════════════════════════════════════════════════ -->
 <section id="avis" class="section section-avis">
   <div class="container">
+
     <div class="section-header">
-      <span class="section-tag">TÉMOIGNAGES</span>
+      <span class="section-tag-avis">TÉMOIGNAGES</span>
       <span class="section-tag-line"></span>
-      <h2 class="section-title">Ce que disent nos membres</h2>
+      <h2 class="section-title-info">
+        Ce que disent <span style="-webkit-text-fill-color: initial; color: #e8102a;">nos membres</span>
+      </h2>
     </div>
 
-    <!-- Cards avis publiés -->
-    <div class="avis-grid" *ngIf="!loadingAvis && avisVisibles.length > 0">
-      <div
-        class="avis-card"
-        *ngFor="let a of avisVisibles; let i = index"
-        [style.animation-delay]="i * 60 + 'ms'">
-        <div class="avis-quote">"</div>
-        <p class="avis-commentaire">{{ a.commentaire }}</p>
-        <div class="avis-footer">
-          <div class="avis-avatar">{{ a.auteurNom[0] }}</div>
-          <div class="avis-meta">
-            <span class="avis-auteur">{{ a.auteurNom }}</span>
-            <div class="avis-stars">
-              <span
-                *ngFor="let s of getStars(a.note)"
-                class="star"
-                [class.filled]="s">★</span>
+    <!-- Cards avis -->
+    <div class="avis-grid-new" *ngIf="!loadingAvis && avisVisibles.length > 0">
+      <div class="avis-card-new"
+           *ngFor="let a of avisVisibles; let i = index">
+
+        <div class="avis-card-stripe"></div>
+
+        <div class="avis-card-body">
+          <div class="avis-quote-new">"</div>
+          <p class="avis-commentaire-new">{{ a.commentaire }}</p>
+        </div>
+
+        <div class="avis-card-footer-new">
+          <div class="avis-sep"></div>
+          <div class="avis-author-row">
+            <div class="avis-avatar-new">{{ a.auteurNom[0] }}</div>
+            <div class="avis-meta-new">
+              <span class="avis-auteur-new">{{ a.auteurNom }}</span>
+              <div class="avis-stars-new">
+                <span *ngFor="let s of getStars(a.note)"
+                      class="star-new"
+                      [class.filled]="s">★</span>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </div>
 
-    <!-- Skeleton avis -->
-    <div class="avis-grid" *ngIf="loadingAvis">
+    <!-- Skeleton -->
+    <div class="avis-grid-new" *ngIf="loadingAvis">
       <div class="skeleton-card skeleton-base" *ngFor="let i of [1,2,3,4]"></div>
     </div>
 
     <!-- Formulaire -->
-    <div class="avis-form-wrapper">
-      <h3 class="avis-form-title">Avis</h3>
+    <div class="avis-form-wrapper-new">
+      <h3 class="avis-form-title-new">Avis</h3>
 
-      <form class="avis-form" (ngSubmit)="submitAvis()">
+      <form class="avis-form-new" (ngSubmit)="submitAvis()">
 
-        <!-- Prénom si non connecté -->
         <div class="form-group" *ngIf="!isLoggedIn">
           <input
             type="text"
-            class="form-input"
+            class="form-input-new"
             placeholder="Votre prénom"
             [(ngModel)]="avisForm.nomAnonyme"
             name="nomAnonyme">
         </div>
 
-        <!-- Étoiles -->
         <div class="form-group">
-          <div class="star-rating">
-            <span
-              *ngFor="let n of [1,2,3,4,5]"
-              class="star-input"
-              [class.active]="n <= avisForm.note"
-              (click)="setNote(n)">★</span>
+          <div class="star-rating-new">
+            <span *ngFor="let n of [1,2,3,4,5]"
+                  class="star-pick-new"
+                  [class.filled]="n <= avisForm.note"
+                  (click)="setNote(n)">★</span>
+            <span class="star-label-new">{{ avisForm.note }}/5</span>
           </div>
         </div>
 
-        <!-- Commentaire -->
         <div class="form-group">
           <textarea
-            class="form-textarea"
+            class="form-textarea-new"
             placeholder="Message"
             rows="4"
             [(ngModel)]="avisForm.commentaire"
@@ -451,15 +504,16 @@
 
         <button
           type="submit"
-          class="btn-primary btn-submit"
+          class="btn-avis-submit"
           [disabled]="submittingAvis">
           {{ submittingAvis ? 'Envoi...' : 'Envoi' }}
         </button>
 
-        <p class="avis-success" *ngIf="avisSuccess">✅ Votre avis a été soumis, merci !</p>
-        <p class="avis-error" *ngIf="avisError">❌ {{ avisError }}</p>
+        <p class="avis-success" *ngIf="avisSuccess"> Votre avis a été soumis, merci !</p>
+        <p class="avis-error" *ngIf="avisError"> {{ avisError }}</p>
       </form>
     </div>
+
   </div>
 </section>
 
@@ -514,4 +568,13 @@
   <div class="footer-bottom">
     <span>© {{ currentYear }} QLF Gym. Tous droits réservés.</span>
   </div>
+  <button
+  class="scroll-top-btn"
+  *ngIf="showScrollTop"
+  (click)="scrollToTop()"
+  aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
 </footer>

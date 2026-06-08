@@ -1,5 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+/* ══════════════════════════════
+   PAGE HEADER
+══════════════════════════════ */
 
+.msi-page-header {
+  margin-bottom: 35px;
+}
+
+.msi-page-title {
+  font-size: 42px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  color: #fff;
+  margin: 0;
+  line-height: 1;
+}
+
+.msi-page-title-red {
+  color: #cc0000;
+}
+
+.msi-page-subtitle {
+  margin-top: 10px;
+  color: rgba(255,255,255,.45);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .msi-page-title {
+    font-size: 32px;
+  }
+
+  .msi-page-subtitle {
+    font-size: 14px;
+  }
+}
 /* ══════════════════════════════
    RESET & BASE
 ══════════════════════════════ */

@@ -20,6 +20,34 @@
   align-items: center;
   gap: 15px;
 }
+.gym-time-info{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:8px;
+}
+
+.gym-day{
+  color:#9ca3af;
+  font-size:.9rem;
+  font-weight:500;
+}
+
+.gym-separator{
+  color:#666;
+}
+
+.gym-time{
+  color:#39e639;
+  font-weight:700;
+  font-size:.95rem;
+}
+
+.gym-header-content{
+  display:flex;
+  flex-direction:column;
+}
+
 
 /* FILTER BUTTONS */
 .filter-toggle {
@@ -35,6 +63,78 @@
   color: #aaa;
   cursor: pointer;
   transition: 0.2s;
+}
+/* TITRE */
+.gym-main-title{
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0;
+}
+
+.gym-main-title span{
+  color: #cc0000;
+}
+
+/* JOUR */
+.gym-day{
+  color: rgba(255,255,255,0.75);
+  font-size: .95rem;
+  font-weight: 500;
+}
+
+/* SÉPARATEUR */
+.gym-separator{
+  color: #cc0000;
+  font-weight: 700;
+}
+
+/* HEURE */
+.gym-time{
+  color: #cc0000;
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+/* BADGE SESSION */
+.session-pill{
+  background: rgba(204,0,0,.15);
+  border: 1px solid rgba(204,0,0,.3);
+  color: #fff;
+}
+
+/* POINT ANIMÉ */
+.session-pill .pulse-dot{
+  background: #cc0000;
+}
+
+/* FILTRE ACTIF */
+.filter-btn.active{
+  background: linear-gradient(90deg,#cc0000,#ff3333);
+  color: #fff;
+}
+
+/* STRIPE CARTE COACH EN SÉANCE */
+.card-top-stripe.red-stripe{
+  background: linear-gradient(90deg,#cc0000,#ff3333);
+}
+
+/* AVATAR COACH EN SÉANCE */
+.avatar-wrap.dispo-avatar{
+  border-color:#cc0000;
+}
+
+/* BADGE EN SÉANCE */
+.badge-dispo{
+  background: rgba(204,0,0,.15);
+  color: #ff6666;
+  border: 1px solid rgba(204,0,0,.25);
+}
+
+/* DOT SUR PHOTO */
+.online-dot{
+  background:#cc0000;
+  box-shadow:0 0 0 4px rgba(204,0,0,.25);
 }
 
 .filter-btn:hover {
@@ -89,9 +189,15 @@
 }
 .gym-page.dark-gym {
   background: #0f0f0f;
-  min-height: 100vh;
+  /* don't force full viewport height — keep natural flow like other pages */
+  min-height: auto;
   color: #eee;
   padding: 2rem 1.5rem;
+}
+
+.gym-content {
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .coaches-grid {

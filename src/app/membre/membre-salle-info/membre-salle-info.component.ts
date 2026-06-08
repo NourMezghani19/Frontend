@@ -82,10 +82,10 @@ export class MembreSalleInfoComponent implements OnInit {
     this.groupesHoraires = groupes;
   }
 
-  // "lundi, mardi, mercredi" → "Lundi – Mercredi"
+  // "lundi, mardi, mercredi" → "Lundi..Mercredi"
   private buildLabel(jours: string[]): string {
     if (jours.length === 1) return this.capitalize(jours[0]);
-    return `${this.capitalize(jours[0])} – ${this.capitalize(jours[jours.length - 1])}`;
+    return `${this.capitalize(jours[0])}..${this.capitalize(jours[jours.length - 1])}`;
   }
 
   private capitalize(s: string): string {

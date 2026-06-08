@@ -171,5 +171,17 @@ app-create-admin {
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
 
+/* Global page container to ensure consistent spacing across pages */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Standard section spacing used across main pages */
+.section {
+  padding: 96px 0;
+}
+
 
 

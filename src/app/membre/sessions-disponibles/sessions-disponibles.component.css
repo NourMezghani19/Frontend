@@ -21,12 +21,17 @@
   font-size: 42px;
   font-weight: 800;
   text-transform: uppercase;
-  background: linear-gradient(90deg, #ffffff, #888);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  margin: 0 0 6px;
+  margin: 0;
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+.title-white {
+  color: #ffffff;
 }
 
+.title-red {
+  color: #cc0000;
+}
 .cm-sub {
   color: #666;
   font-size: 15px;

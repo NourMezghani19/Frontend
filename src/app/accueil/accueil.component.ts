@@ -9,7 +9,6 @@ import { SalleInfoService }      from '../../services/salle-info.service';
 import { CoachService }          from '../../services/coach.service';
 import { AvisService }           from '../../services/avis.service';
 
-import { Cours }           from '../../models/cours.model';
 import { PlanAbonnement }  from '../../models/plan-abonnement.model';
 import {
   SalleInfoResponse,
@@ -18,8 +17,7 @@ import {
 } from '../../models/salle-info.model';
 import { Coach }           from '../../models/coach.model';
 import { AvisResponse, CreerAvisDto } from '../../models/avis.model';
-import { ReservationService } from '../../services/reservation.service';
-import { CreateReservationDto, Reservation } from '../../models/reservation.model';
+import {Reservation } from '../../models/reservation.model';
 import { SessionCours } from '../../models/cours.model';
 // Adapte le chemin selon ton projet
 import { AuthService } from '../../services/auth.service'; // ou ton service JWT
@@ -51,6 +49,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
   reserving = false;
   toast: 'ok' | 'err' | null = null;
   toastMsg = '';
+  plansAffiches: PlanAbonnement[] = [];
 genreOptions = [
   { label: 'Tous',    value: 'tous'   },
   { label: 'Mixte',   value: 'Mixte'  },
@@ -63,6 +62,11 @@ selectedGenre: string = 'tous';
   /* ── Plans ────────────────────────────────────── */
   plans:        PlanAbonnement[] = [];
   loadingPlans  = true;
+  showTousPlans = false;
+  private plansVisibles = 3;
+
+  
+
 
   /* ── Salle ────────────────────────────────────── */
   salleInfo:     SalleInfoResponse | null = null;
@@ -72,6 +76,7 @@ selectedGenre: string = 'tous';
   /* ── Coaches ──────────────────────────────────── */
   coaches:       Coach[] = [];
   loadingCoaches = true;
+  showTousCoaches = false;
 
   /* ── Avis ─────────────────────────────────────── */
   avisVisibles:  AvisResponse[] = [];
@@ -108,6 +113,8 @@ selectedGenre: string = 'tous';
     crossfit    : '⚡',
   };
 showTousCours = false;
+showScrollTop = false;
+
 
   constructor(
     private coursService:   CoursService,
@@ -129,6 +136,7 @@ showTousCours = false;
     this.loadSalleInfo();
     this.loadCoaches();
     this.loadAvis();
+
   }
 
   ngOnDestroy(): void {
@@ -142,12 +150,16 @@ showTousCours = false;
   @HostListener('window:scroll')
   onScroll(): void {
     this.isScrolled = window.scrollY > 60;
+    this.showScrollTop = window.scrollY > 400; 
   }
 
   scrollTo(id: string): void {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  scrollToTop(): void {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
   toggleMenu(): void {
     this.menuOpen = !this.menuOpen;
@@ -236,11 +248,22 @@ getCoursIcon(nom: string): string {
     this.planService.getAll(true)
       .pipe(takeUntil(this.destroy$), finalize(() => this.loadingPlans = false))
       .subscribe({
-        next: data => { this.plans = data; },
+      next: data => {
+        this.plans = data;
+        this.plansAffiches = this.plans.slice(0, this.plansVisibles); // ← ajoute cette ligne
+      },
         error: () => { this.loadingPlans = false; }
       });
   }
+  voirPlusPlans(): void {
+    this.plansVisibles += 3;
+    this.plansAffiches = this.plans.slice(0, this.plansVisibles);
+  }
 
+  voirMoinsPlans(): void {
+    this.plansVisibles = 3;
+    this.plansAffiches = this.plans.slice(0, this.plansVisibles);
+  }
   getPlanFeatures(plan: PlanAbonnement): string[] {
     if (!plan.description) return [];
     // Supporte description avec "\n" ou ";" comme séparateur
@@ -274,24 +297,71 @@ getCoursIcon(nom: string): string {
       .subscribe({ next: s => this.salleStatut = s });
   }
 
+  private readonly joursOrdre = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
   private grouperHoraires(info: SalleInfoResponse): GroupeHoraire[] {
     const map = new Map<string, string[]>();
     for (const h of info.horaires) {
       const key = h.estOuvert ? `${h.heureOuverture}-${h.heureFermeture}` : 'FERME';
       if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push(h.jour);
+      map.get(key)!.push(this.normaliserJour(h.jour));
     }
 
     const groupes: GroupeHoraire[] = [];
     for (const [key, jours] of map.entries()) {
+      const sorted = jours.slice().sort((a, b) => this.joursOrdre.indexOf(a) - this.joursOrdre.indexOf(b));
+      const label = this.formaterJoursEnPlage(sorted);
+
       if (key === 'FERME') {
-        groupes.push({ jours, label: jours.join(', '), heureOuverture: '', heureFermeture: '', estOuvert: false });
+        groupes.push({ jours: sorted, label, heureOuverture: '', heureFermeture: '', estOuvert: false });
       } else {
         const [o, f] = key.split('-');
-        groupes.push({ jours, label: jours.join(', '), heureOuverture: o, heureFermeture: f, estOuvert: true });
+        groupes.push({ jours: sorted, label, heureOuverture: o, heureFermeture: f, estOuvert: true });
       }
     }
     return groupes;
+  }
+
+  private formaterJoursEnPlage(jours: string[]): string {
+    if (!jours.length) return '';
+
+    const ranges: string[] = [];
+    let start = jours[0];
+    let previous = jours[0];
+
+    for (let i = 1; i < jours.length; i++) {
+      const current = jours[i];
+      if (this.indexJour(current) === this.indexJour(previous) + 1) {
+        previous = current;
+        continue;
+      }
+
+      ranges.push(start === previous ? start : `${start}..${previous}`);
+      start = current;
+      previous = current;
+    }
+
+    ranges.push(start === previous ? start : `${start}..${previous}`);
+    return ranges.join(', ');
+  }
+
+  private indexJour(jour: string): number {
+    return this.joursOrdre.indexOf(this.normaliserJour(jour));
+  }
+
+  private normaliserJour(jour: string): string {
+    if (!jour) return '';
+    const normalized = jour.trim().toLowerCase();
+    switch (normalized) {
+      case 'lundi': return 'Lundi';
+      case 'mardi': return 'Mardi';
+      case 'mercredi': return 'Mercredi';
+      case 'jeudi': return 'Jeudi';
+      case 'vendredi': return 'Vendredi';
+      case 'samedi': return 'Samedi';
+      case 'dimanche': return 'Dimanche';
+      default: return jour;
+    }
   }
 
   /* ════════════════════════════════════════════════
