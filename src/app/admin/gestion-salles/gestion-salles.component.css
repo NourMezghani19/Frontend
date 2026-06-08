@@ -1,0 +1,330 @@
+/* ═══════════════════════════════════════════════════════
+   CSS PARTAGÉ — create-cours + liste-cours
+   Palette : Rouge #dc2626 | Noir #09090b | Blanc #f1f5f9
+═══════════════════════════════════════════════════════ */
+
+/* ── PAGE ─────────────────────────────────────────────── */
+.gym-page {
+  min-height:  100vh;
+  background:  linear-gradient(rgba(0,0,0,.87), rgba(0,0,0,.95)),
+               url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1800')
+               center / cover fixed no-repeat;
+  color:       #f1f5f9;
+  font-family: "Outfit", sans-serif;
+}
+
+.gym-content {
+  max-width: 1280px;
+  margin:    0 auto;
+  padding:   36px 40px 60px;
+}
+
+/* ── HEADER ───────────────────────────────────────────── */
+.page-hrow {
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  margin-bottom:   28px;
+}
+
+.page-title {
+  font-size:      2.2rem;
+  font-weight:    900;
+  color:          #fff;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height:    1;
+}
+
+/* ── ALERTS ───────────────────────────────────────────── */
+.g-alert {
+  display:       flex; align-items: center; gap: 10px;
+  padding:       12px 16px; border-radius: 10px;
+  font-size:     .85rem; font-weight: 600; margin-bottom: 18px;
+}
+.alert-err { background:rgba(220,38,38,.1);  border:1px solid rgba(220,38,38,.3);  color:#fca5a5; }
+.alert-ok  { background:rgba(34,197,94,.1);  border:1px solid rgba(34,197,94,.3);  color:#86efac; }
+
+/* ── TOAST ────────────────────────────────────────────── */
+.toast {
+  position:fixed; top:80px; right:24px; z-index:999;
+  padding:12px 20px; border-radius:10px;
+  font-size:.85rem; font-weight:700;
+  animation:fadeDown .3s ease;
+}
+.toast-ok  { background:rgba(34,197,94,.13);  border:1px solid rgba(34,197,94,.35);  color:#86efac; }
+.toast-err { background:rgba(220,38,38,.13);  border:1px solid rgba(220,38,38,.35);  color:#fca5a5; }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── GLASS CARD ───────────────────────────────────────── */
+.glass-card {
+  background:      rgba(255,255,255,.03);
+  backdrop-filter: blur(16px);
+  border:          1px solid rgba(255,255,255,.08);
+  border-radius:   20px;
+  overflow:        hidden;
+  box-shadow:      0 16px 50px rgba(0,0,0,.4);
+}
+.gc-stripe { height:4px; background:linear-gradient(90deg, #ffffff, #ffffff); }
+.gc-inner  { padding: 24px 28px; }
+
+.btn-delete {
+  background: none;
+  border: none;
+  color: #e53935; /* Rouge */
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.btn-delete:hover {
+  transform: scale(1.1);
+  color: #c62828; /* Rouge plus foncé au survol */
+}
+/* ── FORM ─────────────────────────────────────────────── */
+.form-group  { margin-bottom: 22px; }
+.form-label  {
+  display:block; font-size:.73rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:1.2px;
+  color:#64748b; margin-bottom:7px;
+}
+.form-input {
+  width:100%; background:rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.1); border-radius:9px;
+  padding:12px 15px; color:#f1f5f9; font-size:.9rem;
+  font-family:inherit; outline:none; transition:border-color .2s, box-shadow .2s;
+  color-scheme: dark;
+}
+.form-input:focus { border-color:rgba(220,38,38,.5); box-shadow:0 0 0 3px rgba(220,38,38,.08); }
+.form-input::placeholder { color:#334155; }
+.form-input option { background:#0d0f18; }
+textarea.form-input { resize:vertical; min-height:90px; }
+.field-err { display:block; font-size:.73rem; color:#f87171; font-weight:500; margin-top:5px; }
+
+/* ── GENRE TOGGLE ─────────────────────────────────────── */
+.genre-toggle {
+  display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;
+}
+.genre-opt {
+  flex:1; min-width:120px; padding:11px 14px; border-radius:9px;
+  border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.03);
+  color:#64748b; font-size:.83rem; font-weight:600;
+  text-align:center; cursor:pointer; transition:all .2s; user-select:none;
+}
+.genre-opt:hover { background:rgba(255,255,255,.06); color:#94a3b8; }
+.genre-opt.active {
+  background:rgba(220,38,38,.15); border-color:rgba(220,38,38,.4);
+  color:#fff; font-weight:800;
+}
+.genre-preview {
+  margin-top:8px; font-size:.78rem; color:#475569; font-style:italic;
+}
+
+/* ── TABLE ────────────────────────────────────────────── */
+.gym-table { width:100%; border-collapse:collapse; }
+.gym-table thead tr {
+  background:rgba(255,255,255,.02); border-bottom:1px solid rgba(255,255,255,.06);
+}
+.gym-table th {
+  padding:12px 16px; font-size:.62rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:1.5px; color:#475569; text-align:left;
+}
+.gym-table td {
+  padding:14px 16px; border-bottom:1px solid rgba(255,255,255,.04);
+  font-size:.85rem; color:#94a3b8; vertical-align:middle;
+}
+.gym-table tr:last-child td { border-bottom:none; }
+.gym-table tbody tr { transition:background .15s; }
+.gym-table tbody tr:hover td { background:rgba(255,255,255,.025); }
+.td-main { font-size:.87rem; font-weight:600; color:#e2e8f0; }
+.td-sub  { font-size:.72rem; color:#475569; margin-top:2px; }
+
+/* ── SEARCH BAR ───────────────────────────────────────── */
+.search-bar {
+  display:flex; align-items:center; gap:12px;
+  flex-wrap:wrap; margin-bottom:18px;
+}
+.search-input {
+  flex:1; min-width:180px;
+  background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.1);
+  border-radius:9px; padding:10px 15px; color:#f1f5f9;
+  font-size:.88rem; font-family:inherit; outline:none; transition:border-color .2s;
+}
+.search-input:focus { border-color:rgba(220,38,38,.4); }
+.search-input::placeholder { color:#334155; }
+.genre-select {
+  background:rgba(0,0,0,.3); border:1px solid rgba(255,255,255,.1);
+  border-radius:9px; padding:10px 14px; color:#f1f5f9;
+  font-size:.85rem; font-family:inherit; cursor:pointer; outline:none;
+  transition:border-color .2s; color-scheme:dark;
+}
+.genre-select:focus { border-color:rgba(220,38,38,.4); }
+.genre-select option { background:#0d0f18; }
+
+/* ── GENRE BADGES ─────────────────────────────────────── */
+.genre-badge {
+  display:inline-block; padding:3px 11px; border-radius:50px;
+  font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.5px;
+}
+.genre-m { background:rgba(34,197,94,.1);  color:#68d391; border:1px solid rgba(34,197,94,.25); }
+.genre-h { background:rgba(66,153,225,.1); color:#63b3ed; border:1px solid rgba(66,153,225,.25); }
+.genre-f { background:rgba(236,72,153,.1); color:#f9a8d4; border:1px solid rgba(236,72,153,.25); }
+
+/* ── STATUS BADGES ────────────────────────────────────── */
+.badge-active  { background:rgba(34,197,94,.1);   color:#86efac; border:1px solid rgba(34,197,94,.25);   display:inline-block; padding:3px 10px; border-radius:50px; font-size:.7rem; font-weight:800; }
+.badge-inactive{ background:rgba(100,116,139,.1); color:#94a3b8; border:1px solid rgba(100,116,139,.25); display:inline-block; padding:3px 10px; border-radius:50px; font-size:.7rem; font-weight:800; }
+
+/* ── BUTTONS ──────────────────────────────────────────── */
+.btn-red {
+  display:inline-flex; align-items:center; gap:6px;
+  background:#dc2626; color:#fff; border:none;
+  padding:10px 22px; border-radius:9px; font-size:.87rem;
+  font-weight:800; cursor:pointer; text-decoration:none;
+  font-family:inherit; transition:background .2s, transform .15s;
+}
+.btn-red:hover { background:#b91c1c; transform:translateY(-1px); }
+.btn-red:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+
+.btn-white {
+  display:inline-flex; align-items:center; gap:6px;
+  background:#fff; color:#000; border:none;
+  padding:10px 22px; border-radius:9px; font-size:.87rem;
+  font-weight:800; cursor:pointer; text-decoration:none;
+  font-family:inherit; transition:background .2s, transform .15s;
+}
+.btn-white:hover { background:#e2e8f0; transform:translateY(-1px); }
+
+.btn-ghost {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:9px 18px; border-radius:9px;
+  border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);
+  color:#94a3b8; font-size:.84rem; font-weight:600;
+  text-decoration:none; cursor:pointer; transition:all .2s;
+}
+.btn-ghost:hover { background:rgba(255,255,255,.08); color:#fff; }
+
+.btn-sessions {
+  background:rgba(220,38,38,.1); border:1px solid rgba(220,38,38,.3);
+  border-radius:7px; color:#fca5a5; padding:6px 12px;
+  font-size:.77rem; font-weight:700; cursor:pointer;
+  font-family:inherit; margin-right:6px; transition:all .2s;
+}
+.btn-sessions:hover { background:rgba(220,38,38,.22); color:#fff; }
+
+.btn-delete {
+  background:transparent; border:1px solid rgba(220,38,38,.3);
+  border-radius:7px; color:#f87171; width:32px; height:32px;
+  display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; font-size:.85rem; transition:all .2s;
+}
+.btn-delete:hover { background:#dc2626; border-color:#dc2626; color:#fff; }
+
+.btn-back {
+  display:inline-flex; align-items:center; gap:5px;
+  padding:8px 16px; border-radius:8px;
+  border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04);
+  color:#64748b; font-size:.82rem; font-weight:600;
+  text-decoration:none; transition:all .2s;
+}
+.btn-back:hover { background:rgba(255,255,255,.08); color:#fff; }
+
+/* ── SPINNER ──────────────────────────────────────────── */
+.spinner {
+  width:18px; height:18px;
+  border:2px solid rgba(255,255,255,.25);
+  border-top-color:#fff; border-radius:50%;
+  animation:spin .7s linear infinite; display:inline-block;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ── MODAL ────────────────────────────────────────────── */
+.modal-backdrop {
+  position:fixed; inset:0; z-index:100;
+  background:rgba(0,0,0,.65); backdrop-filter:blur(5px);
+  animation:fadeIn .2s ease;
+}
+.modal-box {
+  position:fixed; z-index:101; top:50%; left:50%;
+  transform:translate(-50%, -50%);
+  width:400px; max-width:90vw;
+  background:rgba(11,13,24,.97); border:1px solid rgba(255,255,255,.1);
+  border-radius:18px; overflow:hidden; box-shadow:0 24px 80px rgba(0,0,0,.7);
+  animation:slideUp .25s ease;
+}
+.modal-stripe { height:4px; background:linear-gradient(90deg, #dc2626, #ef4444); }
+.modal-body { padding:28px; text-align:center; }
+.modal-body p { font-size:.9rem; color:#94a3b8; margin-bottom:22px; line-height:1.65; }
+.modal-body strong { color:#f1f5f9; }
+.modal-actions { display:flex; gap:10px; }
+.btn-cancel {
+  flex:1; padding:11px; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1); border-radius:9px;
+  color:#94a3b8; font-size:.85rem; font-weight:700;
+  cursor:pointer; font-family:inherit; transition:all .2s;
+}
+.btn-cancel:hover { background:rgba(255,255,255,.1); color:#fff; }
+.btn-confirm-delete {
+  flex:1; padding:11px; background:rgba(220,38,38,.15);
+  border:1px solid rgba(220,38,38,.35); border-radius:9px;
+  color:#fca5a5; font-size:.85rem; font-weight:800;
+  cursor:pointer; font-family:inherit; transition:all .2s;
+}
+.btn-confirm-delete:hover { background:#dc2626; border-color:#dc2626; color:#fff; }
+@keyframes fadeIn  { from{opacity:0} to{opacity:1} }
+@keyframes slideUp { from{opacity:0;transform:translate(-50%,calc(-50% + 14px))} to{opacity:1;transform:translate(-50%,-50%)} }
+
+/* ── EMPTY STATE ──────────────────────────────────────── */
+.empty-state { text-align:center; padding:52px 24px; }
+.empty-icon  { font-size:2.8rem; margin-bottom:14px; }
+.empty-state p { color:#475569; font-size:.9rem; margin-bottom:20px; }
+
+/* ── LOADER ───────────────────────────────────────────── */
+.loader {
+  display:flex; align-items:center; justify-content:center;
+  gap:12px; padding:80px; color:#475569; font-weight:600;
+}
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Bouton Accepter */
+.btn-approve {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-approve:hover {
+  background: rgba(34, 197, 94, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Bouton Rejeter */
+.btn-reject {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.btn-reject:hover {
+  background: rgba(239, 68, 68, 0.3);
+  transform: translateY(-2px);
+}
+
+.treated-text {
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}

@@ -62,6 +62,8 @@ import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
 import { AccueilComponent } from './accueil/accueil.component';
 import { VisitorNavbarComponent } from './visitor-navbar/visitor-navbar.component';
+import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
+import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
 
 @NgModule({
   declarations: [
@@ -106,6 +108,8 @@ import { VisitorNavbarComponent } from './visitor-navbar/visitor-navbar.componen
     ReglementComponent,
     AccueilComponent,
     VisitorNavbarComponent,
+    EmploiSalleComponent,
+    GestionSallesComponent,
   ],
   imports: [
     BrowserModule,

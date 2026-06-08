@@ -1,0 +1,150 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="gym-page">
+  <div class="gym-content">
+    
+    <div *ngIf="toasts.length > 0" class="toast-wrap">
+      <div *ngFor="let t of toasts" class="toast" [ngClass]="t.type === 'success' ? 'toast-ok' : 'toast-err'">
+        {{ t.type === 'success' ? '✓' : '⚠' }} {{ t.msg }}
+      </div>
+    </div>
+
+    <header class="page-hrow">
+      <div>
+        <h1 class="page-title">
+          Gestion des <span style="color: #dc2626">Salles</span>
+        </h1>
+        <p class="td-sub">
+          Créez, supprimez et consultez les salles physiques de l'établissement
+        </p>
+      </div>
+      <div>
+        <button class="btn-red" (click)="openAdd()">
+          ＋ Nouvelle Salle
+        </button>
+      </div>
+    </header>
+
+    <div class="glass-card">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner" style="padding: 0">
+
+        <div class="loader" *ngIf="loading">
+          <div class="spinner"></div>
+          <span>Chargement des salles en cours...</span>
+        </div>
+
+        <div class="empty-state" *ngIf="error && !loading">
+          <div class="empty-icon">⚠</div>
+          <p>{{ error }}</p>
+          <button class="btn-ghost" (click)="load()">Réessayer</button>
+        </div>
+
+        <table class="gym-table" *ngIf="!loading && !error && salles.length > 0">
+          <thead>
+            <tr>
+              <th>Nom de la salle</th>
+              <th>Capacité</th>
+              <th>Description / Équipements</th>
+              <th style="text-align: right">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let s of salles; trackBy: trackById">
+              <td>
+                <div class="td-main">{{ s.nom }}</div>
+                <div class="td-sub">ID Salle: #{{ s.id }}</div>
+              </td>
+
+              <td>
+                <span class="genre-badge genre-h">{{ s.capacite }} places</span>
+              </td>
+
+              <td>
+                <div *ngIf="s.description" style="max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                  {{ s.description }}
+                </div>
+                <div *ngIf="!s.description" class="td-sub" style="font-style: italic;">
+                  Aucune description fournie
+                </div>
+              </td>
+
+              
+
+              <td style="text-align: right; white-space: nowrap">
+                <a [routerLink]="['/admin/emploi-salle']" 
+                   [queryParams]="{ salleId: s.id }" 
+                   class="btn-approve" 
+                   style="margin-right: 8px; text-decoration: none; display: inline-block;">
+                  Voir l'emploi
+                </a>
+                <button class="btn-reject" (click)="deleteSalle(s)">
+                  Supprimer
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="empty-state" *ngIf="!loading && !error && salles.length === 0">
+          <p>Aucune salle enregistrée dans le système.</p>
+          <button class="btn-white" (click)="openAdd()">Créer la première salle</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showAddModal" (click)="closeAdd()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-stripe"></div>
+    <div class="modal-body">
+      
+      <h2 class="page-title" style="font-size: 1.5rem; margin-bottom: 20px; text-align: left;">
+        Nouvelle <span style="color: #dc2626">Salle</span>
+      </h2>
+
+      <form [formGroup]="form" (ngSubmit)="submitAdd()" style="text-align: left;">
+
+        <div class="form-group">
+          <label class="form-label">Nom de la salle <span style="color: #dc2626">*</span></label>
+          <input formControlName="nom" type="text" class="form-input" placeholder="ex : Salle Fitness & Cardio">
+          <span class="field-err" *ngIf="form.get('nom')?.touched && form.get('nom')?.hasError('required')">
+            Le nom de la salle est obligatoire.
+          </span>
+          <span class="field-err" *ngIf="form.get('nom')?.touched && form.get('nom')?.hasError('minlength')">
+            Le nom doit contenir au moins 2 caractères.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Capacité maximale <span style="color: #dc2626">*</span></label>
+          <input formControlName="capacite" type="number" class="form-input" min="1" placeholder="ex : 25">
+          <span class="field-err" *ngIf="form.get('capacite')?.touched && form.get('capacite')?.invalid">
+            La capacité doit être supérieure ou égale à 1.
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description & Équipements <span class="td-sub">(optionnel)</span></label>
+          <textarea formControlName="description" class="form-input" rows="3" placeholder="Machines, miroirs, tapis..."></textarea>
+        </div>
+
+        <div class="g-alert alert-err" *ngIf="addError" style="margin-top: 15px;">
+          {{ addError }}
+        </div>
+
+        <div class="modal-actions" style="margin-top: 25px;">
+          <button type="button" class="btn-cancel" (click)="closeAdd()">Annuler</button>
+          <button type="submit" class="btn-confirm-delete" style="background: #dc2626; color: white; border: none;" [disabled]="addLoading || form.invalid">
+            <span *ngIf="!addLoading">Créer la salle</span>
+            <span *ngIf="addLoading">Création...</span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

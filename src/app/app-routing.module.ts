@@ -50,6 +50,8 @@ import { TemoignagesComponent } from './membre/temoignages/temoignages.component
 import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
 import { AccueilComponent } from './accueil/accueil.component';
+import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
+import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
 const routes: Routes = [
  { path: '', redirectTo: 'acceuil', pathMatch: 'full' },
 { path: 'acceuil', component: AccueilComponent },
@@ -106,7 +108,9 @@ const routes: Routes = [
       { path: 'sessions', component: ListeSessionsComponent },
       { path: 'listereservation', component: ListeReservationsComponent },
       {path:'messages', component: MessagesContactComponent},
-      {path:'avis', component: AdminAvisComponent}
+      {path:'avis', component: AdminAvisComponent},
+      {path:'emploi-salle', component: EmploiSalleComponent},
+      {path:'salles',component: GestionSallesComponent}
     ],
   },
 

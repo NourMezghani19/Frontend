@@ -33,6 +33,7 @@ export interface SessionCours {
   capaciteMax: number;   // Ajouté
   genre: number;
   statut:            string;
+  salleNom?: string;
 }
 
 export interface CreateCoursDto {
@@ -56,6 +57,7 @@ export interface UpdateCoursDto {
 export interface PlanifierSessionDto {
   coursId:   number;
   coachId:   number;
+  salleId?:   number | null;
   jourSemaine: string; 
   heureDebut: string; // Format YYYY-MM-DD
   heureFin: string;   // Format YYYY-MM-DD
