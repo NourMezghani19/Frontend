@@ -13,8 +13,8 @@ export class HomeRedirectGuard implements CanActivate {
     const role = this.auth.getRole();
     if (role === 'SuperAdministrateur') this.router.navigate(['/superadmin/dashboard']);
     else if (role === 'Administrateur')  this.router.navigate(['/admin/dashboard']);
-    else if (role === 'Membre')          this.router.navigate(['/membre/profil']);
-    else                                 this.router.navigate(['/unauthorized']);
+    else if (role === 'Membre')          this.router.navigate(['/acceuil']);
+    else                                 this.router.navigate(['/acceuil']); 
 
     return false; // session existe → bloque login, redirige vers dashboard
   }

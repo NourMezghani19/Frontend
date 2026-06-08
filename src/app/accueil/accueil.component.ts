@@ -32,10 +32,11 @@ export class AccueilComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   /* ── Auth ─────────────────────────────────────── */
-  isLoggedIn  = false;
+  //isLoggedIn  = false;
   membrePrenom = '';
-  memberRole: string | null = null;
-
+  //memberRole: string | null = null;
+isLoggedIn = this.authService.isLoggedIn();
+memberRole = this.authService.getRole() ?? '';
   /* ── Navbar ───────────────────────────────────── */
   isScrolled = false;
   menuOpen   = false;
@@ -170,9 +171,9 @@ showScrollTop = false;
   ════════════════════════════════════════════════ */
   private checkAuth(): void {
     // Adapte selon ton AuthService (isLoggedIn$, getToken, etc.)
-    this.isLoggedIn   = this.authService.isLoggedIn();
+   // this.isLoggedIn   = this.authService.isLoggedIn();
     this.membrePrenom = this.authService.getCurrentUser()?.prenom ?? '';
-    this.memberRole  = this.authService.getRole();
+   // this.memberRole  = this.authService.getRole();
   }
 
   logout(): void {

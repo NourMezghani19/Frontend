@@ -1,65 +1,8 @@
 <!-- ═══════════════════════════════════════════════
      NAVBAR
 ════════════════════════════════════════════════ -->
-<ng-container *ngIf="memberRole !== 'Membre'">
-  <nav class="navbar" [class.scrolled]="isScrolled">
-    <div class="nav-container">
-
-      <a class="nav-logo" routerLink="/">
-        <span class="logo-text">QLF</span>
-        <span class="logo-sub">GYM</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a (click)="scrollTo('hero')">Accueil</a></li>
-        <li><a (click)="scrollTo('cours')">Cours</a></li>
-        <li><a (click)="scrollTo('abonnements')">Abonnements</a></li>
-        <li><a (click)="scrollTo('contact')">Info</a></li>
-        <li><a (click)="scrollTo('coaches')">Coach</a></li>
-        <li><a (click)="scrollTo('avis')">Témoignage</a></li>
-        <li><a (click)="scrollTo('contact')">Contact</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <ng-container *ngIf="!isLoggedIn">
-          <button class="btn-outline" routerLink="/auth/login">Se connecter</button>
-          <button class="btn-download" routerLink="/auth/register">Télécharger</button>
-        </ng-container>
-        <ng-container *ngIf="isLoggedIn">
-          <span class="welcome-text">Bonjour, {{ membrePrenom }}</span>
-          <button class="btn-outline" routerLink="/membre/dashboard">Mon espace</button>
-          <button class="btn-ghost" (click)="logout()">Déconnexion</button>
-        </ng-container>
-      </div>
-
-      <!-- Mobile burger -->
-      <button class="burger" (click)="toggleMenu()" [class.open]="menuOpen">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" [class.open]="menuOpen">
-      <a (click)="scrollTo('cours'); toggleMenu()">Cours</a>
-      <a (click)="scrollTo('abonnements'); toggleMenu()">Abonnements</a>
-      <a (click)="scrollTo('coaches'); toggleMenu()">Coachs</a>
-      <a (click)="scrollTo('avis'); toggleMenu()">Témoignages</a>
-      <a (click)="scrollTo('contact'); toggleMenu()">Contact</a>
-      <div class="mobile-actions">
-        <ng-container *ngIf="!isLoggedIn">
-          <button class="btn-outline" routerLink="/auth/login" (click)="toggleMenu()">Se connecter</button>
-          <button class="btn-download" routerLink="/auth/register" (click)="toggleMenu()">Télécharger</button>
-        </ng-container>
-        <ng-container *ngIf="isLoggedIn">
-          <button class="btn-outline" routerLink="/membre/dashboard" (click)="toggleMenu()">Mon espace</button>
-          <button class="btn-danger" (click)="logout()">Déconnexion</button>
-        </ng-container>
-      </div>
-    </div>
-  </nav>
-</ng-container>
-
-<app-navbar *ngIf="memberRole === 'Membre'"></app-navbar>
+<app-visitor-navbar *ngIf="!isLoggedIn"></app-visitor-navbar>
+<app-navbar *ngIf="isLoggedIn && memberRole === 'Membre'"></app-navbar>
 
 <!-- ═══════════════════════════════════════════════
      HERO
@@ -504,7 +447,7 @@
 
         <button
           type="submit"
-          class="btn-avis-submit"
+          class="acc-btn-reserver"
           [disabled]="submittingAvis">
           {{ submittingAvis ? 'Envoi...' : 'Envoi' }}
         </button>

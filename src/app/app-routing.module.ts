@@ -51,13 +51,10 @@ import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
 import { AccueilComponent } from './accueil/accueil.component';
 const routes: Routes = [
-  { path: '', canActivate: [HomeRedirectGuard], component: LoginComponent },
-  {
-    path: 'login',
-    canActivate: [HomeRedirectGuard],
-    component: LoginComponent,
-  },
-  {path:"acceuil", component: AccueilComponent},
+ { path: '', redirectTo: 'acceuil', pathMatch: 'full' },
+{ path: 'acceuil', component: AccueilComponent },
+{ path: 'auth/login', canActivate: [HomeRedirectGuard], component: LoginComponent },
+{ path: 'login', redirectTo: 'auth/login', pathMatch: 'full' },
   { path: 'unauthorized', component: UnauthorizedComponent },
 
   {
@@ -97,7 +94,7 @@ const routes: Routes = [
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['Administrateur'] },
     children: [
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: '', component: AdminDashboardComponent },
       { path: 'dashboard', component: AdminDashboardComponent },
       { path: 'membres', component: MembresListComponent },
       { path: 'membres/create', component: CreateMembreComponent },
@@ -106,7 +103,6 @@ const routes: Routes = [
       { path: 'cours', component: ListeCoursComponent },
       { path: 'cours/:coursId/sessions', component: ListeSessionsComponent },
 
-      // ✅ Page sessions générales (depuis navbar)
       { path: 'sessions', component: ListeSessionsComponent },
       { path: 'listereservation', component: ListeReservationsComponent },
       {path:'messages', component: MessagesContactComponent},
@@ -119,7 +115,7 @@ const routes: Routes = [
     canActivate: [AuthGuard, RoleGuard],
     data: { roles: ['Membre'] },
     children: [
-      { path: '', redirectTo: 'profil', pathMatch: 'full' },
+      { path: '', redirectTo: '/acceuil', pathMatch: 'full' },
       { path: 'profil', component: ProfilComponent },
       { path: 'edit', component: EditProfilComponent },
       { path: 'change-password', component: ChangePasswordComponent },

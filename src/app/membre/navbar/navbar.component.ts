@@ -152,5 +152,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   onPhotoError(): void { this.photoService.setPhoto(null); }
-  logout(): void { this.auth.logout(); }
+logout(): void {
+  this.auth.logout();
+  window.location.href = '/login'; 
+}
 }

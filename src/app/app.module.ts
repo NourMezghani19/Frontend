@@ -61,6 +61,7 @@ import { TemoignagesComponent } from './membre/temoignages/temoignages.component
 import { AdminAvisComponent } from './admin/admin-avis/admin-avis.component';
 import { ReglementComponent } from './superadmin/reglement/reglement.component';
 import { AccueilComponent } from './accueil/accueil.component';
+import { VisitorNavbarComponent } from './visitor-navbar/visitor-navbar.component';
 
 @NgModule({
   declarations: [
@@ -104,6 +105,7 @@ import { AccueilComponent } from './accueil/accueil.component';
     AdminAvisComponent,
     ReglementComponent,
     AccueilComponent,
+    VisitorNavbarComponent,
   ],
   imports: [
     BrowserModule,

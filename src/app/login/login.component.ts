@@ -34,7 +34,7 @@ export class LoginComponent {
         switch (res.role) {
           case 'SuperAdministrateur': this.router.navigate(['/superadmin/dashboard']); break;
           case 'Administrateur':      this.router.navigate(['/admin/dashboard']);      break;
-          case 'Membre':             this.router.navigate(['/membre/profil']);        break;
+          case 'Membre':             this.router.navigate(['/acceuil']);        break;
           default: this.error = 'Rôle inconnu';
         }
       },
