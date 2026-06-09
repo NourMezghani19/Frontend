@@ -1,0 +1,342 @@
+/* ── PAGE ── */
+.mes-paiements-page {
+  width: min(900px, 100%);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 64px 20px 48px;
+  text-align: left;
+}
+.abo-content {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 96px 24px;
+}
+
+/* ── HEADER ── */
+.page-hrow {
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  font-weight: inherit;
+  letter-spacing: .06em;
+  line-height: 1;
+  margin: 0 0 10px;
+}
+
+.title-white { color: #f0f0f0; }
+
+.title-red {
+  color: #e8102a;
+  -webkit-text-fill-color: #e8102a;
+}
+
+.page-sub {
+  color: #555;
+  font-size: .88rem;
+  margin: 0;
+}
+
+/* ── BARRE RECHERCHE ── */
+.mp-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 16px 18px;
+  text-align: left;
+}
+
+.mp-search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.mp-search-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #444;
+  flex-shrink: 0;
+}
+
+.mp-select {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #d4d4d4;
+  font-size: .9rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mp-select option {
+  background: #181818;
+  color: #d4d4d4;
+}
+
+.mp-btn-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 20px;
+  background: #cc0000;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 700;
+  font-size: .85rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+
+.mp-btn-filter:hover {
+  background: #a80000;
+  transform: translateY(-1px);
+}
+
+.mp-btn-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ── TOTAL ── */
+.stat-box {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 28px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  margin-bottom: 24px;
+}
+
+.stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  color: #86efac;
+  line-height: 1;
+}
+
+.stat-lbl {
+  color: #555;
+  font-size: .82rem;
+}
+
+/* ── LISTE ── */
+.paiements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+/* ── CARTE PAIEMENT ── */
+.paiement-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+
+.paiement-card:hover {
+  border-color: rgba(232,16,42,.25);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.5);
+}
+
+.paiement-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: #2a2a2a;
+  transition: background .3s;
+}
+
+.paiement-card:hover::before {
+  background: linear-gradient(90deg, #cc0000, #ff4444);
+}
+
+/* TOP */
+.paiement-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 24px;
+}
+
+.paiement-plan {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.paiement-ref {
+  color: #444;
+  font-size: .8rem;
+  font-family: monospace;
+}
+
+.paiement-montant {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem;
+  color: #fff;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.paiement-montant span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .75rem;
+  color: #555;
+  font-weight: 600;
+}
+
+/* SEP */
+.paiement-sep {
+  height: 1px;
+  background: rgba(255,255,255,.06);
+}
+
+/* BOTTOM */
+.paiement-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 18px 24px;
+}
+
+.paiement-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.paiement-info .label {
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: #e8102a;
+  font-weight: 700;
+}
+
+.paiement-info span:not(.label):not(.statut-badge) {
+  color: #d4d4d4;
+  font-size: .9rem;
+}
+
+/* ── BADGES STATUT ── */
+.statut-badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 50px;
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+
+.badge-valide   { background: rgba(34,197,94,.1);   color: #86efac; border: 1px solid rgba(34,197,94,.25); }
+.badge-refuse   { background: rgba(220,38,38,.1);   color: #fca5a5; border: 1px solid rgba(220,38,38,.25); }
+.badge-attente  { background: rgba(234,179,8,.1);   color: #fde047; border: 1px solid rgba(234,179,8,.25); }
+.badge-inactive { background: rgba(100,116,139,.1); color: #94a3b8; border: 1px solid rgba(100,116,139,.25); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  padding: 60px 30px;
+  text-align: center;
+}
+
+.empty-icon {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background: rgba(232,16,42,.08);
+  border: 1px solid rgba(232,16,42,.2);
+}
+
+.empty-mat-icon {
+  font-size: 28px !important;
+  width: 28px !important;
+  height: 28px !important;
+  color: #e8102a;
+}
+
+/* ── BOUTON RETOUR ── */
+.mp-back-wrap {
+  margin-top: 32px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mp-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 12px;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 700;
+  font-family: inherit;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+  text-decoration: none;
+}
+
+.mp-btn-back:hover {
+  background: rgba(232,16,42,.08);
+  border-color: rgba(232,16,42,.3);
+  color: #fff;
+}
+
+.mp-back-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .mes-paiements-page { padding: 72px 16px; }
+
+  .paiement-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .paiement-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .mp-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mp-btn-filter {
+    justify-content: center;
+  }
+}

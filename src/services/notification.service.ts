@@ -25,4 +25,15 @@ export class NotificationService {
   toutMarquerLu(membreId: number): Observable<any> {
     return this.http.patch(`${this.URL}/membre/${membreId}/tout-lire`, {});
   }
+
+
+// Nouveau : marquer lue via PUT /api/notification/{id}/lue (endpoint du nouveau controller)
+marquerLueApi(id: number): Observable<any> {
+  return this.http.put(`${environment.apiUrl}/notification/${id}/lue`, {});
+}
+
+// Nouveau : récupérer notifications via le nouveau endpoint
+getMesNotificationsApi(): Observable<any[]> {
+  return this.http.get<any[]>(`${environment.apiUrl}/notification`);
+}
 }

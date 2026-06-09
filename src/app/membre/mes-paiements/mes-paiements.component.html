@@ -1,0 +1,100 @@
+<app-navbar></app-navbar>
+
+<div class="gym-page">
+  <div class="gym-content mes-paiements-page">
+
+    <div class="page-hrow">
+      <div>
+        <h1 class="page-title">
+          <span class="title-white">MES</span>
+          <span class="title-red">PAIEMENTS</span>
+        </h1>
+        <p class="page-sub">{{ paiements.length }} paiement(s)</p>
+      </div>
+    </div>
+
+    <!-- Barre de recherche -->
+    <div class="mp-search-bar">
+      <div class="mp-search-field">
+        <mat-icon class="mp-search-icon">calendar_today</mat-icon>
+        <select [(ngModel)]="annee" class="mp-select">
+          <option value="">Toutes les années</option>
+          <option *ngFor="let a of annees" [value]="a">{{ a }}</option>
+        </select>
+      </div>
+      <button (click)="load()" class="mp-btn-filter">
+        <mat-icon class="mp-btn-icon">filter_list</mat-icon>
+        Filtrer
+      </button>
+    </div>
+
+    <!-- Total -->
+    <div *ngIf="paiements.length > 0" class="stat-box">
+      <div class="stat-val">{{ total | number:'1.2-2' }} TND</div>
+      <div class="stat-lbl">Total payé (validé)</div>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="loading" class="loader">
+      <span class="spinner"></span>
+    </div>
+
+    <!-- Erreur -->
+    <div class="g-alert alert-err" *ngIf="error">{{ error }}</div>
+
+    <!-- Contenu -->
+    <div class="glass-card" *ngIf="!loading">
+      <div class="gc-stripe"></div>
+      <div class="gc-inner">
+
+        <div class="paiements-list" *ngIf="paiements.length > 0">
+          <div class="paiement-card" *ngFor="let p of paiements">
+
+            <div class="paiement-top">
+              <div>
+                <div class="paiement-plan">{{ p.planNom }}</div>
+                <div class="paiement-ref">{{ p.reference }}</div>
+              </div>
+              <div class="paiement-montant">
+                {{ p.montant | number:'1.2-2' }}<span>TND</span>
+              </div>
+            </div>
+
+            <div class="paiement-sep"></div>
+
+            <div class="paiement-bottom">
+              <div class="paiement-info">
+                <span class="label">Date</span>
+                <span>{{ p.datePaiement | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <div class="paiement-info">
+                <span class="label">Heure</span>
+                <span>{{ p.datePaiement | date:'HH:mm' }}</span>
+              </div>
+             
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Empty state -->
+        <div *ngIf="paiements.length === 0" class="empty-state">
+          <div class="empty-icon">
+            <mat-icon class="empty-mat-icon">credit_card</mat-icon>
+          </div>
+          <p>Aucun paiement trouvé.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bouton retour -->
+    <div class="mp-back-wrap">
+      <a routerLink="/membre/mon-abonnement" class="mp-btn-back">
+        <mat-icon class="mp-back-icon">arrow_back</mat-icon>
+        Mon abonnement
+      </a>
+    </div>
+
+  </div>
+</div>

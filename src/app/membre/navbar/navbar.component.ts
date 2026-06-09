@@ -134,14 +134,17 @@ export class NavbarComponent implements OnInit, OnDestroy {
   }
 
   // ✅ Icône selon le type de notification
-  getIcone(type: string): string {
-    switch (type) {
-      case 'ReglementInterne': return '📋';
-      case 'RESERVATION':      return '🏋️';
-      case 'ANNULATION':       return '❌';
-      default:                 return '🔔';
-    }
+getIcone(type: string): string {
+  switch (type) {
+    case 'ReglementInterne':  return '📋';
+    case 'RESERVATION':       return '🏋️';
+    case 'ANNULATION':        return '❌';
+    case 'ABONNEMENT':        return '✅';
+    case 'PAIEMENT':          return '💳';
+    case 'EXPIRATION':        return '⚠️';
+    default:                  return '🔔';
   }
+}
 
   get role(): string | null { return this.currentUser?.role ?? null; }
 

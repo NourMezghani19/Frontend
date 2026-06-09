@@ -44,6 +44,51 @@
   color: #dc2626;
   margin-left: 10px;
 }
+/* ── PLAN CARDS (modal abonnement) ────────────────────── */
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.plan-card {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 14px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all .2s;
+}
+
+.plan-card:hover {
+  background: rgba(255,255,255,.08);
+  border-color: rgba(255,255,255,.2);
+}
+
+.plan-card--selected {
+  background: rgba(34,197,94,.1) !important;
+  border-color: rgba(34,197,94,.4) !important;
+}
+
+.plan-card__name  { font-size:.82rem; font-weight:800; color:#e2e8f0; margin-bottom:4px; }
+.plan-card__duree { font-size:.72rem; color:#64748b; margin-bottom:6px; }
+.plan-card__prix  { font-size:.9rem;  font-weight:800; color:#86efac; }
+
+.member-av {
+  background: rgba(255,255,255,.05);
+  width: 35px; height: 35px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: bold;
+  border: 1px solid rgba(255,255,255,.1);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 1.2rem; margin-bottom: 10px;
+  font-weight: 800; color: white;
+}
 
 /* ── ALERTS ───────────────────────────────────────────── */
 .g-alert {
@@ -297,4 +342,123 @@ textarea.form-input { resize:vertical; min-height:90px; }
 .loader {
   display:flex; align-items:center; justify-content:center;
   gap:12px; padding:80px; color:#475569; font-weight:600;
+}
+/* ═══════════════════════════════════════════════════════
+   MODAL ABONNEMENT — rouge identité + vert actions
+   S'ajoute APRÈS le CSS partagé, sans toucher le HTML
+════════════════════════════════════════════════════════ */
+
+/* ── Boîte modale ── */
+.modal-box {
+  background: rgba(9,9,11,.97);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 80px rgba(0,0,0,.75);
+}
+
+/* ── Corps ── */
+.modal-body {
+  padding: 0 !important;
+  text-align: left !important;
+}
+
+/* Titre h3 — en-tête rouge subtil (identité page) */
+.modal-body h3 {
+  background: linear-gradient(135deg,
+    rgba(220,38,38,.08) 0%,
+    rgba(9,9,11,0) 70%);
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  padding: 22px 28px 16px !important;
+  margin: 0 !important;
+  font-size: .97rem !important;
+  font-weight: 800 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Sous-titre membre */
+.modal-body .td-sub {
+  padding: 14px 28px 0;
+  margin-bottom: 0 !important;
+  display: block;
+}
+
+/* Alerte erreur */
+.modal-body .g-alert {
+  margin: 16px 28px 0;
+}
+
+/* Groupes de formulaire */
+.modal-body .form-group {
+  padding: 16px 28px 0;
+  margin-bottom: 0;
+}
+
+/* Actions */
+.modal-body .modal-actions {
+  padding: 20px 28px 26px;
+  margin-top: 0 !important;
+}
+
+/* ── Plans — sélection en vert (action positive) ── */
+.plan-card {
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.09);
+  border-radius: 12px;
+  padding: 14px 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: all .2s;
+}
+
+.plan-card:hover {
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.18);
+  transform: translateY(-1px);
+}
+
+.plan-card--selected {
+  background: rgba(34,197,94,.1) !important;
+  border-color: rgba(34,197,94,.45) !important;
+  box-shadow: 0 0 0 1px rgba(34,197,94,.15);
+}
+
+.plan-card__name {
+  font-size: .8rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 3px;
+}
+
+.plan-card__duree {
+  font-size: .7rem;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+/* Prix en vert — valeur positive */
+.plan-card__prix {
+  font-size: .95rem;
+  font-weight: 800;
+  color: #86efac;
+}
+
+/* Prix en rouge quand plan sélectionné — mise en avant */
+.plan-card--selected .plan-card__prix {
+  color: #4ade80;
+}
+
+/* ── Bouton confirmer — vert (action positive) ── */
+.modal-actions .btn-sessions:last-child,
+.modal-actions button[style*="flex:1"] {
+  background: rgba(34,197,94,.15) !important;
+  border-color: rgba(34,197,94,.38) !important;
+  color: #86efac !important;
+}
+
+.modal-actions .btn-sessions:last-child:hover:not(:disabled),
+.modal-actions button[style*="flex:1"]:hover:not(:disabled) {
+  background: rgba(34,197,94,.28) !important;
+  border-color: rgba(34,197,94,.6) !important;
+  color: #fff !important;
 }

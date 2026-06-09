@@ -1,0 +1,101 @@
+<app-navbar></app-navbar>
+
+<div class="abo-page">
+  <div class="abo-content">
+
+
+      <h1 class="abo-title">
+        Mon <span class="abo-title-red">Abonnement</span>
+      </h1>
+
+
+    <!-- Loader -->
+    <div class="abo-loader" *ngIf="loading">
+      <div class="abo-spinner"></div>
+      <p>Chargement...</p>
+    </div>
+
+    <!-- Erreur -->
+    <div class="abo-alert abo-alert-err" *ngIf="error">{{ error }}</div>
+
+    <!-- Aucun abonnement -->
+    <div *ngIf="!loading && !abonnement && !error" class="abo-card">
+      <div class="abo-card-stripe"></div>
+      <div class="abo-card-body abo-empty">
+        <div class="abo-empty-icon">
+        <mat-icon>block</mat-icon>
+        </div>
+        <h3>Aucun abonnement actif</h3>
+        <p class="abo-muted">Contactez l'administration pour souscrire à un abonnement.</p>
+      </div>
+    </div>
+
+    <!-- Carte abonnement -->
+    <div *ngIf="!loading && abonnement" class="abo-card">
+      <div class="abo-card-stripe"
+           [style.background]="abonnement.statut === 'Actif'
+             ? '#ffffff'
+             : '#dc2626'">
+      </div>
+      <div class="abo-card-body">
+
+        <!-- En-tête plan + prix -->
+        <div class="abo-card-head">
+          <div>
+            <h2 class="abo-plan-nom">{{ abonnement.planNom }}</h2>
+            <span [class]="'statut-badge ' + statutClass">{{ abonnement.statut }}</span>
+          </div>
+          <div class="abo-price-block">
+            <span class="abo-price-amount">{{ abonnement.prix | number:'1.2-2' }}</span>
+            <span class="abo-price-currency">TND</span>
+            <span class="abo-price-period">{{ abonnement.dureeLibelle }}</span>
+          </div>
+        </div>
+
+        <!-- Séparateur -->
+        <div class="abo-sep"></div>
+
+        <!-- Dates -->
+        <div class="abo-dates-grid">
+          <div class="abo-info-bloc">
+            <span class="abo-info-label">Date de début</span>
+            <span class="abo-info-val">{{ abonnement.dateDebut | date:'dd/MM/yyyy' }}</span>
+          </div>
+          <div class="abo-info-bloc">
+            <span class="abo-info-label">Date de fin</span>
+            <span class="abo-info-val">{{ abonnement.dateFin | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <!-- Progression -->
+        <div class="abo-progress-wrap" *ngIf="abonnement.statut === 'Actif'">
+          <div class="abo-progress-meta">
+            <span class="abo-muted">Temps restant</span>
+            <span class="abo-progress-days">{{ abonnement.joursRestants }} jour(s)</span>
+          </div>
+          <div class="abo-progress-track">
+            <div class="abo-progress-fill"
+                 [style.width.%]="progressPct"
+                 [style.background]="progressColor">
+            </div>
+          </div>
+
+          <!-- Alerte expiration -->
+          <div *ngIf="abonnement.joursRestants <= 4" class="abo-alert abo-alert-err">
+            <mat-icon class="abo-alert-icon">warning</mat-icon>
+            Votre abonnement expire dans <strong>{{ abonnement.joursRestants }} jour(s)</strong>. Contactez l'administration.
+        </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Lien paiements -->
+    <div class="abo-footer-link">
+      <a routerLink="/membre/mes-paiements" class="abo-footer-btn">
+        Voir mes paiements
+      </a>
+    </div>
+
+  </div>
+</div>

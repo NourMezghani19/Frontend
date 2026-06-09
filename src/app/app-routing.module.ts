@@ -52,6 +52,9 @@ import { ReglementComponent } from './superadmin/reglement/reglement.component';
 import { AccueilComponent } from './accueil/accueil.component';
 import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
 import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
+import { PaiementsListComponent } from './admin/paiements-list/paiements-list.component';
+import { MesPaiementsComponent } from './membre/mes-paiements/mes-paiements.component';
+import { MonAbonnementComponent } from './membre/mon-abonnement/mon-abonnement.component';
 const routes: Routes = [
  { path: '', redirectTo: 'acceuil', pathMatch: 'full' },
 { path: 'acceuil', component: AccueilComponent },
@@ -110,7 +113,9 @@ const routes: Routes = [
       {path:'messages', component: MessagesContactComponent},
       {path:'avis', component: AdminAvisComponent},
       {path:'emploi-salle', component: EmploiSalleComponent},
-      {path:'salles',component: GestionSallesComponent}
+      {path:'salles',component: GestionSallesComponent},
+      { path: 'paiements', component: PaiementsListComponent,
+  canActivate: [AuthGuard], data: { roles: ['Admin', 'SuperAdmin'] } },
     ],
   },
 
@@ -130,7 +135,11 @@ const routes: Routes = [
       { path: 'infos', component: MembreSalleInfoComponent },
       {path:'offres',component:OffresComponent},
       {path:'contact',component:ContactComponent},
-      {path:'temoignages', component: TemoignagesComponent}
+      {path:'temoignages', component: TemoignagesComponent},
+      { path: 'mon-abonnement', component: MonAbonnementComponent,
+        canActivate: [AuthGuard], data: { roles: ['Membre'] } },
+      { path: 'mes-paiements',  component: MesPaiementsComponent,
+        canActivate: [AuthGuard], data: { roles: ['Membre'] } },
 
 
     ],

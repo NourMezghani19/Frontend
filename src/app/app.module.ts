@@ -64,6 +64,9 @@ import { AccueilComponent } from './accueil/accueil.component';
 import { VisitorNavbarComponent } from './visitor-navbar/visitor-navbar.component';
 import { EmploiSalleComponent } from './admin/emploi-salle/emploi-salle.component';
 import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.component';
+import { PaiementsListComponent } from './admin/paiements-list/paiements-list.component';
+import { MonAbonnementComponent } from './membre/mon-abonnement/mon-abonnement.component';
+import { MesPaiementsComponent } from './membre/mes-paiements/mes-paiements.component';
 
 @NgModule({
   declarations: [
@@ -110,6 +113,9 @@ import { GestionSallesComponent } from './admin/gestion-salles/gestion-salles.co
     VisitorNavbarComponent,
     EmploiSalleComponent,
     GestionSallesComponent,
+    PaiementsListComponent,
+    MonAbonnementComponent,
+    MesPaiementsComponent,
   ],
   imports: [
     BrowserModule,
