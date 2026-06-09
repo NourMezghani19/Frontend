@@ -158,10 +158,10 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     return matchMedia('(prefers-color-scheme: dark)').matches;
   }
   private get grid(): string {
-    return this.isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+    return this.isDark ? 'rgba(244,160,160,0.08)' : 'rgba(244,160,160,0.15)';
   }
   private get tick(): string {
-    return this.isDark ? '#9c9a92' : '#73726c';
+    return this.isDark ? '#a08888' : '#907878';
   }
   private xyScales(yFmt?: (v: any) => string) {
     return {
@@ -204,8 +204,11 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   const labels = Object.keys(map).length ? Object.keys(map) : ['Aucun'];
   const data   = Object.values(map).length ? Object.values(map) : [0];
-  const colors = ['#e03030','#3b82f6','#10b981','#fbbf24','#8b5cf6','#f97316','#06b6d4','#ec4899'];
-
+  const colors = [
+    '#e8a0a0', '#f4a0a0', '#d4b0b0',
+    '#c8c0c0', '#e0c8c8', '#dab8b8',
+    '#ccc0c0', '#f0d0d0'
+  ];
   const c = new Chart(this.refPlans.nativeElement, {
     type: 'bar',
     data: {
@@ -291,9 +294,11 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
     /* Fallback si aucune donnée */
     const labels = Object.keys(map).length ? Object.keys(map) : ['Aucun coach'];
     const data   = Object.values(map).length ? Object.values(map) : [0];
-    const colors = ['#e03030','#3b82f6','#10b981','#fbbf24',
-                    '#8b5cf6','#f97316','#06b6d4','#ec4899'];
-
+   const colors = [
+    '#e8a0a0', '#f4a0a0', '#d4b0b0',
+    '#c8c0c0', '#e0c8c8', '#dab8b8',
+    '#ccc0c0', '#f0d0d0'
+  ];
     const c = new Chart(this.refCoachs.nativeElement, {
       type: 'doughnut',
       data: {
@@ -339,8 +344,7 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
           counts['Rejetee'],
           counts['EnAttente']
         ],
-        backgroundColor: ['#10b981', '#f97316', '#e03030', '#fbbf24'],
-        borderWidth: 0,
+        backgroundColor: ['#a8d8c0', '#f4c89a', '#e8a0a0', '#f4e0a0'],        borderWidth: 0,
         hoverOffset: 6
       }]
     },
@@ -365,8 +369,8 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         datasets: [{
           label: 'Taux (%)', data,
           backgroundColor: data.map(v =>
-            v >= 85 ? '#e03030' : v >= 70 ? '#fbbf24' : '#3b82f6'
-          ),
+      v >= 85 ? '#e8a0a0' : v >= 70 ? '#f4d0a0' : '#d4c8c8'
+    ),
           borderRadius: 4
         }]
       },
@@ -449,8 +453,7 @@ export class SaDashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         labels: ['★ 1', '★ 2', '★ 3', '★ 4', '★ 5'],
         datasets: [{
           label: 'Avis', data: notes,
-          backgroundColor: ['#e03030','#f97316','#fbbf24','#84cc16','#10b981'],
-          borderRadius: 4
+          backgroundColor: ['#d4c8c8', '#ddb8b8', '#e8a0a0', '#f4b8a8', '#f4a0a0'],          borderRadius: 4
         }]
       },
       options: {
