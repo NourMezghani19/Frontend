@@ -1,80 +1,223 @@
 <div class="dashboard">
   <div class="content">
 
+    <!-- ── HEADER ── -->
     <div class="page-header">
       <div>
-        <h2>Bonjour, <span class="highlight">{{ nomComplet }}</span> </h2>
+        <h2>Bonjour, <span class="highlight">{{ nomComplet }}</span></h2>
         <p class="subtitle">Tableau de bord SuperAdministrateur</p>
       </div>
- 
+    
     </div>
 
     <div class="divider"></div>
 
+    <!-- ── LOADING ── -->
     <div class="loading" *ngIf="loading">
       <mat-icon class="spin">sync</mat-icon>
       <span>Chargement des données...</span>
     </div>
 
-    <div class="stats-grid" *ngIf="!loading">
+    <!-- ── STATS CARDS ── -->
+    <ng-container *ngIf="!loading">
 
-      <div class="stat-card" routerLink="/superadmin/admins">
-        <div class="stat-top">
-          <div class="stat-icon">
-            <mat-icon>manage_accounts</mat-icon>
+      <div class="stats-grid">
+
+        <div class="stat-card" routerLink="/superadmin/admins">
+          <div class="stat-top">
+            <div class="stat-icon">
+              <mat-icon>manage_accounts</mat-icon>
+            </div>
+            <mat-icon class="stat-arrow">arrow_forward</mat-icon>
           </div>
-          <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+          <div class="stat-value">{{ totalAdmins }}</div>
+          <div class="stat-label">Administrateurs</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill" [style.width.%]="60"></div>
+          </div>
         </div>
-        <div class="stat-value">{{ totalAdmins }}</div>
-        <div class="stat-label">Administrateurs</div>
-        <div class="stat-bar">
-          <div class="stat-bar-fill" [style.width.%]="60"></div>
+
+        <div class="stat-card" routerLink="/superadmin/super-list">
+          <div class="stat-top">
+            <div class="stat-icon stat-icon--super">
+              <mat-icon>admin_panel_settings</mat-icon>
+            </div>
+            <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+          </div>
+          <div class="stat-value">{{ totalSuperAdmins }}</div>
+          <div class="stat-label">Super Administrateurs</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill stat-bar-fill--super" [style.width.%]="40"></div>
+          </div>
         </div>
+
+        <div class="stat-card" routerLink="/superadmin/plans">
+          <div class="stat-top">
+            <div class="stat-icon stat-icon--plan">
+              <mat-icon>card_membership</mat-icon>
+            </div>
+            <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+          </div>
+          <div class="stat-value">{{ totalPlans }}</div>
+          <div class="stat-label">Plans d'abonnement</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill stat-bar-fill--plan" [style.width.%]="75"></div>
+          </div>
+        </div>
+
+        <div class="stat-card" routerLink="/superadmin/coachs">
+          <div class="stat-top">
+            <div class="stat-icon stat-icon--coach">
+              <mat-icon>fitness_center</mat-icon>
+            </div>
+            <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+          </div>
+          <div class="stat-value">{{ totalCoachs }}</div>
+          <div class="stat-label">Coachs actifs</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill stat-bar-fill--coach"
+                 [style.width.%]="(totalCoachs / 30) * 100 | number:'1.0-0'">
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card stat-card--total">
+          <div class="stat-top">
+            <div class="stat-icon stat-icon--total">
+              <mat-icon>payments</mat-icon>
+            </div>
+          </div>
+          <div class="stat-value">{{ totalPaiements }}</div>
+          <div class="stat-label">Paiements enregistrés</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill stat-bar-fill--total" [style.width.%]="100"></div>
+          </div>
+        </div>
+
+        <div class="stat-card" routerLink="/superadmin/reservations">
+          <div class="stat-top">
+            <div class="stat-icon stat-icon--reservation">
+              <mat-icon>event_available</mat-icon>
+            </div>
+            <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+          </div>
+          <div class="stat-value">{{ totalReservations }}</div>
+          <div class="stat-label">Réservations confirmées</div>
+          <div class="stat-bar">
+            <div class="stat-bar-fill stat-bar-fill--reservation"
+                 [style.width.%]="70"></div>
+          </div>
+        </div>
+
       </div>
 
-      <div class="stat-card" routerLink="/superadmin/super-list">
-        <div class="stat-top">
-          <div class="stat-icon stat-icon--super">
-            <mat-icon>admin_panel_settings</mat-icon>
-          </div>
-          <mat-icon class="stat-arrow">arrow_forward</mat-icon>
-        </div>
-        <div class="stat-value">{{ totalSuperAdmins }}</div>
-        <div class="stat-label">Super Administrateurs</div>
-        <div class="stat-bar">
-          <div class="stat-bar-fill stat-bar-fill--super" [style.width.%]="40"></div>
-        </div>
+      <!-- ── SECTION CHARTS ── -->
+      <div class="section-title">
+        <mat-icon>bar_chart</mat-icon>
+        Statistiques globales
       </div>
-      <div class="stat-card" routerLink="/superadmin/plans">
-      <div class="stat-top">
-        <div class="stat-icon stat-icon--plan">
+
+      <div class="charts-grid">
+              <!-- Revenus par plan -->
+    <div class="chart-card chart-card--wide">
+      <div class="chart-card-header">
+        <div class="chart-card-title">
           <mat-icon>card_membership</mat-icon>
+          Revenus par plan d'abonnement
         </div>
-        <mat-icon class="stat-arrow">arrow_forward</mat-icon>
+        <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#10b981"></span>Paiements validés uniquement
+          </span>
+        </div>
       </div>
-      <div class="stat-value">{{ totalPlans }}</div>
-      <div class="stat-label">Plans d'abonnement</div>
-      <div class="stat-bar">
-        <div class="stat-bar-fill stat-bar-fill--plan" [style.width.%]="75"></div>
+      <div class="chart-wrap chart-wrap--tall">
+        <canvas #chartPlans></canvas>
       </div>
     </div>
 
-  
+     <div class="chart-card chart-card--wide">
+          <div class="chart-card-header">
+            <div class="chart-card-title">
+              <mat-icon>school</mat-icon>
+              Cours — taux d'occupation
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item">
+                <span class="legend-dot" style="background:#e03030"></span>&gt; 85%
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot" style="background:#fbbf24"></span>70–85%
+              </span>
+              <span class="legend-item">
+                <span class="legend-dot" style="background:#3b82f6"></span>&lt; 70%
+              </span>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas #chartCours></canvas>
+          </div>
+        </div>
+   
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">
+              <mat-icon>groups</mat-icon>
+              Coachs par spécialité
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas #chartCoachs></canvas>
+          </div>
+        </div>
 
-    </div>
+        <!-- Réservations 7j -->
+        <div class="chart-card">
+        <div class="chart-card-header">
+          <div class="chart-card-title">
+            <mat-icon>event_available</mat-icon>
+            Réservations — statuts
+          </div>
+          <div class="chart-legend">
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#10b981"></span>Confirmées
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#f97316"></span>Annulées
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#e03030"></span>Rejetées
+          </span>
+          <span class="legend-item">
+            <span class="legend-dot" style="background:#fbbf24"></span>En attente
+          </span>
+        </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas #chartReservations></canvas>
+        </div>
+      </div>
 
- 
+    
 
-    <div class="actions" *ngIf="!loading">
-      <a routerLink="/superadmin/admins/create" class="btn-primary">
-        <mat-icon>person_add</mat-icon>
-        <span>Créer un compte</span>
-      </a>
-      <a routerLink="/superadmin/plans" class="btn-secondary">
-      <mat-icon>card_membership</mat-icon>
-      <span>Gérer les abonnements</span>
-    </a>
-    </div>
+        <!-- Avis notes -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <div class="chart-card-title">
+              <mat-icon>star_rate</mat-icon>
+              Avis membres — notes
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas #chartAvis></canvas>
+          </div>
+        </div>
+
+      </div>
+
+     
+
+    </ng-container>
 
   </div>
 </div>

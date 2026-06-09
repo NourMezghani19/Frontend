@@ -15,7 +15,6 @@ export class PaiementsListComponent implements OnInit {
   error       = '';
   toast: 'ok' | 'err' | null = null;
   toastMsg    = '';
-
   // Filtres
   filtreAnnee: number | '' = '';
   filtreMois:  number | '' = '';
