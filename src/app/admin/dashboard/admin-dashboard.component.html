@@ -1,39 +1,75 @@
-  <app-admin-navbar></app-admin-navbar>
+<app-admin-navbar></app-admin-navbar>
 
 <div class="dash-page">
 
- 
+  <!-- ── HERO ── -->
   <div class="dash-hero">
     <div class="dash-hero-overlay"></div>
     <div class="dash-hero-content">
+
+      <span class="dash-hero-eyebrow">Administration</span>
+
       <h1 class="dash-hero-title">
         <span class="title-white">Tableau</span>
-        <span class="title-red">de bord</span>
+        <span class="title-accent">de bord</span>
       </h1>
-      <div class="dash-hero-stat" *ngIf="!loading">
-        <span class="dhs-num">{{ totalMembres }}</span>
-        <span class="dhs-label">membres enregistrés</span>
+
+      <!-- Pills stats -->
+      <div class="hero-stats-bar" *ngIf="!loading">
+
+        <div class="hero-stat-pill">
+          <span class="material-icons">group</span>
+          <span class="hsp-num">{{ totalMembres }}</span>
+          <span class="hsp-label">Membres</span>
+        </div>
+
+        <div class="hero-stat-pill">
+          <span class="material-icons">event_available</span>
+          <span class="hsp-num">{{ totalReservations }}</span>
+          <span class="hsp-label">Réservations</span>
+        </div>
+
+        <div class="hero-stat-pill">
+          <span class="material-icons">credit_card</span>
+          <span class="hsp-num">{{ totalPaiements }}</span>
+          <span class="hsp-label">Paiements</span>
+        </div>
+
+        <div class="hero-stat-pill">
+          <span class="material-icons">star</span>
+          <span class="hsp-num">{{ totalAvis }}</span>
+          <span class="hsp-label">Avis</span>
+        </div>
+
+        <div class="hero-stat-pill">
+          <span class="material-icons">fitness_center</span>
+          <span class="hsp-num">{{ totalCours }}</span>
+          <span class="hsp-label">Cours</span>
+        </div>
+
       </div>
     </div>
   </div>
 
- 
+  <!-- ── BODY ── -->
   <div class="dash-body">
 
+    <!-- Erreur -->
     <div class="g-alert alert-err" *ngIf="error">
       <div class="g-dot"></div>{{ error }}
     </div>
 
-   
+    <!-- Skeleton -->
     <div class="skel-grid" *ngIf="loading">
       <div class="skel-card" *ngFor="let i of [1,2,3]"></div>
     </div>
 
+    <!-- ── LIGNE 1 : Donut genre + Évolution ── -->
     <div class="charts-row" *ngIf="!loading">
 
-      
+      <!-- Donut genre -->
       <div class="glass-card">
-        <div class="cg-accent cg-accent-pink"></div>
+        <div class="cg-accent" style="background: rgba(255,255,255,.08)"></div>
         <div class="cg-body">
           <p class="cg-eyebrow">Répartition</p>
           <h3 class="cg-title">Genre des membres</h3>
@@ -48,33 +84,32 @@
             </canvas>
           </div>
 
-     
-          <div class="donut-legend">
+          <div class="dl-legend">
             <div class="dl-item">
               <div class="dl-dot dl-blue"></div>
               <span class="dl-label">Hommes</span>
-              <span class="dl-val"> : {{ genderChartData.datasets[0].data[0] }}</span>
+              <span class="dl-val">{{ genderChartData.datasets[0].data[0] }}</span>
             </div>
             <div class="dl-sep"></div>
             <div class="dl-item">
               <div class="dl-dot dl-pink"></div>
               <span class="dl-label">Femmes</span>
-              <span class="dl-val"> : {{ genderChartData.datasets[0].data[1] }}</span>
+              <span class="dl-val">{{ genderChartData.datasets[0].data[1] }}</span>
             </div>
           </div>
-
         </div>
       </div>
 
+      <!-- Line inscriptions -->
       <div class="glass-card">
-        <div class="cg-accent cg-accent-green"></div>
+        <div class="cg-accent" style="background: rgba(255,255,255,.08)"></div>
         <div class="cg-body">
           <p class="cg-eyebrow">Évolution des inscriptions</p>
           <h3 class="cg-title">Inscriptions</h3>
 
           <div class="evolution-controls">
-            <button (click)="setEvolution('jour')" [class.active]="evolutionType==='jour'">Jour</button>
-            <button (click)="setEvolution('mois')" [class.active]="evolutionType==='mois'">Mois</button>
+            <button (click)="setEvolution('jour')"  [class.active]="evolutionType==='jour'">Jour</button>
+            <button (click)="setEvolution('mois')"  [class.active]="evolutionType==='mois'">Mois</button>
             <button (click)="setEvolution('annee')" [class.active]="evolutionType==='annee'">Année</button>
           </div>
 
@@ -90,33 +125,82 @@
 
     </div>
 
-    <div class="action-row" *ngIf="!loading">
+    <!-- ── LIGNE 2 : 4 + 1 graphiques ── -->
+    <div class="admin-charts-grid" *ngIf="!loading">
 
-      <a routerLink="/admin/membres/create" class="action-card action-pink">
-        <div class="ac-icon">+</div>
-        <div>
-          <p class="ac-title">Créer un membre</p>
-          <p class="ac-sub">Ajouter un nouvel adhérent</p>
+      <!-- Donut réservations statuts -->
+      <div class="glass-card">
+        <div class="cg-accent" style="background: rgba(255,255,255,.08)"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Statuts</p>
+          <h3 class="cg-title">Réservations</h3>
+          <div class="admin-legend-row">
+            <span class="admin-leg">
+              <span class="admin-dot" style="background:#93c5fd"></span>Confirmées
+            </span>
+            <span class="admin-leg">
+              <span class="admin-dot" style="background:#818cf8"></span>Annulées
+            </span>
+            <span class="admin-leg">
+              <span class="admin-dot" style="background:#f9a8d4"></span>Rejetées
+            </span>
+            <span class="admin-leg">
+              <span class="admin-dot" style="background:#c4b5fd"></span>En attente
+            </span>
+          </div>
+          <div class="admin-chart-wrap">
+            <canvas #chartReservations></canvas>
+          </div>
         </div>
-        <div class="ac-arrow">→</div>
-      </a>
+      </div>
 
-      <a routerLink="/admin/membres" class="action-card action-blue">
-        <div class="ac-icon">☰</div>
-        <div>
-          <p class="ac-title">Liste des membres</p>
-          <p class="ac-sub">{{ totalMembres }} adhérents enregistrés</p>
+      <!-- Line contacts -->
+      <div class="glass-card">
+        <div class="cg-accent" style="background: rgba(249,168,212,.35)"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">14 derniers jours</p>
+          <h3 class="cg-title">Contacts reçus</h3>
+          <div class="admin-chart-wrap">
+            <canvas #chartContacts></canvas>
+          </div>
         </div>
-        <div class="ac-arrow">→</div>
-      </a>
-       <a routerLink="/admin/cours" class="action-card action-pink">
-        <div class="ac-icon">☰</div>
-        <div>
-          <p class="ac-title">Liste des cours</p>
-          <p class="ac-sub">les cours disponibles</p>
+      </div>
+
+      <!-- Bar réservations par cours -->
+      <div class="glass-card">
+        <div class="cg-accent" style="background: rgba(147,197,253,.35)"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Par cours</p>
+          <h3 class="cg-title">Réservations par cours</h3>
+          <div class="admin-chart-wrap">
+            <canvas #chartReservationsJour></canvas>
+          </div>
         </div>
-        <div class="ac-arrow">→</div>
-      </a>
+      </div>
+
+      <!-- Bar avis -->
+      <div class="glass-card">
+        <div class="cg-accent" style="background: rgba(196,181,253,.35)"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Distribution</p>
+          <h3 class="cg-title">Avis membres</h3>
+          <div class="admin-chart-wrap">
+            <canvas #chartAvis></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Donut cours — pleine largeur -->
+      <div class="glass-card" style="grid-column: 1 / -1">
+        <div class="cg-accent" style="background: rgba(255,255,255,.08)"></div>
+        <div class="cg-body">
+          <p class="cg-eyebrow">Catégories</p>
+          <h3 class="cg-title">Cours disponibles</h3>
+          <div class="admin-chart-wrap" style="height:180px">
+            <canvas #chartCours></canvas>
+          </div>
+        </div>
+      </div>
 
     </div>
 
