@@ -119,23 +119,7 @@ chargerMesReservations(): void {
         this.showToast('ok', ' Demande envoyée !');
         this.cdr.detectChanges();
       },
-      /*error: (err: any) => {
-        this.reserving = false;
-        const msg: string = err?.error?.message ?? '';
-
-        if (msg.includes('inactif'))
-            this.showToast('err', 'Ce cours est actuellement inactif');
-        else if (msg.includes('indisponible'))
-            this.showToast('err', 'Le coach de cette session est indisponible');
-        else if (msg.includes('annulée') || msg.includes('annule'))
-            this.showToast('err', 'Cette session a été annulée');
-        else if (msg.includes('complète') || msg.includes('places'))
-            this.showToast('err', 'Plus de places disponibles');
-        else if (msg.includes('déjà'))
-            this.showToast('err', 'Vous avez déjà réservé cette session');
-        else
-            this.showToast('err', msg || 'Erreur lors de la réservation');
-      },*/
+  
       error: (err: any) => {
   this.reserving = false;
   const msg: string = err?.error?.message ?? '';
@@ -218,7 +202,6 @@ getSessionName(id: number | undefined): string {
   const s = this.sessions.find((x) => x.id === id);
   return s ? s.coursNom : '';
 }
-// access de reprendre le reservation au cas de refus par admin
 reessayerReservation(session: SessionCours): void {
   const resaRejetee = this.mesReservations.find(
     (r) => Number(r.sessionId) === Number(session.id)

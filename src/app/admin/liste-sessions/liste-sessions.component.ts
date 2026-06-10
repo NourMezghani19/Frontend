@@ -1,7 +1,3 @@
-// liste-sessions.component.ts — version Admin
-// Admin peut : voir sessions, annuler, modifier horaire
-// Admin NE PEUT PAS : planifier
-
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CoursService } from '../../../services/cours.service';
@@ -22,10 +18,9 @@ export class ListeSessionsComponent implements OnInit {
   toast:     'ok' | 'err' | null = null;
   toastMsg   = '';
 jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-  // Modifier horaire
   modifId:      number | null = null;
-  nouveauJour = '';    // Remplace nouvelleDate
-  nouvelleHeure = '';  // Remplace nouvelleDate
+  nouveauJour = '';    
+  nouvelleHeure = '';  
 
   constructor(
     private route:    ActivatedRoute,
@@ -34,7 +29,6 @@ jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'
     private authSvc:  AuthService
   ) {}
 
-  // Vérifier si l'utilisateur est SuperAdmin
   get isSuperAdmin(): boolean {
     const user = this.authSvc.getCurrentUser();
     return user?.role === 'SuperAdministrateur';
@@ -47,7 +41,6 @@ jours = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'
 ngOnInit(): void {
   this.route.paramMap.subscribe(p => {
 
-    // Essayer les 2 noms possibles
     const id = p.get('coursId') ?? p.get('id');
 
     if (id) {
@@ -55,7 +48,6 @@ ngOnInit(): void {
       this.chargerNom();
       this.charger();
     } else {
-      // ← Pas de coursId dans l'URL → arrêter le loader
       this.loading = false;
     }
   });
@@ -75,13 +67,12 @@ ngOnInit(): void {
       this.loading  = false;
     },
     error: e => {
-      this.loading  = false;   // ← IMPORTANT : arrêter le loader
+      this.loading  = false;  
       console.error('Erreur sessions:', e);
       this.showToast('err', e.error?.message || 'Erreur chargement');
     }
   });
 }
-  // ── Admin + SuperAdmin : annuler ──────────────────
   annuler(id: number): void {
     if (!confirm('Annuler cette session ?')) return;
     this.svc.annulerSession(id).subscribe({
@@ -95,7 +86,6 @@ ngOnInit(): void {
     });
   }
 
-  // ── Admin + SuperAdmin : modifier horaire ─────────
  ouvrirModif(id: number): void {
     this.modifId      = id;
     this.nouveauJour  = '';
@@ -111,7 +101,6 @@ ngOnInit(): void {
  confirmerModif(): void {
     if (!this.modifId || !this.nouveauJour || !this.nouvelleHeure) return;
     
-    // On envoie les deux champs au service
     this.svc.modifierHoraire(this.modifId, {
       nouveauJour: this.nouveauJour,
 nouvelleHeureDebut: this.nouvelleHeure
@@ -125,9 +114,7 @@ nouvelleHeureDebut: this.nouvelleHeure
     });
   }
 
-  // ── SuperAdmin seulement : planifier ─────────────
   planifier(): void {
-    // Redirige vers superadmin si SuperAdmin, sinon ne fait rien
     if (this.isSuperAdmin) {
       this.router.navigate(['/superadmin/sessions/planifier']);
     }

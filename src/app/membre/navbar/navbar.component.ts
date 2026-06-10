@@ -20,7 +20,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   notifications: Notification[] = [];
   showNotifPanel = false;
-  notifSelectionnee: Notification | null = null; // ✅ Pour afficher le détail
+  notifSelectionnee: Notification | null = null; 
   private subs = new Subscription();
 
   constructor(
@@ -92,7 +92,7 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.notifSelectionnee = null; // Fermer le détail si on rouvre le panel
   }
 
-  // ✅ Clic sur une notification → marquer lue + afficher détail
+  // Clic sur une notification → marquer lue + afficher détail
   ouvrirDetailNotification(n: Notification, event: Event): void {
     event.stopPropagation();
 
@@ -133,16 +133,16 @@ export class NavbarComponent implements OnInit, OnDestroy {
     this.notifSelectionnee = null;
   }
 
-  // ✅ Icône selon le type de notification
+  //  Icône selon le type de notification
 getIcone(type: string): string {
   switch (type) {
-    case 'ReglementInterne':  return '📋';
-    case 'RESERVATION':       return '🏋️';
-    case 'ANNULATION':        return '❌';
-    case 'ABONNEMENT':        return '✅';
-    case 'PAIEMENT':          return '💳';
-    case 'EXPIRATION':        return '⚠️';
-    default:                  return '🔔';
+    case 'ReglementInterne': return 'gavel';
+    case 'RESERVATION':      return 'fitness_center';
+    case 'ANNULATION':       return 'cancel';
+    case 'ABONNEMENT':       return 'card_membership';
+    case 'PAIEMENT':         return 'payments';
+    case 'EXPIRATION':       return 'warning';
+    default:                 return 'notifications';
   }
 }
 

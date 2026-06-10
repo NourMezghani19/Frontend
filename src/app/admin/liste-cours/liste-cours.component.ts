@@ -18,6 +18,8 @@ export class ListeCoursComponent implements OnInit {
   toast:       'ok' | 'err' | null = null;
   toastMsg     = '';
   coursASuppr: Cours | null = null;
+  toggleDropdown = false;
+
 
   constructor(
     private svc:    CoursService,
@@ -70,4 +72,31 @@ export class ListeCoursComponent implements OnInit {
     this.toastMsg = msg;
     setTimeout(() => this.toast = null, 3500);
   }
+  selectGenre(val: string) {
+  this.filtreGenre = val;
+  this.toggleDropdown = false;
+  this.charger();
+}
+
+getDotClass(val: string): string {
+  const map: Record<string, string> = {
+    '':  'dot-all',
+    '0': 'dot-mixte',
+    '1': 'dot-homme',
+    '2': 'dot-femme',
+    '3': 'dot-enfant',
+  };
+  return map[val] ?? 'dot-all';
+}
+
+getGenreLabel(val: string): string {
+  const map: Record<string, string> = {
+    '':  'Tous les genres',
+    '0': 'Mixte',
+    '1': 'Hommes',
+    '2': 'Femmes',
+    '3': 'Enfants',
+  };
+  return map[val] ?? 'Tous les genres';
+}
 }

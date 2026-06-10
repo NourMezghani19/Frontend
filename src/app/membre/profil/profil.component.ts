@@ -20,7 +20,7 @@ export class ProfilComponent implements OnInit {
   constructor(
     public  svc:          MembreService,
     private auth:         AuthService,
-    private photoService: ProfilePhotoService   // ✅ injection
+    private photoService: ProfilePhotoService   //  injection
   ) {}
 
   ngOnInit(): void { this.load(); }
@@ -58,12 +58,12 @@ export class ProfilComponent implements OnInit {
         this.uploading = false;
         this.message   = 'Photo mise à jour ✓';
 
-        // ✅ Mettre à jour localement
+        //  Mettre à jour localement
         if (this.profil) {
           this.profil = { ...this.profil, photoProfile: res.photoUrl };
         }
 
-        // ✅ Notifier la navbar IMMÉDIATEMENT via le service partagé
+        //  Notifier la navbar IMMÉDIATEMENT via le service partagé
         const fullUrl = this.svc.photoUrl(res.photoUrl) + '?t=' + Date.now();
         this.photoService.setPhoto(fullUrl);
 
@@ -82,7 +82,7 @@ export class ProfilComponent implements OnInit {
     if (this.profil) {
       this.profil = { ...this.profil, photoProfile: null as any };
     }
-    // ✅ Revenir aux initiales dans la navbar aussi
+    //  Revenir aux initiales dans la navbar aussi
     this.photoService.setPhoto(null);
   }
 

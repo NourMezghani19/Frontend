@@ -1,12 +1,7 @@
-<!-- ═══════════════════════════════════════════════
-     NAVBAR
-════════════════════════════════════════════════ -->
 <app-visitor-navbar *ngIf="!isLoggedIn"></app-visitor-navbar>
 <app-navbar *ngIf="isLoggedIn && memberRole === 'Membre'"></app-navbar>
 
-<!-- ═══════════════════════════════════════════════
-     HERO
-════════════════════════════════════════════════ -->
+
 <section id="hero" class="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
@@ -33,7 +28,7 @@
       <button class="btn-primary btn-xl" (click)="scrollTo('abonnements')">
         NOUS REJOINDRE
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
+          <path d="M5 12h14M12 5l7 7-7 7" />
         </svg>
       </button>
       <button class="btn-ghost btn-xl" (click)="scrollTo('cours')">
@@ -41,26 +36,26 @@
       </button>
     </div>
 
- 
+
   </div>
 
   <div class="scroll-indicator" (click)="scrollTo('cours')">
     <div class="scroll-arrow"></div>
   </div>
-  
+
 </section>
 
 
 <section id="cours" class="section section-cours">
   <div class="container">
-  <div class="section-header">
-  <span class="section-tag">NOS COURS</span>
-  <span class="section-tag-line"></span>
-  <h2 class="section-title">
-    Choisissez <span style="-webkit-text-fill-color: initial; color: #e8102a;">votre discipline</span>
-  </h2>
-  <p class="section-desc">Des cours adaptés à tous les niveaux, animés par des coachs certifiés.</p>
-</div>
+    <div class="section-header">
+      <span class="section-tag">NOS COURS</span>
+      <span class="section-tag-line"></span>
+      <h2 class="section-title">
+        Choisissez <span style="-webkit-text-fill-color: initial; color: #e8102a;">votre discipline</span>
+      </h2>
+      <p class="section-desc">Des cours adaptés à tous les niveaux, animés par des coachs certifiés.</p>
+    </div>
 
     <!-- Skeleton -->
     <div class="loading-grid" *ngIf="loadingCours">
@@ -69,8 +64,7 @@
 
     <!-- Grille -->
     <div class="acc-cm-grid" *ngIf="!loadingCours && coursAffiches.length > 0">
-      <div class="acc-cm-card"
-           *ngFor="let c of (showTousCours ? coursAffiches : coursAffiches.slice(0,3))">
+      <div class="acc-cm-card" *ngFor="let c of (showTousCours ? coursAffiches : coursAffiches.slice(0,3))">
 
         <div class="acc-cm-stripe"></div>
 
@@ -115,7 +109,7 @@
 
           <ng-container *ngIf="isLoggedIn">
             <button class="acc-btn-reserver" (click)="allerAuxSessions(c.nom)">
-             Aller pour passer une reservation
+              Aller pour passer une reservation
             </button>
           </ng-container>
         </div>
@@ -124,11 +118,10 @@
     </div>
 
     <!-- Voir plus -->
-   <div class="acc-voir-plus-wrapper"
-        *ngIf="!loadingCours && coursAffiches.length > 3">
-    <button class="acc-btn-voir-plus" (click)="showTousCours = !showTousCours">
+    <div class="acc-voir-plus-wrapper" *ngIf="!loadingCours && coursAffiches.length > 3">
+      <button class="acc-btn-voir-plus" (click)="showTousCours = !showTousCours">
         {{ showTousCours ? 'Voir moins' : 'Voir plus (' + (coursAffiches.length - 3) + ' autres)' }}
-    </button>
+      </button>
     </div>
 
     <!-- Empty -->
@@ -139,19 +132,15 @@
   </div>
 </section>
 
-        
- 
 
-<!-- ═══════════════════════════════════════════════
-     ABONNEMENTS
-════════════════════════════════════════════════ -->
 <section id="abonnements" class="section section-abonnements">
   <div class="container">
     <div class="section-header">
       <span class="section-tag-abo">ABONNEMENTS</span>
       <span class="section-tag-line"></span>
       <h2 class="section-title">Abonnements
-        <span style="-webkit-text-fill-color: initial; color: #e8102a;">sans engagement</span></h2>
+        <span style="-webkit-text-fill-color: initial; color: #e8102a;">sans engagement</span>
+      </h2>
       <p class="section-desc-abo">Des formules flexibles adaptées à votre rythme de vie.</p>
     </div>
 
@@ -161,9 +150,7 @@
     </div>
 
     <div class="acc-cm-grid" *ngIf="!loadingPlans">
-      <div class="acc-cm-card"
-           *ngFor="let p of plansAffiches; let i = index"
-           [class.plan-featured-card]="i === 1">
+      <div class="acc-cm-card" *ngFor="let p of plansAffiches; let i = index" [class.plan-featured-card]="i === 1">
 
         <div class="acc-cm-stripe" [class.stripe-featured]="i === 1"></div>
 
@@ -211,9 +198,7 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════
-     INFOS PRATIQUES
-════════════════════════════════════════════════ -->
+
 <section id="contact" class="section section-contact">
   <div class="container">
     <div class="section-header">
@@ -221,7 +206,7 @@
       <span class="section-tag-line"></span>
       <h2 class="section-title-info">
         Nous trouver <span style="-webkit-text-fill-color: initial; color: #e8102a;">facilement</span>
-    </h2>
+      </h2>
       <p class="section-desc-info">Retrouvez-nous à notre adresse, consultez nos horaires et contactez-nous.</p>
     </div>
 
@@ -231,9 +216,9 @@
       <div class="info-card">
         <div class="acc-cm-stripe"></div>
         <div class="info-card-body">
-        <div class="info-icon-wrap">
+          <div class="info-icon-wrap">
             <mat-icon class="info-icon">place</mat-icon>
-        </div>
+          </div>
           <div class="info-detail">
             <span class="info-label">ADRESSE</span>
             <span class="info-value">{{ salleInfo.adresse }}</span>
@@ -247,7 +232,7 @@
         <div class="info-card-body">
           <div class="info-icon-wrap">
             <mat-icon class="info-icon">schedule</mat-icon>
-        </div>
+          </div>
           <div class="info-detail">
             <span class="info-label">HORAIRES</span>
             <div class="horaires-list">
@@ -267,7 +252,7 @@
         <div class="info-card-body">
           <div class="info-icon-wrap">
             <mat-icon class="info-icon">phone</mat-icon>
-            </div>
+          </div>
           <div class="info-detail">
             <span class="info-label">TÉLÉPHONE</span>
             <span class="info-value">{{ salleInfo.telephone }}</span>
@@ -281,7 +266,7 @@
         <div class="info-card-body">
           <div class="info-icon-wrap">
             <mat-icon class="info-icon">mail_outline</mat-icon>
-            </div>
+          </div>
           <div class="info-detail">
             <span class="info-label">EMAIL</span>
             <span class="info-value">{{ salleInfo.lienFacebook || 'contact@qlfgym.tn' }}</span>
@@ -311,16 +296,11 @@
     </div>
 
     <div class="coaches-photo-grid" *ngIf="!loadingCoaches">
-      <div class="coach-photo-card"
-           *ngFor="let c of (showTousCoaches ? coaches : coaches.slice(0, 4)); let i = index"
-           [style.animation-delay]="i * 80 + 'ms'">
+      <div class="coach-photo-card" *ngFor="let c of (showTousCoaches ? coaches : coaches.slice(0, 4)); let i = index"
+        [style.animation-delay]="i * 80 + 'ms'">
 
         <!-- Image pleine carte -->
-        <img
-          *ngIf="c.photoUrl"
-          [src]="c.photoUrl"
-          [alt]="c.prenom + ' ' + c.nom"
-          (error)="onImgError($event)"
+        <img *ngIf="c.photoUrl" [src]="c.photoUrl" [alt]="c.prenom + ' ' + c.nom" (error)="onImgError($event)"
           class="coach-photo-img">
 
         <!-- Initiales si pas de photo -->
@@ -361,9 +341,6 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════
-     AVIS
-════════════════════════════════════════════════ -->
 <section id="avis" class="section section-avis">
   <div class="container">
 
@@ -377,8 +354,7 @@
 
     <!-- Cards avis -->
     <div class="avis-grid-new" *ngIf="!loadingAvis && avisVisibles.length > 0">
-      <div class="avis-card-new"
-           *ngFor="let a of avisVisibles; let i = index">
+      <div class="avis-card-new" *ngFor="let a of avisVisibles; let i = index">
 
         <div class="avis-card-stripe"></div>
 
@@ -394,9 +370,7 @@
             <div class="avis-meta-new">
               <span class="avis-auteur-new">{{ a.auteurNom }}</span>
               <div class="avis-stars-new">
-                <span *ngFor="let s of getStars(a.note)"
-                      class="star-new"
-                      [class.filled]="s">★</span>
+                <span *ngFor="let s of getStars(a.note)" class="star-new" [class.filled]="s">★</span>
               </div>
             </div>
           </div>
@@ -417,38 +391,24 @@
       <form class="avis-form-new" (ngSubmit)="submitAvis()">
 
         <div class="form-group" *ngIf="!isLoggedIn">
-          <input
-            type="text"
-            class="form-input-new"
-            placeholder="Votre prénom"
-            [(ngModel)]="avisForm.nomAnonyme"
+          <input type="text" class="form-input-new" placeholder="Votre prénom" [(ngModel)]="avisForm.nomAnonyme"
             name="nomAnonyme">
         </div>
 
         <div class="form-group">
           <div class="star-rating-new">
-            <span *ngFor="let n of [1,2,3,4,5]"
-                  class="star-pick-new"
-                  [class.filled]="n <= avisForm.note"
-                  (click)="setNote(n)">★</span>
+            <span *ngFor="let n of [1,2,3,4,5]" class="star-pick-new" [class.filled]="n <= avisForm.note"
+              (click)="setNote(n)">★</span>
             <span class="star-label-new">{{ avisForm.note }}/5</span>
           </div>
         </div>
 
         <div class="form-group">
-          <textarea
-            class="form-textarea-new"
-            placeholder="Message"
-            rows="4"
-            [(ngModel)]="avisForm.commentaire"
-            name="commentaire"
-            required></textarea>
+          <textarea class="form-textarea-new" placeholder="Message" rows="4" [(ngModel)]="avisForm.commentaire"
+            name="commentaire" required></textarea>
         </div>
 
-        <button
-          type="submit"
-          class="acc-btn-reserver"
-          [disabled]="submittingAvis">
+        <button type="submit" class="acc-btn-reserver" [disabled]="submittingAvis">
           {{ submittingAvis ? 'Envoi...' : 'Envoi' }}
         </button>
 
@@ -460,9 +420,7 @@
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════
-     FOOTER
-════════════════════════════════════════════════ -->
+
 <footer class="footer">
   <div class="footer-container">
 
@@ -511,13 +469,9 @@
   <div class="footer-bottom">
     <span>© {{ currentYear }} QLF Gym. Tous droits réservés.</span>
   </div>
-  <button
-  class="scroll-top-btn"
-  *ngIf="showScrollTop"
-  (click)="scrollToTop()"
-  aria-label="Retour en haut">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
-    <path d="M12 19V5M5 12l7-7 7 7"/>
-  </svg>
-</button>
+  <button class="scroll-top-btn" *ngIf="showScrollTop" (click)="scrollToTop()" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
 </footer>

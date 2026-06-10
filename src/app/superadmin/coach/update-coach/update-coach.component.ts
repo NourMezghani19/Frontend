@@ -20,7 +20,7 @@ export class UpdateCoachComponent implements OnInit {
     showAutreField = false;
     coachId!:      number;
     photoFile:     File | null   = null;
-    photoPreview:  string | null = null;  // ← variable de classe, pas dans le form
+    photoPreview:  string | null = null;  
 
     specialites = [
         'Yoga', 'Pilates', 'Musculation', 'Cardio',
@@ -54,7 +54,7 @@ export class UpdateCoachComponent implements OnInit {
                     .includes(c.specialite);
 
                 this.showAutreField  = isAutre;
-                this.photoPreview    = c.photoUrl || null;  // ← variable de classe
+                this.photoPreview    = c.photoUrl || null;  
 
                 this.form.patchValue({
                     nom:             c.nom,
@@ -63,7 +63,7 @@ export class UpdateCoachComponent implements OnInit {
                     telephone:       c.telephone || '',
                     specialite:      isAutre ? 'Autre' : c.specialite,
                     specialiteAutre: isAutre ? c.specialite : '',
-                    // ← pas de photoPreview ici, c'est une variable de classe
+                    
                 });
                 this.loadingData = false;
             },

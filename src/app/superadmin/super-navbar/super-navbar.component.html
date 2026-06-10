@@ -5,58 +5,97 @@
   </div>
 
   <div class="nav-links">
+
     <a routerLink="/superadmin/dashboard" routerLinkActive="active">
       <mat-icon>dashboard</mat-icon>
       <span class="link-text">Dashboard</span>
     </a>
-    <a routerLink="/superadmin/admins" routerLinkActive="active"
-       [routerLinkActiveOptions]="{exact:true}">
-      <mat-icon>manage_accounts</mat-icon>
-      <span class="link-text">Liste des Admins</span>
-    </a>
-    <a routerLink="/superadmin/super-list" routerLinkActive="active">
-      <mat-icon>admin_panel_settings</mat-icon>
-      <span class="link-text">Liste des Super Admins</span>
-    </a>
-    <a routerLink="/superadmin/admins/create" routerLinkActive="active">
-      <mat-icon>person_add</mat-icon>
-      <span class="link-text">Créer un compte</span>
-    </a>
-     <!-- ── Coachs ── -->
-    <a routerLink="/superadmin/coachs" routerLinkActive="active"
-       [routerLinkActiveOptions]="{exact:true}">
-      <mat-icon>fitness_center</mat-icon>
-      <span class="link-text">Liste des Coachs</span>
-    </a>
-    <a routerLink="/superadmin/cours"
-       routerLinkActive="dropdown-active"
-       [routerLinkActiveOptions]="{exact:true}"
-       class="dropdown-item">
-      <mat-icon>list</mat-icon>
-      <span class="link-text">Liste des cours</span>   
-    </a>
-    <a routerLink="/superadmin/sessions/planifier"
-       routerLinkActive="dropdown-active"
-       class="dropdown-item">
-      <mat-icon>event</mat-icon>
-      <span class="link-text">Planifier une session</span>   
-    </a>    
+
+    <!-- ── Dropdown Équipe ── -->
+    <div class="dropdown" (clickOutside)="equipeOpen = false">
+      <button class="dropdown-trigger"
+        [class.has-active]="isEquipeActive"
+        [class.open]="equipeOpen"
+        (click)="equipeOpen = !equipeOpen; coursOpen = false">
+        <mat-icon>groups</mat-icon>
+        <span class="link-text">Équipe</span>
+        <mat-icon class="arrow">expand_more</mat-icon>
+      </button>
+      <div class="dropdown-menu" [class.open]="equipeOpen">
+        <a routerLink="/superadmin/admins"
+           routerLinkActive="dropdown-active"
+           [routerLinkActiveOptions]="{exact:true}"
+           (click)="equipeOpen = false">
+          <mat-icon>manage_accounts</mat-icon>
+          Liste des Admins
+        </a>
+        <a routerLink="/superadmin/super-list"
+           routerLinkActive="dropdown-active"
+           (click)="equipeOpen = false">
+          <mat-icon>admin_panel_settings</mat-icon>
+          Liste des Super Admins
+        </a>
+        <a routerLink="/superadmin/coachs"
+           routerLinkActive="dropdown-active"
+           [routerLinkActiveOptions]="{exact:true}"
+           (click)="equipeOpen = false">
+          <mat-icon>fitness_center</mat-icon>
+          Liste des Coachs
+        </a>
+      </div>
+    </div>
+
+    <!-- ── Dropdown Cours ── -->
+    <div class="dropdown" (clickOutside)="coursOpen = false">
+      <button class="dropdown-trigger"
+        [class.has-active]="isCoursActive"
+        [class.open]="coursOpen"
+        (click)="coursOpen = !coursOpen; equipeOpen = false">
+        <mat-icon>menu_book</mat-icon>
+        <span class="link-text">Cours</span>
+        <mat-icon class="arrow">expand_more</mat-icon>
+      </button>
+      <div class="dropdown-menu" [class.open]="coursOpen">
+        <a routerLink="/superadmin/cours"
+           routerLinkActive="dropdown-active"
+           [routerLinkActiveOptions]="{exact:true}"
+           (click)="coursOpen = false">
+          <mat-icon>list</mat-icon>
+          Liste des cours
+        </a>
+        <a routerLink="/superadmin/sessions/planifier"
+           routerLinkActive="dropdown-active"
+           (click)="coursOpen = false">
+          <mat-icon>event</mat-icon>
+          Planifier une session
+        </a>
+      </div>
+    </div>
+
     <a routerLink="/superadmin/emploi-du-temps"
-      routerLinkActive="dropdown-active"
-      [routerLinkActiveOptions]="{exact:true}">
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
       <mat-icon>calendar_month</mat-icon>
       <span class="link-text">Emploi du Temps</span>
     </a>
+
+    <a routerLink="/superadmin/plans"
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
+      <mat-icon>card_membership</mat-icon>
+      <span class="link-text">Abonnements</span>
+    </a>
+
     <a routerLink="/superadmin/salle-info"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{exact:true}">
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
       <mat-icon>store</mat-icon>
       <span class="link-text">Infos Salle</span>
     </a>
-    
+
     <a routerLink="/superadmin/reglement"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{exact:true}">
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact:true}">
       <mat-icon>gavel</mat-icon>
       <span class="link-text">Règlement</span>
     </a>
@@ -74,6 +113,4 @@
     </button>
   </div>
 
-
 </nav>
-

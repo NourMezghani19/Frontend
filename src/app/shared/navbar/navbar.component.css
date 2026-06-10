@@ -1,13 +1,10 @@
-
-
 html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
 }
 
-
-
+/* ── TOPBAR ───────────────────────────────────────────── */
 .topbar {
   display: flex;
   align-items: center;
@@ -29,6 +26,7 @@ html, body {
   gap: 50px;
 }
 
+/* ── LOGO ─────────────────────────────────────────────── */
 .topbar-logo {
   display: flex;
   align-items: center;
@@ -43,11 +41,11 @@ html, body {
   border-radius: 2px;
 }
 
-.logo-name {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: #f4f4f5;
-  letter-spacing: 1px;
+.logo-img {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .logo-sub {
@@ -59,10 +57,11 @@ html, body {
   margin-top: 2px;
 }
 
+/* ── NAV ──────────────────────────────────────────────── */
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .nav-link {
@@ -70,8 +69,11 @@ html, body {
   border-radius: 8px;
   color: #9ca3af;
   font-size: .85rem;
+  font-weight: 500;
   text-decoration: none;
   transition: all .2s ease;
+  line-height: normal;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
@@ -84,17 +86,91 @@ html, body {
   color: #ffffff;
 }
 
-.nav-link-new {
+/* ── DROPDOWN ─────────────────────────────────────────── */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dropdown-btn {
+  background:    none;
+  border:        none;
+  cursor:        pointer;
+  font-family:   inherit;
+  font-size:     .85rem;
+  font-weight:   500;
+  color:         #9ca3af;
+  padding:       8px 14px;
+  border-radius: 8px;
+  transition:    all .2s ease;
+  line-height:   normal;
+  white-space:   nowrap;
+}
+
+.nav-dropdown-btn:hover {
+  background: rgba(255,255,255,.05);
+  color: #ffffff;
+}
+
+.nav-dropdown-btn.nav-active {
   background: rgba(220,38,38,.15);
-  color: #dc2626;
-  font-weight: 600;
+  color: #ffffff;
 }
 
-.nav-link-new:hover {
-  background: rgba(220,38,38,.3);
-  color: #fca5a5;
+/* Menu caché par défaut */
+.nav-dropdown-menu {
+  display:       none;
+  position:      absolute;
+  top:           100%;
+  left:          0;
+  min-width:     190px;
+  background:    #111114;
+  border:        1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding:       6px;
+  padding-top:   12px;
+  z-index:       1000;
+  box-shadow:    0 8px 32px rgba(0,0,0,.5);
 }
 
+/* Zone invisible pour éviter le gap */
+.nav-dropdown-menu::before {
+  content:  '';
+  position: absolute;
+  top:      -10px;
+  left:     0;
+  right:    0;
+  height:   10px;
+}
+
+/* Afficher au hover */
+.nav-dropdown:hover .nav-dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display:         block;
+  padding:         9px 14px;
+  border-radius:   7px;
+  color:           #9ca3af;
+  text-decoration: none;
+  font-size:       .85rem;
+  font-weight:     500;
+  transition:      background .15s, color .15s;
+  white-space:     nowrap;
+}
+
+.dropdown-item:hover {
+  background: rgba(255,255,255,.05);
+  color:      #ffffff;
+}
+
+.dropdown-item.dropdown-active {
+  background: rgba(220,38,38,.12);
+  color:      #ffffff;
+}
+
+/* ── TOPBAR RIGHT ─────────────────────────────────────── */
 .topbar-right {
   display: flex;
   align-items: center;
@@ -120,12 +196,6 @@ html, body {
   justify-content: center;
 }
 
-.user-name {
-  font-size: .85rem;
-  font-weight: 600;
-  color: #f3f4f6;
-}
-
 .logout-btn {
   padding: 8px 16px;
   border-radius: 8px;
@@ -142,77 +212,4 @@ html, body {
   background: rgba(220,38,38,.15);
   border-color: rgba(220,38,38,.4);
   color: #fca5a5;
-}
-
-.logo-img {
-  height: 32px;        
-  width: auto;        
-  object-fit: contain; 
-  display: block;
-}
-/* ── DROPDOWN ─────────────────────────────────────────── */
-.nav-dropdown {
-  position: relative;
-  display:  inline-block;
-}
-
-.nav-dropdown-btn {
-  background:  none;
-  border:      none;
-  cursor:      pointer;
-  font-family: inherit;
-  font-size:   inherit;
-}
-
-/* Menu caché par défaut */
-.nav-dropdown-menu {
-  display:       none;
-  position:      absolute;
-  top:           100%;        /* ← collé au bouton, 0 gap */
-  left:          0;
-  min-width:     190px;
-  background:    #111114;
-  border:        1px solid rgba(255,255,255,.08);
-  border-radius: 10px;
-  padding:       6px;
-  padding-top:   12px;        /* ← espace visuel en haut */
-  z-index:       1000;
-  box-shadow:    0 8px 32px rgba(0,0,0,.5);
-}
-
-/* Zone invisible qui "bouche" le gap entre bouton et menu */
-.nav-dropdown-menu::before {
-  content:  '';
-  position: absolute;
-  top:      -10px;
-  left:     0;
-  right:    0;
-  height:   10px;
-}
-
-/* Afficher au hover */
-.nav-dropdown:hover .nav-dropdown-menu {
-  display: block;
-}
-
-.dropdown-item {
-  display:       block;
-  padding:       9px 14px;
-  border-radius: 7px;
-  color:         #8b90a8;
-  text-decoration: none;
-  font-size:     .82rem;
-  font-weight:   500;
-  transition:    background .15s, color .15s;
-  white-space:   nowrap;
-}
-
-.dropdown-item:hover {
-  background: rgba(255,255,255,.05);
-  color:      #fff;
-}
-
-.dropdown-item.dropdown-active {
-  background: rgba(220,38,38,.12);
-  color:      #fc8181;
 }

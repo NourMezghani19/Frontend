@@ -110,7 +110,7 @@ export class MembresListComponent implements OnInit {
       next: () => {
         this.affectLoading = false;
         this.fermerModalAbonnement();
-        this.showToast('abonnement-ok', 'Abonnement affecté avec succès ✅');
+        this.showToast('abonnement-ok', 'Abonnement affecté avec succès ');
       },
       error: e => {
         this.affectLoading = false;

@@ -254,24 +254,40 @@
 /* Bouton cloche */
 .cpf-notif-btn {
   position: relative;
-  background: #cc0000;
-  color: #fff;
-  border: none;
-  font-size: 1.3rem;
+  background: rgba(255,255,255,.07);
+  color: #ffffff;
+  border: 1px solid rgba(255,255,255,.1);
   cursor: pointer;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  border-radius: 12px;
-  transition: background .2s, transform .2s;
+  border-radius: 50%;
+  transition: background .2s;
   display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
 }
 .cpf-notif-btn:hover {
-  background: #a80000;
-  transform: translateY(-1px);
+  background: rgba(255,255,255,.12);
+}
+
+.cpf-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #cc0000;
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+  border: 2px solid #0a0a0a;
+  font-family: 'Outfit', sans-serif;
 }
 
 /* Badge rouge */
@@ -370,8 +386,14 @@
   background: rgba(204,0,0,0.09);
 }
 
-.cpf-notif-ico { font-size: 18px; margin-top: 2px; flex-shrink: 0; }
-
+.cpf-notif-ico {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: #888;
+}
 .cpf-notif-body { flex: 1; }
 
 .cpf-notif-item-title {

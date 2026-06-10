@@ -309,3 +309,34 @@
   .hero-stat-pill  { padding: 6px 14px 6px 10px; }
   .hsp-num         { font-size: 1.1rem; }
 }
+/* ════════════════════════════════════════
+   SCROLL TO TOP BUTTON
+════════════════════════════════════════ */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 20px rgba(0,0,0,.40);
+  transition: transform .22s, border-color .22s, box-shadow .22s, opacity .22s;
+  opacity: 0.85;
+}
+
+.scroll-top-btn:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.18);
+  box-shadow: 0 8px 28px rgba(0,0,0,.50);
+  opacity: 1;
+}

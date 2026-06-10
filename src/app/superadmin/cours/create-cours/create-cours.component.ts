@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core'; // AJOUT: OnInit
+import { Component, OnInit } from '@angular/core'; 
 import { FormBuilder, Validators } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router'; // AJOUT: ActivatedRoute
+import { Router, ActivatedRoute } from '@angular/router'; 
 import { CoursService } from '@services/cours.service';
-import { CreateCoursDto, Cours } from '@models/cours.model'; // AJOUT: Cours
+import { CreateCoursDto, Cours } from '@models/cours.model';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Observable } from 'rxjs'; // AJOUT: Observable
+import { Observable } from 'rxjs'; 
 
 @Component({
   selector:    'app-create-cours',
   templateUrl: './create-cours.component.html',
   styleUrls:   ['./create-cours.component.css']
 })
-export class CreateCoursComponent implements OnInit { // AJOUT: implements OnInit
+export class CreateCoursComponent implements OnInit { 
 
   loading = false;
   error   = '';
@@ -35,7 +35,7 @@ export class CreateCoursComponent implements OnInit { // AJOUT: implements OnIni
     description: [''],
     capaciteMax: [20, [Validators.required,
                        Validators.min(1),
-                      Validators.pattern("^[0-9]*$") // Optionnel : Force les nombres entiers uniquement
+                      Validators.pattern("^[0-9]*$") 
   ]],
     genre:       [0,   Validators.required]
   });

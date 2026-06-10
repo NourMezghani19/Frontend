@@ -7,8 +7,6 @@
     <div class="dash-hero-overlay"></div>
     <div class="dash-hero-content">
 
-      <span class="dash-hero-eyebrow">Administration</span>
-
       <h1 class="dash-hero-title">
         <span class="title-white">Tableau</span>
         <span class="title-accent">de bord</span>
@@ -205,4 +203,13 @@
     </div>
 
   </div>
+    <button
+  class="scroll-top-btn"
+  *ngIf="showScrollTop"
+  (click)="scrollToTop()"
+  aria-label="Retour en haut">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20">
+    <path d="M12 19V5M5 12l7-7 7 7"/>
+  </svg>
+</button>
 </div>

@@ -1,6 +1,4 @@
-<!-- navbar.component.html -->
 <header class="topbar">
-
   <div class="topbar-left">
 
     <a routerLink="/admin/dashboard" class="topbar-logo">
@@ -13,77 +11,88 @@
 
     <nav class="topbar-nav">
 
-      <!-- ── Sprint 1 ── -->
       <a routerLink="/admin/dashboard"
          routerLinkActive="nav-active"
          [routerLinkActiveOptions]="{ exact: true }"
          class="nav-link">
-        Tableau de bord
+        Dashboard
       </a>
 
-      <a routerLink="/admin/membres"
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" [class.nav-active]="isMembresActive">
+          Membres ▾
+        </button>
+        <div class="nav-dropdown-menu">
+          <a routerLink="/admin/membres"
+             routerLinkActive="dropdown-active"
+             class="dropdown-item">
+            Liste des membres
+          </a>
+          <a routerLink="/admin/membres/create"
+             routerLinkActive="dropdown-active"
+             class="dropdown-item">
+            Nouveau membre
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button class="nav-dropdown-btn" [class.nav-active]="isAvisContactActive">
+          Avis & Contact ▾
+        </button>
+        <div class="nav-dropdown-menu">
+          <a routerLink="/admin/messages"
+             routerLinkActive="dropdown-active"
+             class="dropdown-item">
+            Liste des contacts
+          </a>
+          <a routerLink="/admin/avis"
+             routerLinkActive="dropdown-active"
+             class="dropdown-item">
+            Liste des avis
+          </a>
+        </div>
+      </div>
+
+      <a routerLink="/admin/salles"
          routerLinkActive="nav-active"
          class="nav-link">
-        Liste des Membres
+        Gestion des salles
       </a>
 
-      <a routerLink="/admin/membres/create"
-         routerLinkActive="nav-active"
-         class="nav-link nav-link-new">
-        + Nouveau membre
-      </a>
-       <a routerLink="/admin/messages"
+      <a routerLink="/admin/emploi-salle"
          routerLinkActive="nav-active"
          class="nav-link">
-        Liste des contacts 
+        Emploi des salles
       </a>
-        <a routerLink="/admin/avis"
+
+      <a routerLink="/admin/cours"
          routerLinkActive="nav-active"
          class="nav-link">
-        Liste des avis 
+        Liste des cours
       </a>
-       <a routerLink="/admin/salles"
-   routerLinkActive="nav-active"
-   class="dropdown-item">
-  Gestion des salles
-</a>
-<a routerLink="/admin/emploi-salle"
-   routerLinkActive="nav-active"
-   class="dropdown-item">
-  Emploi des salles
-</a>
-       <a routerLink="/admin/cours"
-             routerLinkActive="nav-active"
-             class="nav-link">
-            Liste des cours
-       </a>
-       <a routerLink="/admin/listereservation" 
-          routerLinkActive="nav-active" 
-          class="nav-link">
-          Gestion Réservations
-        </a>
-         <a routerLink="/admin/paiements"
+
+      <a routerLink="/admin/listereservation"
+         routerLinkActive="nav-active"
+         class="nav-link">
+        Gestion Réservations
+      </a>
+
+      <a routerLink="/admin/paiements"
          routerLinkActive="nav-active"
          class="nav-link">
         Paiements
       </a>
 
-     
-
-
     </nav>
   </div>
 
   <div class="topbar-right">
-
     <div class="user-info">
       <div class="user-avatar">{{ initiale }}</div>
     </div>
-
     <button (click)="logout()" class="logout-btn">
       Déconnexion
     </button>
-
   </div>
-
 </header>

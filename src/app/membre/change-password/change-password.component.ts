@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { FormBuilder, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
 import { MembreService } from '@services/membre.service';
 
-// Validator : confirmationMotDePasse doit égaler nouveauMotDePasse
 function passwordMatch(g: AbstractControl): ValidationErrors | null {
   return g.get('nouveauMotDePasse')?.value ===
          g.get('confirmationMotDePasse')?.value

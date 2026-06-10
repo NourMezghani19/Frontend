@@ -14,6 +14,35 @@
   justify-content: space-between;
   margin-bottom: 24px;
 }
+.btn-back-fixed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #2a2a2a;
+  color: #555555;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: border-color .22s, color .22s;
+}
+
+.btn-back-fixed mat-icon {
+  font-size: 16px;
+  height: 16px;
+  width: 16px;
+}
+
+.btn-back-fixed:hover {
+  border-color: #e03030;
+  color: #e03030;
+}
 .page-header h2 {
   font-size: 1.9rem;
   font-weight: 800;

@@ -8,151 +8,119 @@
   <!-- CENTER : Liens -->
   <ul class="cpf-links">
     <li>
-      <a routerLink="/acceuil"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Accueil</a>
+      <a routerLink="/acceuil" routerLinkActive="cpf-active" class="cpf-link">Accueil</a>
     </li>
     <li>
-      <a routerLink="/membre/sessions-disponibles"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Cours</a>
+      <a routerLink="/membre/sessions-disponibles" routerLinkActive="cpf-active" class="cpf-link">Cours</a>
     </li>
     <li>
-    <a routerLink="/membre/planning"
-      routerLinkActive="cpf-active"
-      class="cpf-link">Planning</a>
-  </li>
-    <li>
-      <a routerLink="/membre/offres"
-         routerLinkActive="cpf-active"
-         class="cpf-link"><Abbr>Abonement</Abbr></a>
+      <a routerLink="/membre/planning" routerLinkActive="cpf-active" class="cpf-link">Planning</a>
     </li>
-     <li>
-    <a routerLink="/membre/mon-abonnement"
-       routerLinkActive="cpf-active"
-       class="cpf-link">Mon abonnement</a>
-  </li>
+    <li>
+      <a routerLink="/membre/offres" routerLinkActive="cpf-active" class="cpf-link"><Abbr>Abonement</Abbr></a>
+    </li>
+    <li>
+      <a routerLink="/membre/mon-abonnement" routerLinkActive="cpf-active" class="cpf-link">Mon abonnement</a>
+    </li>
 
-  <!-- ── NOUVEAU : Historique paiements ── -->
-  <li>
-    <a routerLink="/membre/mes-paiements"
-       routerLinkActive="cpf-active"
-       class="cpf-link">Mes paiements</a>
-  </li>
+    <!-- ── NOUVEAU : Historique paiements ── -->
     <li>
-      <a routerLink="/membre/infos"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Infos</a>
+      <a routerLink="/membre/mes-paiements" routerLinkActive="cpf-active" class="cpf-link">Mes paiements</a>
     </li>
     <li>
-      <a routerLink="/membre/list-coach"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Coach</a>
+      <a routerLink="/membre/infos" routerLinkActive="cpf-active" class="cpf-link">Infos</a>
     </li>
     <li>
-      <a routerLink="/membre/temoignages"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Avis</a>
+      <a routerLink="/membre/list-coach" routerLinkActive="cpf-active" class="cpf-link">Coach</a>
     </li>
     <li>
-      <a routerLink="/membre/contact"
-         routerLinkActive="cpf-active"
-         class="cpf-link">Contact</a>
+      <a routerLink="/membre/temoignages" routerLinkActive="cpf-active" class="cpf-link">Avis</a>
+    </li>
+    <li>
+      <a routerLink="/membre/contact" routerLinkActive="cpf-active" class="cpf-link">Contact</a>
     </li>
   </ul>
 
   <!-- RIGHT -->
   <div class="cpf-right">
 
-    <!-- 🔔 CLOCHE NOTIFICATIONS -->
+    <!--  CLOCHE NOTIFICATIONS -->
 
-<div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
+    <div class="cpf-notif-wrapper" (clickOutside)="fermerPanel()">
 
-  <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
-    <mat-icon>notifications</mat-icon>
-    <span class="cpf-badge" *ngIf="nonLuesCount > 0">
-      {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
-    </span>
-  </button>
-
-  <!-- PANEL LISTE -->
-  <div class="cpf-notif-panel" *ngIf="showNotifPanel && !notifSelectionnee">
-
-    <div class="cpf-notif-header">
-      <span class="cpf-notif-title">Notifications</span>
-      <button class="cpf-notif-tout-lire"
-              *ngIf="nonLuesCount > 0"
-              (click)="toutMarquerLu()">
-        Tout marquer lu
+      <button class="cpf-notif-btn" (click)="toggleNotifPanel()" title="Notifications">
+        <mat-icon>notifications</mat-icon>
+        <span class="cpf-badge" *ngIf="nonLuesCount > 0">
+          {{ nonLuesCount > 9 ? '9+' : nonLuesCount }}
+        </span>
       </button>
-    </div>
 
-    <div class="cpf-notif-list">
+      <!-- PANEL LISTE -->
+      <div class="cpf-notif-panel" *ngIf="showNotifPanel && !notifSelectionnee">
 
-      <div *ngIf="notifications.length === 0" class="cpf-notif-empty">
-        Aucune notification
-      </div>
-
-      <div *ngFor="let n of notifications"
-           class="cpf-notif-item cpf-notif-item--clickable"
-           [class.cpf-notif-unread]="!n.lue"
-           (click)="ouvrirDetailNotification(n, $event)">
-
-        <span class="cpf-notif-ico">{{ getIcone(n.type) }}</span>
-
-        <div class="cpf-notif-body">
-          <div class="cpf-notif-item-title">{{ n.titre }}</div>
-          <div class="cpf-notif-item-contenu">
-            <!-- Aperçu court pour le règlement -->
-            {{ n.contenu.length > 60 ? (n.contenu | slice:0:60) + '...' : n.contenu }}
-          </div>
-          <div class="cpf-notif-item-date">
-            {{ n.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
-          </div>
+        <div class="cpf-notif-header">
+          <span class="cpf-notif-title">Notifications</span>
+          <button class="cpf-notif-tout-lire" *ngIf="nonLuesCount > 0" (click)="toutMarquerLu()">
+            Tout marquer lu
+          </button>
         </div>
 
-        <span class="cpf-notif-dot" *ngIf="!n.lue"></span>
+        <div class="cpf-notif-list">
+
+          <div *ngIf="notifications.length === 0" class="cpf-notif-empty">
+            Aucune notification
+          </div>
+
+          <div *ngFor="let n of notifications" class="cpf-notif-item cpf-notif-item--clickable"
+            [class.cpf-notif-unread]="!n.lue" (click)="ouvrirDetailNotification(n, $event)">
+
+            <mat-icon class="cpf-notif-ico">{{ getIcone(n.type) }}</mat-icon>
+
+            <div class="cpf-notif-body">
+              <div class="cpf-notif-item-title">{{ n.titre }}</div>
+              <div class="cpf-notif-item-contenu">
+                <!-- Aperçu court pour le règlement -->
+                {{ n.contenu.length > 60 ? (n.contenu | slice:0:60) + '...' : n.contenu }}
+              </div>
+              <div class="cpf-notif-item-date">
+                {{ n.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
+              </div>
+            </div>
+
+            <span class="cpf-notif-dot" *ngIf="!n.lue"></span>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="cpf-notif-panel cpf-notif-detail" *ngIf="showNotifPanel && notifSelectionnee">
+
+        <div class="cpf-notif-header">
+          <button class="cpf-notif-back" (click)="fermerDetail()">
+            <mat-icon>arrow_back</mat-icon>
+          </button>
+          <span class="cpf-notif-title">{{ notifSelectionnee.titre }}</span>
+          <button class="cpf-notif-close" (click)="fermerPanel()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+
+        <div class="cpf-notif-detail-date">
+          {{ notifSelectionnee.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
+        </div>
+
+        <!-- Contenu du règlement avec retours à la ligne -->
+        <div class="cpf-notif-detail-contenu">
+          <pre>{{ notifSelectionnee.contenu }}</pre>
+        </div>
 
       </div>
+
     </div>
-  </div>
-
-  <div class="cpf-notif-panel cpf-notif-detail" 
-       *ngIf="showNotifPanel && notifSelectionnee">
-
-    <div class="cpf-notif-header">
-      <button class="cpf-notif-back" (click)="fermerDetail()">
-        <mat-icon>arrow_back</mat-icon>
-      </button>
-      <span class="cpf-notif-title">{{ notifSelectionnee.titre }}</span>
-      <button class="cpf-notif-close" (click)="fermerPanel()">
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-
-    <div class="cpf-notif-detail-date">
-      {{ notifSelectionnee.dateEnvoi | date:'dd/MM/yyyy à HH:mm' }}
-    </div>
-
-    <!-- Contenu du règlement avec retours à la ligne -->
-    <div class="cpf-notif-detail-contenu">
-      <pre>{{ notifSelectionnee.contenu }}</pre>
-    </div>
-
-  </div>
-
-</div>
 
     <!-- Avatar -->
-    <div class="cpf-avatar"
-         routerLink="/membre/profil"
-         routerLinkActive="cpf-avatar--active"
-         title="Mon Profil">
-      <img *ngIf="photoUrl"
-           [src]="photoUrl"
-           alt="Photo de profil"
-           class="cpf-avatar-img"
-           (error)="onPhotoError()" />
+    <div class="cpf-avatar" routerLink="/membre/profil" routerLinkActive="cpf-avatar--active" title="Mon Profil">
+      <img *ngIf="photoUrl" [src]="photoUrl" alt="Photo de profil" class="cpf-avatar-img" (error)="onPhotoError()" />
       <span *ngIf="!photoUrl">{{ initiales }}</span>
     </div>
 

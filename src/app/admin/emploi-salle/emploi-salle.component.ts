@@ -1,4 +1,3 @@
-// src/app/admin/emploi-salle/emploi-salle.component.ts
 
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { SalleService } from '../../../services/salle.service';
@@ -12,8 +11,8 @@ import { SalleService } from '../../../services/salle.service';
 export class EmploiSalleComponent implements OnInit {
   loading = false;
   error = '';
-  showGraphe = false; // Gestionnaire de la modale de répartition
-  heures: number[] = Array.from({ length: 18 }, (_, i) => i + 6); // 06h à 23h
+  showGraphe = false; 
+  heures: number[] = Array.from({ length: 18 }, (_, i) => i + 6); 
   jours = ['LUNDI', 'MARDI', 'MERCREDI', 'JEUDI', 'VENDREDI', 'SAMEDI', 'DIMANCHE'];
   
   salles: any[] = [];

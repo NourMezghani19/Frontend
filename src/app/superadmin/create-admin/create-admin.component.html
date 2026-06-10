@@ -15,8 +15,8 @@
       <h2>Créer un compte</h2>
       <p class="subtitle">espace super admin</p>
 
-      <div *ngIf="succesMsg" class="msg-success">✅ {{ succesMsg }}</div>
-      <div *ngIf="erreurMsg" class="msg-error">❌ {{ erreurMsg }}</div>
+      <div *ngIf="succesMsg" class="msg-success"> {{ succesMsg }}</div>
+      <div *ngIf="erreurMsg" class="msg-error"> {{ erreurMsg }}</div>
 
       <form [formGroup]="form" (ngSubmit)="submit()">
 

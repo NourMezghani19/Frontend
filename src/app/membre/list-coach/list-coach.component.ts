@@ -139,7 +139,7 @@ export class ListCoachComponent implements OnInit, OnDestroy {
       return matchRecherche && matchFiltre;
     });
 
-    // 🔥 TRI : en séance en premier
+    //  TRI : en séance en premier
     return result.sort((a, b) => {
       return Number(this.estEnSession(b.id)) - Number(this.estEnSession(a.id));
     });

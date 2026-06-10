@@ -32,9 +32,7 @@ export class AccueilComponent implements OnInit, OnDestroy {
   private destroy$ = new Subject<void>();
 
   /* ── Auth ─────────────────────────────────────── */
-  //isLoggedIn  = false;
   membrePrenom = '';
-  //memberRole: string | null = null;
 isLoggedIn = this.authService.isLoggedIn();
 memberRole = this.authService.getRole() ?? '';
   /* ── Navbar ───────────────────────────────────── */
@@ -90,7 +88,6 @@ selectedGenre: string = 'tous';
     note: 5
   };
 
-  /* ── Stats hero ───────────────────────────────── */
   stats = [
     { value: '500+', label: 'Membres actifs'   },
     { value: '20+',  label: 'Cours par semaine' },
@@ -100,19 +97,8 @@ selectedGenre: string = 'tous';
 
   currentYear = new Date().getFullYear();
 
-  /* ── Emoji mapping ────────────────────────────── */
-  private coursIcons: Record<string, string> = {
-    musculation : '🏋️',
-    cardio      : '🏃',
-    fitness     : '💪',
-    pilates     : '🧘',
-    yoga        : '🌿',
-    boxe        : '🥊',
-    natation    : '🏊',
-    cycling     : '🚴',
-    zumba       : '💃',
-    crossfit    : '⚡',
-  };
+
+
 showTousCours = false;
 showScrollTop = false;
 
@@ -124,12 +110,10 @@ showScrollTop = false;
     private coachService:   CoachService,
     private avisService:    AvisService,
     private router:         Router,
-    private authService:    AuthService   // adapte à ton service
+    private authService:    AuthService   
   ) {}
 
-  /* ════════════════════════════════════════════════
-     LIFECYCLE
-  ════════════════════════════════════════════════ */
+
   ngOnInit(): void {
     this.checkAuth();
     this.loadCours();
@@ -145,9 +129,7 @@ showScrollTop = false;
     this.destroy$.complete();
   }
 
-  /* ════════════════════════════════════════════════
-     SCROLL / NAVBAR
-  ════════════════════════════════════════════════ */
+
   @HostListener('window:scroll')
   onScroll(): void {
     this.isScrolled = window.scrollY > 60;
@@ -166,14 +148,9 @@ showScrollTop = false;
     this.menuOpen = !this.menuOpen;
   }
 
-  /* ════════════════════════════════════════════════
-     AUTH
-  ════════════════════════════════════════════════ */
+ 
   private checkAuth(): void {
-    // Adapte selon ton AuthService (isLoggedIn$, getToken, etc.)
-   // this.isLoggedIn   = this.authService.isLoggedIn();
     this.membrePrenom = this.authService.getCurrentUser()?.prenom ?? '';
-   // this.memberRole  = this.authService.getRole();
   }
 
   logout(): void {
@@ -182,9 +159,7 @@ showScrollTop = false;
     this.router.navigate(['/']);
   }
 
-  /* ════════════════════════════════════════════════
-     COURS
-  ════════════════════════════════════════════════ */
+ 
 private loadCours(): void {
   this.loadingCours = true;
   this.coursService.getSessionsDisponibles()
@@ -208,9 +183,9 @@ private loadCours(): void {
                 actif:          true,
                 capaciteMax:    s.capaciteMax,
                 jourSemaine:    s.jourSemaine,
-                heureDebut:     s.heureDebut,    // ✅
-                heureFin:       s.heureFin,      // ✅
-                coachNomComplet: s.coachNomComplet, // ✅
+                heureDebut:     s.heureDebut,    
+                heureFin:       s.heureFin,      
+                coachNomComplet: s.coachNomComplet, 
               });
             }
           });
@@ -233,17 +208,7 @@ filterGenre(genre: string): void {
         c.coursGenre === genre || c.coursGenre === 'Mixte'
       );
 }
-getCoursIcon(nom: string): string {
-  const key = nom.toLowerCase();
-  for (const [k, v] of Object.entries(this.coursIcons)) {
-    if (key.includes(k)) return v;
-  }
-  return '🏅';
-}
 
-  /* ════════════════════════════════════════════════
-     PLANS
-  ════════════════════════════════════════════════ */
   private loadPlans(): void {
     this.loadingPlans = true;
     this.planService.getAll(true)
@@ -282,9 +247,7 @@ getCoursIcon(nom: string): string {
     }
   }
 
-  /* ════════════════════════════════════════════════
-     SALLE INFO
-  ════════════════════════════════════════════════ */
+  
   private loadSalleInfo(): void {
     this.salleService.getInfo()
       .pipe(takeUntil(this.destroy$))
@@ -365,9 +328,7 @@ getCoursIcon(nom: string): string {
     }
   }
 
-  /* ════════════════════════════════════════════════
-     COACHES
-  ════════════════════════════════════════════════ */
+
   private loadCoaches(): void {
     this.loadingCoaches = true;
     this.coachService.getCoachs()
@@ -382,9 +343,7 @@ getCoursIcon(nom: string): string {
     (event.target as HTMLImageElement).style.display = 'none';
   }
 
-  /* ════════════════════════════════════════════════
-     AVIS
-  ════════════════════════════════════════════════ */
+ 
   private loadAvis(): void {
     this.loadingAvis = true;
     this.avisService.getVisibles()

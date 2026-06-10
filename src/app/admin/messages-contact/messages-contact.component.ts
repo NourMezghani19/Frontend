@@ -1,4 +1,3 @@
-// pages/admin/messages-contact/messages-contact.component.ts
 import { Component, OnInit } from '@angular/core';
 import { ContactService, MessageResponse } from '@services/contact.service';
 
@@ -14,18 +13,10 @@ export class MessagesContactComponent implements OnInit {
   error         = '';
   toast         = '';
   deletingId: number | null = null;
-
-  // Filtres
   filtreNonLus  = false;
   search        = '';
-
-  // Modal détail
   messageDetail: MessageResponse | null = null;
-
-  // Modal suppression
   messageASupprimer: MessageResponse | null = null;
-
-  // Stats
   stats = { total: 0, nonLus: 0, lus: 0 };
 
   constructor(private svc: ContactService) {}

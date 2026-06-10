@@ -27,7 +27,6 @@ export class ContactComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    // Pré-remplir avec les infos du membre connecté
     const u = this.auth.getCurrentUser();
     if (u) {
       this.form.nomPrenom = `${u.prenom} ${u.nom}`;

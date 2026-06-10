@@ -1,12 +1,9 @@
- <app-admin-navbar></app-admin-navbar>
+<app-admin-navbar></app-admin-navbar>
 
 <div class="gym-page">
 
   <!-- TOAST -->
-  <div class="toast"
-       [class.toast-ok]="toast === 'ok'"
-       [class.toast-err]="toast === 'err'"
-       *ngIf="toast">
+  <div class="toast" [class.toast-ok]="toast === 'ok'" [class.toast-err]="toast === 'err'" *ngIf="toast">
     {{ toastMsg }}
   </div>
 
@@ -22,7 +19,7 @@
         </div>
       </div>
 
-     
+
     </div>
 
     <!-- LOADER -->
@@ -37,25 +34,26 @@
         <div class="gc-stripe"></div>
 
         <table class="gym-table" *ngIf="sessions.length > 0">
-          <thead><tr>
-            <th>DATE & HEURE</th>
-            <th>COACH</th>
-            <th>PLACES</th>
-            <th>STATUT</th>
-            <th>ACTIONS</th>
-          </tr></thead>
+          <thead>
+            <tr>
+              <th>DATE & HEURE</th>
+              <th>COACH</th>
+              <th>PLACES</th>
+              <th>STATUT</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr *ngFor="let s of sessions"
-                [class.row-annulee]="s.statut === 'Annule'">
+            <tr *ngFor="let s of sessions" [class.row-annulee]="s.statut === 'Annule'">
 
-                        <td>
-              <div class="td-main">
-                {{ s.jourSemaine }}
-              </div>
-              <div class="td-sub">
-                {{ s.heure }}
-              </div>
-            </td>
+              <td>
+                <div class="td-main">
+                  {{ s.jourSemaine }}
+                </div>
+                <div class="td-sub">
+                  {{ s.heure }}
+                </div>
+              </td>
 
               <td>
                 <div class="td-main">{{ s.coachNomComplet }}</div>
@@ -68,26 +66,20 @@
               </td>
 
               <td>
-                <span class="badge"
-                      [ngClass]="statusClass(s.statut)">
+                <span class="badge" [ngClass]="statusClass(s.statut)">
                   {{ statusLabel(s.statut) }}
                 </span>
               </td>
 
               <td class="actions-cell">
 
-                <!-- ✅ Admin + SuperAdmin : Annuler -->
-                <button *ngIf="s.statut === 'Planifie'"
-                        (click)="annuler(s.id)"
-                        class="btn-annuler">
-                  ✕ Annuler
+                <button *ngIf="s.statut === 'Planifie'" (click)="annuler(s.id)" class="btn-annuler">
+                  Annuler
                 </button>
 
-                <!-- ✅ Admin + SuperAdmin : Modifier horaire -->
-                <button *ngIf="s.statut === 'Planifie'"
-                        (click)="ouvrirModif(s.id)"
-                        class="btn-modif">
-                  🕐 Horaire
+                <button *ngIf="s.statut === 'Planifie'" (click)="ouvrirModif(s.id)" class="btn-modif">
+                  <mat-icon style="font-size:15px;vertical-align:middle">schedule</mat-icon>
+                  Horaire
                 </button>
 
               </td>
@@ -97,7 +89,9 @@
 
         <!-- Aucune session -->
         <div class="empty-state" *ngIf="sessions.length === 0">
-          <div class="empty-icon">📅</div>
+          <div class="empty-icon">
+            <mat-icon style="font-size:2.5rem;width:2.5rem;height:2.5rem">calendar_month</mat-icon>
+          </div>
           <p>Aucune session planifiée pour ce cours</p>
         </div>
 
@@ -122,19 +116,19 @@
         </div>
       </div>
 
-    </div><!-- /page-grid -->
+    </div>
   </div>
 </div>
 
 <!-- MODAL MODIFIER HORAIRE ──────────────────────────── -->
-<div class="modal-backdrop"
-     *ngIf="modifId"
-     (click)="fermerModif()"></div>
+<div class="modal-backdrop" *ngIf="modifId" (click)="fermerModif()"></div>
 
 <div class="modal-box" *ngIf="modifId">
   <div class="modal-stripe"></div>
   <div class="modal-body">
-    <div class="modal-icon">🕐</div>
+    <div class="modal-icon">
+      <mat-icon style="font-size:2rem;width:2rem;height:2rem;color:#dc2626">schedule</mat-icon>
+    </div>
     <h3 class="modal-title">Modifier l'horaire</h3>
     <p class="modal-text">Sélectionnez le nouveau créneau</p>
 
@@ -143,19 +137,14 @@
       <option *ngFor="let j of jours" [value]="j">{{ j }}</option>
     </select>
 
-    <input type="time"
-           [(ngModel)]="nouvelleHeure"
-           class="modal-input" 
-           style="color-scheme: dark;" />
+    <input type="time" [(ngModel)]="nouvelleHeure" class="modal-input" style="color-scheme: dark;" />
 
     <div class="modal-actions">
       <button class="btn-cancel" (click)="fermerModif()">
         Annuler
       </button>
-      <button class="btn-confirm"
-              [disabled]="!nouveauJour || !nouvelleHeure"
-              (click)="confirmerModif()">
-        ✅ Confirmer
+      <button class="btn-confirm" [disabled]="!nouveauJour || !nouvelleHeure" (click)="confirmerModif()">
+        Confirmer
       </button>
     </div>
   </div>

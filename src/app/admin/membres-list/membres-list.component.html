@@ -24,9 +24,9 @@
     <div class="search-bar">
       <input type="text" [(ngModel)]="search" (keyup.enter)="onSearch()"
              class="search-input" placeholder="Nom, prénom, email, ID salle...">
-      <button (click)="onSearch()" class="btn-sessions"
-              style="background: var(--primary); color: white;">
-        <i class="fas fa-search"></i> Rechercher
+      <button (click)="onSearch()" class="btn-sessions">
+        <mat-icon style="font-size:15px;vertical-align:middle">search</mat-icon>
+        Rechercher
       </button>
       <button *ngIf="search" (click)="resetSearch()" class="btn-ghost">Effacer</button>
     </div>
@@ -99,23 +99,21 @@
 
               <!-- ACTIONS -->
               <td style="text-align: right; white-space: nowrap;">
-                <!-- Bouton affecter abonnement -->
-                <button class="btn-sessions"
-                        style="margin-right: 6px; background: rgba(34,197,94,.1);
-                               border-color: rgba(34,197,94,.2); color: #86efac;"
+                <button class="btn-sessions btn-abonnement"
                         (click)="ouvrirModalAbonnement(m)"
                         title="Affecter un abonnement">
-                  🎫 Abonnement
+                  <mat-icon style="font-size:15px;vertical-align:middle">card_membership</mat-icon>
+                  Abonnement
                 </button>
 
-                <!-- Bouton supprimer -->
                 <button class="btn-delete"
                         (click)="ouvrirModal(m)"
                         [disabled]="deletingId === m.id">
-                  <span *ngIf="deletingId !== m.id">🗑️</span>
+                  <mat-icon *ngIf="deletingId !== m.id"
+                            style="font-size:16px;vertical-align:middle">delete_outline</mat-icon>
                   <span *ngIf="deletingId === m.id"
-                        class="spinner" style="width:12px;height:12px;border-width:2px;">
-                  </span>
+                        class="spinner"
+                        style="width:12px;height:12px;border-width:2px;"></span>
                 </button>
               </td>
             </tr>
@@ -123,10 +121,13 @@
         </table>
 
         <div *ngIf="!loading && membres.length === 0" class="empty-state">
-          <div class="empty-icon">👥</div>
+          <div class="empty-icon">
+            <mat-icon style="font-size:2.5rem;width:2.5rem;height:2.5rem">group</mat-icon>
+          </div>
           <p>Aucun membre trouvé dans la base.</p>
           <button (click)="resetSearch()" class="btn-ghost">Réinitialiser la liste</button>
         </div>
+
       </div>
     </div>
   </div>
@@ -137,27 +138,37 @@
 ══════════════════════════════════════════════════════ -->
 <div class="modal-backdrop" *ngIf="membreASupprimer" (click)="fermerModal()"></div>
 <div class="modal-box" *ngIf="membreASupprimer">
-  <div class="modal-top-stripe" style="height:4px; background:#dc2626;"></div>
+  <div class="modal-top-stripe"></div>
   <div class="modal-body">
-    <div style="font-size:3rem; margin-bottom:15px;">⚠️</div>
+
+    <div class="modal-warning-icon">
+      <mat-icon>warning</mat-icon>
+    </div>
+
     <h3 class="modal-title">Confirmer la suppression</h3>
-    <p class="td-sub" style="margin-bottom:25px; line-height:1.5;">
-      Voulez-vous vraiment supprimer le compte de <br>
-      <strong style="color:white; font-size:1rem;">
-        {{ membreASupprimer.prenom }} {{ membreASupprimer.nom }}
-      </strong> ?<br>
+
+    <p class="modal-desc">
+      Voulez-vous vraiment supprimer le compte de<br>
+      <strong>{{ membreASupprimer.prenom }} {{ membreASupprimer.nom }}</strong> ?<br>
       Toutes ses données seront perdues définitivement.
     </p>
+
     <div class="modal-actions">
-      <button class="btn-ghost" (click)="fermerModal()">Annuler</button>
-      <button class="btn-sessions"
-              style="background:#dc2626; color:white; border:none;"
+      <button class="btn-cancel" (click)="fermerModal()">
+        <mat-icon>close</mat-icon>
+        Annuler
+      </button>
+      <button class="btn-confirm-delete"
               (click)="confirmerSuppression()"
               [disabled]="deletingId !== null">
-        <span *ngIf="!deletingId">🗑️ Supprimer</span>
+        <span *ngIf="!deletingId">
+          <mat-icon>delete_outline</mat-icon>
+          Supprimer
+        </span>
         <span *ngIf="deletingId">Traitement...</span>
       </button>
     </div>
+
   </div>
 </div>
 
@@ -165,31 +176,28 @@
      MODAL AFFECTATION ABONNEMENT
 ══════════════════════════════════════════════════════ -->
 <div class="modal-backdrop" *ngIf="membreAAbonn" (click)="fermerModalAbonnement()"></div>
-<div class="modal-box" *ngIf="membreAAbonn" style="width:480px;">
-  <div style="height:4px; background:linear-gradient(90deg,#22c55e,#16a34a);"></div>
-  <div class="modal-body" style="padding:28px; text-align:left;">
+<div class="modal-box modal-large" *ngIf="membreAAbonn">
+  <div class="modal-top-stripe modal-top-stripe--green"></div>
+  <div class="modal-body modal-body--left">
 
-    <h3 style="color:white; font-size:1.1rem; font-weight:800; margin-bottom:6px;">
-      🎫 Affecter un abonnement
+    <h3 class="modal-abonn-title">
+      <mat-icon style="font-size:1.2rem;vertical-align:middle;color:#22c55e">confirmation_number</mat-icon>
+      Affecter un abonnement
     </h3>
-    <p class="td-sub" style="margin-bottom:22px;">
-      Membre : <strong style="color:#e2e8f0;">
-        {{ membreAAbonn.prenom }} {{ membreAAbonn.nom }}
-      </strong>
+
+    <p class="td-sub modal-abonn-sub">
+      Membre : <strong>{{ membreAAbonn.prenom }} {{ membreAAbonn.nom }}</strong>
     </p>
 
-    <!-- Erreur -->
-    <div class="g-alert alert-err" *ngIf="affectError" style="margin-bottom:16px;">
-      {{ affectError }}
-    </div>
+    <div class="g-alert alert-err" *ngIf="affectError">{{ affectError }}</div>
 
-    <!-- Choix du plan -->
     <div class="form-group">
       <label class="form-label">Plan d'abonnement *</label>
       <div *ngIf="plans.length === 0 && !affectError"
            style="color:#475569; font-size:.85rem; padding:10px 0;">
-        <span class="spinner" style="width:14px;height:14px;border-width:2px;
-              display:inline-block; margin-right:8px;"></span>
+        <span class="spinner"
+              style="width:14px;height:14px;border-width:2px;
+                     display:inline-block;margin-right:8px;"></span>
         Chargement des plans...
       </div>
       <div class="plan-grid" *ngIf="plans.length > 0">
@@ -204,7 +212,6 @@
       </div>
     </div>
 
-    <!-- Date de début (optionnelle) -->
     <div class="form-group">
       <label class="form-label">Date de début (optionnel)</label>
       <input type="date" [(ngModel)]="dateDebut" class="form-input">
@@ -213,24 +220,27 @@
       </span>
     </div>
 
-    <!-- Actions -->
-    <div class="modal-actions" style="margin-top:24px;">
-      <button class="btn-ghost" (click)="fermerModalAbonnement()"
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerModalAbonnement()"
               [disabled]="affectLoading">
+        <mat-icon>close</mat-icon>
         Annuler
       </button>
-      <button class="btn-sessions"
-              style="background:rgba(34,197,94,.2); border-color:rgba(34,197,94,.35);
-                     color:#86efac; flex:1;"
+      <button class="btn-confirm-green"
               (click)="confirmerAffectation()"
               [disabled]="!planSelectionne || affectLoading">
-        <span *ngIf="!affectLoading">✅ Confirmer l'affectation</span>
+        <span *ngIf="!affectLoading">
+          <mat-icon>check_circle</mat-icon>
+          Confirmer l'affectation
+        </span>
         <span *ngIf="affectLoading">
-          <span class="spinner" style="width:12px;height:12px;border-width:2px;
-                display:inline-block;margin-right:6px;"></span>
+          <span class="spinner"
+                style="width:12px;height:12px;border-width:2px;
+                       display:inline-block;margin-right:6px;"></span>
           Traitement...
         </span>
       </button>
     </div>
+
   </div>
 </div>

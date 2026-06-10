@@ -36,4 +36,12 @@ export class AdminNavbarComponent implements OnInit {
   logout(): void {
     this.auth.logout();
   }
+  get isMembresActive(): boolean {
+  return this.router.url.startsWith('/admin/membres');
+}
+
+get isAvisContactActive(): boolean {
+  return this.router.url.startsWith('/admin/messages')
+      || this.router.url.startsWith('/admin/avis');
+}
 }

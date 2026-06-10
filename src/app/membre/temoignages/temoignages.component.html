@@ -37,7 +37,7 @@
       <div class="mon-avis-label">
         <span class="dot-vert"></span> Mon avis
         <span *ngIf="avis.estBloque" style="color:#f87171; margin-left:8px; font-size:12px;">
-          ⚠️ Masqué
+           Masqué
         </span>
       </div>
       <div class="mon-avis-actions">
@@ -47,9 +47,9 @@
     </div>
 
     <div class="etoiles-row">
-      <span *ngFor="let e of etoiles"
-            [class.star-on]="e <= avis.note"
-            class="star">★</span>
+    <mat-icon *ngFor="let e of etoiles"
+          [class.star-on]="e <= avis.note"
+          class="star">star</mat-icon>
     </div>
 
     <p class="mon-avis-txt">{{ avis.commentaire }}</p>
@@ -68,10 +68,10 @@
 
       <!-- Étoiles interactives -->
       <div class="star-picker">
-        <span *ngFor="let e of etoiles"
-              class="star-pick"
-              [class.star-on]="e <= form.note"
-              (click)="setNote(e)">★</span>
+       <mat-icon *ngFor="let e of etoiles"
+          class="star-pick"
+          [class.star-on]="e <= form.note"
+          (click)="setNote(e)">star</mat-icon>
         <span class="star-label">{{ form.note }}/5</span>
       </div>
 
@@ -129,9 +129,9 @@
 
     </div>
         <div class="avis-etoiles">
-          <span *ngFor="let e of etoiles"
-                [class.star-on]="e <= a.note"
-                class="star">★</span>
+         <mat-icon *ngFor="let e of etoiles"
+          [class.star-on]="e <= a.note"
+          class="star">star</mat-icon>
         </div>
         <p class="avis-commentaire">{{ a.commentaire }}</p>
       </div>
@@ -142,6 +142,42 @@
     </div>
 
     
+
+  </div>
+</div>
+<!-- ══════════ MODAL SUPPRESSION AVIS ══════════ -->
+<div class="modal-backdrop" *ngIf="avisASupprimer" (click)="fermerSuppression()"></div>
+
+<div class="modal-box" *ngIf="avisASupprimer">
+  <div class="modal-top-stripe"></div>
+  <div class="modal-body">
+
+    <div class="modal-warning-icon">
+      <mat-icon>warning</mat-icon>
+    </div>
+
+    <h3 class="modal-title">Confirmer la suppression</h3>
+
+    <p class="modal-desc">
+      Voulez-vous vraiment supprimer votre avis ?<br>
+      Cette action est irréversible.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" (click)="fermerSuppression()">
+        <mat-icon style="font-size:15px;vertical-align:middle">close</mat-icon>
+        Annuler
+      </button>
+      <button class="btn-confirm-delete"
+              (click)="confirmerSuppression()"
+              [disabled]="suppressionEnCours">
+        <span *ngIf="!suppressionEnCours">
+          <mat-icon style="font-size:15px;vertical-align:middle">delete_outline</mat-icon>
+          Supprimer
+        </span>
+        <span *ngIf="suppressionEnCours">Suppression...</span>
+      </button>
+    </div>
 
   </div>
 </div>

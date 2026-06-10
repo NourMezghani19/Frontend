@@ -62,7 +62,6 @@
         </div>
 
         <div *ngIf="!statsLoading && stats.length === 0" class="empty-state" style="padding:24px;">
-          <div class="empty-icon">📊</div>
           <p>Aucune donnée pour cette période</p>
         </div>
 
@@ -167,7 +166,7 @@
                         style="background:rgba(34,197,94,.1);
                                border-color:rgba(34,197,94,.22); color:#86efac;"
                         (click)="valider(p.id)">
-                  ✅ Valider
+                   Valider
                 </button>
                
               </td>
@@ -176,7 +175,6 @@
         </table>
 
         <div *ngIf="!loading && paiements.length === 0" class="empty-state">
-          <div class="empty-icon">💳</div>
           <p>Aucun paiement pour ces critères.</p>
           <button (click)="reinitialiserFiltres()" class="btn-ghost">Réinitialiser</button>
         </div>

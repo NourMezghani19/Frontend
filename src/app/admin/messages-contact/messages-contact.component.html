@@ -4,8 +4,7 @@
   <div class="gym-content">
 
     <!-- Toast -->
-    <div *ngIf="toast" class="toast"
-         [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'">
+    <div *ngIf="toast" class="toast" [ngClass]="toast === 'ok' ? 'toast-ok' : 'toast-err'">
       {{ toast === 'ok' ? 'Message supprimé avec succès' : 'Erreur lors de la suppression' }}
     </div>
 
@@ -52,14 +51,9 @@
 
     <!-- Recherche -->
     <div class="search-bar">
-      <input type="text"
-             [(ngModel)]="search"
-             class="search-input"
-             placeholder="Nom, email, sujet...">
+      <input type="text" [(ngModel)]="search" class="search-input" placeholder="Nom, email, sujet...">
 
-      <button class="btn-sessions"
-              [class.active-filter]="filtreNonLus"
-              (click)="toggleFiltreNonLus()">
+      <button class="btn-sessions" [class.active-filter]="filtreNonLus" (click)="toggleFiltreNonLus()">
         <mat-icon style="font-size:15px;vertical-align:middle">
           {{ filtreNonLus ? 'filter_alt_off' : 'filter_alt' }}
         </mat-icon>
@@ -98,8 +92,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let m of messagesFiltres; let i = index"
-                [class.row-unread]="!m.lu">
+            <tr *ngFor="let m of messagesFiltres; let i = index" [class.row-unread]="!m.lu">
 
               <td class="td-sub" style="width:40px">{{ i + 1 }}</td>
 
@@ -133,26 +126,19 @@
 
               <td>
                 <span class="badge-active" *ngIf="m.lu">Lu</span>
-                <span class="badge-nonlu"  *ngIf="!m.lu">Non lu</span>
+                <span class="badge-nonlu" *ngIf="!m.lu">Non lu</span>
               </td>
 
-              <td style="text-align:right;white-space:nowrap"
-                  (click)="$event.stopPropagation()">
-                <button class="btn-action btn-action-eye"
-                        (click)="ouvrirDetail(m)"
-                        title="Voir le message">
+              <td style="text-align:right;white-space:nowrap" (click)="$event.stopPropagation()">
+                <button class="btn-action btn-action-eye" (click)="ouvrirDetail(m)" title="Voir le message">
                   <mat-icon>visibility</mat-icon>
                 </button>
-                <button class="btn-action btn-action-del"
-                        (click)="ouvrirSuppression(m)"
-                        [disabled]="deletingId === m.id"
-                        title="Supprimer">
+                <button class="btn-action btn-action-del" (click)="ouvrirSuppression(m)"
+                  [disabled]="deletingId === m.id" title="Supprimer">
                   <span *ngIf="deletingId !== m.id">
                     <mat-icon>delete_outline</mat-icon>
                   </span>
-                  <span *ngIf="deletingId === m.id"
-                        class="spinner"
-                        style="width:12px;height:12px;border-width:2px">
+                  <span *ngIf="deletingId === m.id" class="spinner" style="width:12px;height:12px;border-width:2px">
                   </span>
                 </button>
               </td>
@@ -162,7 +148,9 @@
         </table>
 
         <div *ngIf="!loading && messagesFiltres.length === 0" class="empty-state">
-          <div class="empty-icon">📭</div>
+          <div class="empty-icon">
+            <mat-icon style="font-size:2.5rem;width:2.5rem;height:2.5rem">mail_outline</mat-icon>
+          </div>
           <p>Aucun message trouvé.</p>
           <button (click)="resetSearch()" class="btn-ghost">Réinitialiser</button>
         </div>
@@ -174,8 +162,7 @@
 </div>
 
 <!-- ══════════ MODAL DÉTAIL ══════════ -->
-<div class="modal-backdrop" *ngIf="messageDetail"
-     (click)="fermerDetail()"></div>
+<div class="modal-backdrop" *ngIf="messageDetail" (click)="fermerDetail()"></div>
 
 <div class="modal-box modal-large" *ngIf="messageDetail">
   <div class="modal-top-stripe"></div>
@@ -187,8 +174,7 @@
         {{ messageDetail.nomPrenom.charAt(0).toUpperCase() }}
       </div>
       <div style="flex:1;min-width:0">
-        <div class="td-main"
-             style="font-size:1rem;font-weight:800;color:#f1f5f9">
+        <div class="td-main" style="font-size:1rem;font-weight:800;color:#f1f5f9">
           {{ messageDetail.nomPrenom }}
         </div>
         <div class="td-sub">{{ messageDetail.email }}</div>
@@ -214,8 +200,7 @@
     <!-- Actions -->
     <div class="modal-actions" style="margin-top:24px">
       <button class="btn-cancel" (click)="fermerDetail()">Fermer</button>
-      <button class="btn-confirm-delete"
-              (click)="ouvrirSuppression(messageDetail)">
+      <button class="btn-confirm-delete" (click)="ouvrirSuppression(messageDetail)">
         <mat-icon style="font-size:16px;vertical-align:middle">
           delete_outline
         </mat-icon>
@@ -227,15 +212,15 @@
 </div>
 
 <!-- ══════════ MODAL SUPPRESSION ══════════ -->
-<div class="modal-backdrop" *ngIf="messageASupprimer"
-     (click)="fermerSuppression()"></div>
+<div class="modal-backdrop" *ngIf="messageASupprimer" (click)="fermerSuppression()"></div>
 
 <div class="modal-box" *ngIf="messageASupprimer">
   <div class="modal-top-stripe"></div>
   <div class="modal-body" style="text-align:center">
 
-    <div style="font-size:3rem;margin-bottom:15px">⚠️</div>
-
+    <div class="modal-warning-icon">
+      <mat-icon>warning</mat-icon>
+    </div>
     <h3 style="font-size:1.2rem;font-weight:800;color:#fff;margin-bottom:10px">
       Confirmer la suppression
     </h3>
@@ -250,9 +235,7 @@
 
     <div class="modal-actions">
       <button class="btn-cancel" (click)="fermerSuppression()">Annuler</button>
-      <button class="btn-confirm-delete"
-              (click)="confirmerSuppression()"
-              [disabled]="deletingId !== null">
+      <button class="btn-confirm-delete" (click)="confirmerSuppression()" [disabled]="deletingId !== null">
         <span *ngIf="!deletingId">Supprimer</span>
         <span *ngIf="deletingId">Suppression...</span>
       </button>

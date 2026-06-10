@@ -81,7 +81,7 @@ export class PaiementsListComponent implements OnInit {
       next: updated => {
         const i = this.paiements.findIndex(p => p.id === id);
         if (i !== -1) this.paiements[i] = updated;
-        this.showToast('ok', 'Paiement validé ✅');
+        this.showToast('ok', 'Paiement validé ');
       },
       error: () => this.showToast('err', 'Erreur lors de la validation')
     });

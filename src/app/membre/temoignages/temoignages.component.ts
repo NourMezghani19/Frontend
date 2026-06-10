@@ -11,18 +11,15 @@ export class TemoignagesComponent implements OnInit {
 
   avisPublics: AvisResponse[] = [];
   mesAvis: AvisResponse[] = [];
-
   loading = true;
   loadingForm = false;
-
   success = '';
   error = '';
-
+  avisASupprimer: AvisResponse | null = null;
+  suppressionEnCours = false;
   modeForm: 'aucun' | 'creer' | 'modifier' = 'aucun';
   avisSelectionne: AvisResponse | null = null;
-
   form: CreerAvisDto = { commentaire: '', note: 5 };
-
   readonly etoiles = [1, 2, 3, 4, 5];
 
   constructor(private svc: AvisService) {}
@@ -33,15 +30,40 @@ export class TemoignagesComponent implements OnInit {
 
   charger(): void {
     this.loading = true;
-
     this.svc.getVisibles().subscribe({
       next: data => { this.avisPublics = data; this.loading = false; },
       error: () => { this.loading = false; }
     });
-
     this.svc.getMesAvis().subscribe({
       next: data => { this.mesAvis = data; },
       error: () => { this.mesAvis = []; }
+    });
+  }
+
+  supprimerAvis(avis: AvisResponse): void {
+    this.avisASupprimer = avis;
+  }
+
+  fermerSuppression(): void {
+    this.avisASupprimer = null;
+    this.suppressionEnCours = false;
+  }
+
+  confirmerSuppression(): void {
+    if (!this.avisASupprimer) return;
+    this.suppressionEnCours = true;
+    this.svc.supprimer(this.avisASupprimer.id).subscribe({
+      next: () => {
+        this.mesAvis = this.mesAvis.filter(a => a.id !== this.avisASupprimer!.id);
+        this.success = 'Avis supprimé avec succès.';
+        this.fermerSuppression();
+        this.charger();
+        setTimeout(() => this.success = '', 3000);
+      },
+      error: () => {
+        this.error = 'Erreur lors de la suppression.';
+        this.suppressionEnCours = false;
+      }
     });
   }
 
@@ -72,15 +94,12 @@ export class TemoignagesComponent implements OnInit {
       this.error = 'Le commentaire est obligatoire.';
       return;
     }
-
     this.loadingForm = true;
     this.clearMsg();
-
     const isEdit = this.modeForm === 'modifier';
     const request = isEdit && this.avisSelectionne
       ? this.svc.modifier(this.avisSelectionne.id, this.form)
       : this.svc.creerMembre(this.form);
-
     request.subscribe({
       next: () => {
         this.loadingForm = false;
@@ -94,19 +113,6 @@ export class TemoignagesComponent implements OnInit {
         this.loadingForm = false;
         this.error = err?.error ?? err?.error?.message ?? 'Une erreur est survenue.';
       }
-    });
-  }
-
-  supprimerAvis(avis: AvisResponse): void {
-    if (!confirm('Supprimer cet avis ?')) return;
-
-    this.svc.supprimer(avis.id).subscribe({
-      next: () => {
-        this.success = 'Avis supprimé avec succès.';
-        this.charger();
-        setTimeout(() => this.success = '', 3000);
-      },
-      error: () => { this.error = 'Erreur lors de la suppression.'; }
     });
   }
 

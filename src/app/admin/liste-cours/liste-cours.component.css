@@ -92,6 +92,72 @@
   cursor: pointer;
   transition: transform 0.2s;
 }
+.genre-dropdown {
+  position: relative;
+}
+
+.genre-dropdown-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: #111114;
+  border: 1px solid #27272f;
+  border-radius: 8px;
+  color: #d1d5db;
+  font-size: .85rem;
+  cursor: pointer;
+  min-width: 160px;
+  transition: border-color .2s;
+}
+
+.genre-dropdown-btn:hover {
+  border-color: rgba(220,38,38,.4);
+}
+
+.genre-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 180px;
+  background: #111114;
+  border: 1px solid #27272f;
+  border-radius: 10px;
+  padding: 6px;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0,0,0,.5);
+}
+
+.genre-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 7px;
+  color: #9ca3af;
+  font-size: .83rem;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+
+.genre-option:hover {
+  background: rgba(255,255,255,.05);
+  color: #fff;
+}
+
+/* Points colorés */
+.genre-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-all    { background: #6b7280; }
+.dot-mixte  { background: #22c55e; }
+.dot-homme  { background: #3b82f6; }
+.dot-femme  { background: #ef4444; }
+.dot-enfant { background: #eab308; }
 
 .btn-delete:hover {
   transform: scale(1.1);

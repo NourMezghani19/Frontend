@@ -38,11 +38,5 @@ export class SuperListComponent implements OnInit {
     );
   }
 
- /* supprimer(a: Admin): void {
-    if (!confirm(`Supprimer ${a.nom} ${a.prenom} ?`)) return;
-    this.svc.supprimerAdmin(a.id).subscribe({
-      next: () => { this.message = 'Super Admin supprimé avec succès'; this.load(); },
-      error: e  => { this.error = e.error?.message ?? 'Erreur'; }
-    });
-  }*/
+
 }

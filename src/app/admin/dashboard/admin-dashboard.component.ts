@@ -3,7 +3,7 @@ import { AdminService } from '@services/admin.service';
 import { AuthService }  from '@services/auth.service';
 import { ChartData, ChartOptions, Plugin } from 'chart.js';
 import ChartDataLabels from 'chartjs-plugin-datalabels';
-import { ViewChild, ElementRef, AfterViewInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
+import { ViewChild, ElementRef, AfterViewInit, HostListener, ChangeDetectorRef } from '@angular/core';
 import { Chart, registerables } from 'chart.js';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -15,13 +15,7 @@ import { ContactService }    from '@services/contact.service';
 
 Chart.register(...registerables);
 
-/* ─── Palette centralisée ───────────────────────────────────
-   Violet   : #818cf8  (remplace le rouge dans les graphiques)
-   Rose     : #f9a8d4  (pastel rose)
-   Bleu     : #93c5fd  (pastel bleu)
-   Violet 2 : #c4b5fd  (pastel violet)
-   Cyan     : #a5f3fc  (pastel cyan)
-──────────────────────────────────────────────────────────── */
+
 const VIOLET_MAIN = '#818cf8';
 const PINK   = '#f9a8d4';
 const BLUE   = '#93c5fd';
@@ -44,7 +38,10 @@ export class AdminDashboardComponent implements OnInit {
   @ViewChild('chartCours')            private refCours!:            ElementRef<HTMLCanvasElement>;
   @ViewChild('chartContacts')         private refContacts!:         ElementRef<HTMLCanvasElement>;
   @ViewChild('chartReservationsJour') private refReservationsJour!: ElementRef<HTMLCanvasElement>;
-
+@HostListener('window:scroll')
+onScroll(): void {
+  this.showScrollTop = window.scrollY > 300;
+}
   private charts: Chart[] = [];
   private reservationsData: any[] = [];
   private paiementsData:    any[] = [];
@@ -64,7 +61,11 @@ export class AdminDashboardComponent implements OnInit {
   error             = '';
   membres: any[]    = [];
   evolutionType: 'jour' | 'mois' | 'annee' = 'mois';
+  showScrollTop = false;
 
+scrollToTop(): void {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
   /* ── Plugin texte centré du donut genre ── */
   centerTextPlugin: Plugin<'doughnut'> = {
     id: 'centerText',
@@ -90,7 +91,6 @@ export class AdminDashboardComponent implements OnInit {
 
   public genderChartPlugins = [ChartDataLabels, this.centerTextPlugin];
 
-  /* Donut genre : bleu pastel = hommes, rose pastel = femmes */
   genderChartData: ChartData<'doughnut', number[], string> = {
     labels: ['Hommes', 'Femmes'],
     datasets: [{
@@ -110,7 +110,6 @@ export class AdminDashboardComponent implements OnInit {
     }
   };
 
-  /* Line inscriptions : violet/bleu */
   creationChartData: ChartData<'line', number[], string> = {
     labels: [],
     datasets: [{
@@ -214,7 +213,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.forEach(c => c.destroy());
   }
 
-  /* ════════ BUILDERS ════════ */
 
   private buildAllCharts(): void {
     this.charts.forEach(c => c.destroy());
@@ -226,7 +224,6 @@ export class AdminDashboardComponent implements OnInit {
     this.buildReservationsParJour();
   }
 
-  /* Donut réservations : 4 statuts → bleu, violet_main, rose, violet */
   private buildReservations(): void {
     if (!this.refReservations?.nativeElement) return;
     const counts: Record<string, number> = { Confirmee: 0, Annulee: 0, Rejetee: 0, EnAttente: 0 };
@@ -255,7 +252,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.push(c);
   }
 
-  /* Line contacts : rose pastel */
   private buildContacts(): void {
     if (!this.refContacts?.nativeElement) return;
 
@@ -309,7 +305,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.push(c);
   }
 
-  /* Bar avis : dégradé sans rouge — violet_main(★1) → bleu(★5) */
   private buildAvis(): void {
     if (!this.refAvis?.nativeElement) return;
     const notes = [0, 0, 0, 0, 0];
@@ -340,7 +335,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.push(c);
   }
 
-  /* Donut cours : palette pastel sans rouge */
   private buildCours(): void {
     if (!this.refCours?.nativeElement) return;
 
@@ -371,7 +365,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.push(c);
   }
 
-  /* Bar réservations par cours : palette pastel sans rouge */
   private buildReservationsParJour(): void {
     if (!this.refReservationsJour?.nativeElement) return;
 
@@ -408,7 +401,6 @@ export class AdminDashboardComponent implements OnInit {
     this.charts.push(c);
   }
 
-  /* ════════ Évolution inscriptions ════════ */
   updateLineChart(): void {
     if (!this.membres.length) return;
 

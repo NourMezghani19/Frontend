@@ -17,15 +17,12 @@ export class GestionSallesComponent implements OnInit {
   loading = false;
   error = '';
 
-  /* ── États Modal ── */
   showAddModal = false;
   addLoading = false;
   addError = '';
 
-  /* ── Formulaire ── */
   form!: FormGroup;
 
-  /* ── Toasts Notifications ── */
   toasts: { msg: string; type: 'success' | 'error' }[] = [];
 
   constructor(
@@ -43,7 +40,6 @@ export class GestionSallesComponent implements OnInit {
     this.load();
   }
 
-  /* ── CHARGEMENT DES DONNÉES VIA L'API ── */
   load(): void {
     this.loading = true;
     this.error = '';
@@ -51,7 +47,6 @@ export class GestionSallesComponent implements OnInit {
 
     this.svc.getSalles().subscribe({
       next: (data) => {
-        // Tri automatique par nom de salle alphabétique
         this.salles = data.sort((a, b) => a.nom.localeCompare(b.nom));
         this.loading = false;
         this.cdr.markForCheck();
@@ -64,7 +59,6 @@ export class GestionSallesComponent implements OnInit {
     });
   }
 
-  /* ── ACTIONS MODAL : OUVERTURE / ENVOI ── */
   openAdd(): void {
     this.form.reset();
     this.addError = '';
@@ -77,7 +71,6 @@ export class GestionSallesComponent implements OnInit {
     this.cdr.markForCheck();
   }
 
-  // src/app/admin/gestion-salles/gestion-salles.component.ts
 
 submitAdd(): void {
   if (this.form.invalid) {
@@ -88,13 +81,12 @@ submitAdd(): void {
   this.addLoading = true;
   this.cdr.markForCheck();
 
-  // On crée un payload exhaustif pour intercepter toutes les attentes de la BD
   const payload = {
     Nom: this.form.value.nom,
     Capacite: Number(this.form.value.capacite),
     Description: this.form.value.description || "",
-    Disponible: true,      // Au cas où le backend l'exige au niveau de l'entité
-    IsAvailable: true     // Variante de nommage courante
+    Disponible: true,     
+    IsAvailable: true    
   };
 
   this.svc.createSalle(payload as any).subscribe({
@@ -108,7 +100,6 @@ submitAdd(): void {
     error: (err) => {
       console.error('Détails du crash .NET:', err);
       
-      // Ajustement pour afficher le message d'erreur précis renvoyé par le serveur s'il existe
       this.addError = err?.error?.title || err?.error?.message || 'Une erreur est survenue lors de la création.';
       this.addLoading = false;
       this.cdr.markForCheck();
@@ -116,7 +107,6 @@ submitAdd(): void {
   });
 }
 
-  /* ── SUPPRESSION D'UNE SALLE ── */
   deleteSalle(salle: Salle): void {
     if (!confirm(`Voulez-vous vraiment supprimer la salle "${salle.nom}" ?`)) return;
 
@@ -133,7 +123,6 @@ submitAdd(): void {
     });
   }
 
-  /* ── GETTERS ET CALCULS DE STATISTIQUES ── */
  
 
   get totalPlaces(): number {
@@ -141,7 +130,6 @@ submitAdd(): void {
   }
 
   getCapacitePourcentage(capacite: number): number {
-    // Évite d'utiliser l'objet JS "Math" directement dans le template HTML
     const maxReference = 50; 
     return Math.min(100, (capacite / maxReference) * 100);
   }
@@ -150,7 +138,6 @@ submitAdd(): void {
     return s.id; 
   }
 
-  /* ── AFFICHAGE SYSTEME TOAST ── */
   toast(msg: string, type: 'success' | 'error'): void {
     const t = { msg, type };
     this.toasts = [...this.toasts, t];

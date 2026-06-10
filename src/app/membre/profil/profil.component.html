@@ -31,7 +31,7 @@
 
             <label for="photo-input" class="avatar-wrap">
 
-              <!-- ✅ photoUrl() du composant (avec cache-busting) + onImgError fallback -->
+              <!-- photoUrl() du composant (avec cache-busting) + onImgError fallback -->
               <img *ngIf="profil.photoProfile"
                    [src]="photoUrl()"
                    [alt]="profil.nom"
